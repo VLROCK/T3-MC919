@@ -6,12 +6,41 @@ Requires Kaggle authentication and previously accepted competition rules. Run
 from __future__ import annotations
 
 import argparse
+import importlib.metadata
 import json
+import os
 import shutil
+import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
 COMPETITION = "recodai-luc-scientific-image-forgery-detection"
+
+
+def report_auth_failure(exc):
+    """Expose actionable diagnostics without printing credentials or API bodies."""
+    versions = {}
+    for name in ("kaggle", "kagglesdk"):
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            versions[name] = "not installed"
+    config = Path(os.environ.get("KAGGLE_CONFIG_DIR") or Path.home() / ".kaggle")
+    info = {
+        "python": sys.executable,
+        "packages": versions,
+        "error_type": type(exc).__name__,
+        "access_token_file_nonempty": (config / "access_token").is_file() and (config / "access_token").stat().st_size > 0,
+        "legacy_credentials_file_exists": (config / "kaggle.json").is_file(),
+        "KAGGLE_API_TOKEN_present": bool(os.environ.get("KAGGLE_API_TOKEN", "").strip()),
+        "KAGGLE_USERNAME_and_KEY_present": bool(os.environ.get("KAGGLE_USERNAME") and os.environ.get("KAGGLE_KEY")),
+    }
+    if isinstance(exc, ModuleNotFoundError):
+        info["missing_module"] = exc.name
+    status = getattr(getattr(exc, "response", None), "status_code", None)
+    if status is not None:
+        info["http_status"] = int(status)
+    print(json.dumps(info, indent=2), file=sys.stderr)
 
 
 def select_training_member(name):
@@ -71,8 +100,9 @@ def main(argv=None):
         from kaggle.api.kaggle_api_extended import KaggleApi
         api = KaggleApi()
         api.authenticate()
-    except Exception as exc:
-        raise SystemExit("Kaggle access is not configured. Install .[download], configure Kaggle credentials outside this repository, and accept the competition rules at https://www.kaggle.com/competitions/recodai-luc-scientific-image-forgery-detection/rules . No token should be sent in chat.") from None
+    except (Exception, SystemExit) as exc:
+        report_auth_failure(exc)
+        raise SystemExit("Kaggle client initialization failed (safe diagnostics above). Check .venv dependencies and Kaggle authentication. Never share your token or credential files.") from None
     files, page_token = [], None
     try:
         while True:

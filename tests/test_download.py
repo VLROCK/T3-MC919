@@ -162,3 +162,31 @@ def test_download_writes_provenance_and_retains_archive(tmp_path, monkeypatch):
     assert provenance["extracted_files"] == 3
     assert provenance["competition"] == download.COMPETITION
     assert not (output / "test_images").exists()
+
+
+def test_auth_failure_reports_environment_without_exposing_credentials(tmp_path, monkeypatch, capsys):
+    secret = "KGAT_" + "a" * 32
+    monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(tmp_path))
+    monkeypatch.setenv("KAGGLE_API_TOKEN", secret)
+    (tmp_path / "access_token").write_text(secret)
+    api = FakeKaggleApi([])
+    def fail():
+        raise RuntimeError(f"private API detail {secret}")
+    api.authenticate = fail
+    install_fake_api(monkeypatch, api)
+    with pytest.raises(SystemExit, match="safe diagnostics"):
+        download.main(["--list-only"])
+    output = capsys.readouterr().err
+    assert secret not in output
+    diagnostics = json.loads(output)
+    assert diagnostics["error_type"] == "RuntimeError"
+    assert diagnostics["access_token_file_nonempty"] is True
+    assert diagnostics["KAGGLE_API_TOKEN_present"] is True
+
+
+def test_missing_dependency_is_named_without_exception_message(monkeypatch, capsys):
+    monkeypatch.delenv("KAGGLE_API_TOKEN", raising=False)
+    download.report_auth_failure(ModuleNotFoundError("sensitive arbitrary message", name="kagglesdk"))
+    output = capsys.readouterr().err
+    assert "sensitive arbitrary message" not in output
+    assert json.loads(output)["missing_module"] == "kagglesdk"
