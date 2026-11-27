@@ -190,3 +190,29 @@ def test_missing_dependency_is_named_without_exception_message(monkeypatch, caps
     output = capsys.readouterr().err
     assert "sensitive arbitrary message" not in output
     assert json.loads(output)["missing_module"] == "kagglesdk"
+
+
+@pytest.mark.parametrize("status", [400, 401, 403, 404, 429])
+def test_listing_failure_reports_http_status_and_redacted_server_message(tmp_path, monkeypatch, capsys, status):
+    from requests import HTTPError, Response
+    secret = "KGAT_" + "b" * 32
+    monkeypatch.setenv("KAGGLE_API_TOKEN", secret)
+    monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(tmp_path))
+    api = FakeKaggleApi([])
+    response = Response()
+    response.status_code = status
+    response.headers["Content-Type"] = "application/json"
+    response._content = json.dumps({"message": f"Request refused {secret}"}).encode()
+    def fail(*args, **kwargs):
+        raise HTTPError(f"HTTP failure: Bearer {secret}", response=response)
+    api.competition_list_files = fail
+    install_fake_api(monkeypatch, api)
+    with pytest.raises(SystemExit, match="safe diagnostics"):
+        download.main(["--list-only"])
+    output = capsys.readouterr().err
+    assert secret not in output
+    info = json.loads(output)
+    assert info["stage"] == "list_competition_files"
+    assert info["http_status"] == status
+    assert info["server_message"] == "Request refused [REDACTED]"
+    assert not api.download_calls

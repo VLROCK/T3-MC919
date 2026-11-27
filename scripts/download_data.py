@@ -9,6 +9,7 @@ import argparse
 import importlib.metadata
 import json
 import os
+import re
 import shutil
 import sys
 import zipfile
@@ -17,7 +18,29 @@ from pathlib import Path, PurePosixPath
 COMPETITION = "recodai-luc-scientific-image-forgery-detection"
 
 
-def report_auth_failure(exc):
+def safe_error_text(value, config):
+    """Redact local credentials before displaying bounded upstream errors."""
+    secrets = [os.environ.get(name, "") for name in ("KAGGLE_API_TOKEN", "KAGGLE_TOKEN", "KAGGLE_KEY")]
+    try:
+        token_file = config / "access_token"
+        if token_file.is_file() and token_file.stat().st_size <= 65536:
+            secrets.append(token_file.read_text().strip())
+        legacy_file = config / "kaggle.json"
+        if legacy_file.is_file() and legacy_file.stat().st_size <= 65536:
+            secrets.append(json.loads(legacy_file.read_text()).get("key", ""))
+    except (OSError, ValueError, AttributeError):
+        pass
+    text = str(value)
+    for secret in secrets:
+        if isinstance(secret, str) and secret:
+            text = text.replace(secret, "[REDACTED]")
+    text = re.sub(r"(?i)KG[AR]T_[a-z0-9_-]+", "[REDACTED]", text)
+    text = re.sub(r"(?i)(Bearer\s+)\S+", r"\1[REDACTED]", text)
+    text = re.sub(r"(?i)([?&](?:token|key|api_key|access_token)=)[^&\s]+", r"\1[REDACTED]", text)
+    return text[:800]
+
+
+def report_auth_failure(exc, stage="authentication"):
     """Expose actionable diagnostics without printing credentials or API bodies."""
     versions = {}
     for name in ("kaggle", "kagglesdk"):
@@ -30,6 +53,7 @@ def report_auth_failure(exc):
         "python": sys.executable,
         "packages": versions,
         "error_type": type(exc).__name__,
+        "stage": stage,
         "access_token_file_nonempty": (config / "access_token").is_file() and (config / "access_token").stat().st_size > 0,
         "legacy_credentials_file_exists": (config / "kaggle.json").is_file(),
         "KAGGLE_API_TOKEN_present": bool(os.environ.get("KAGGLE_API_TOKEN", "").strip()),
@@ -37,9 +61,21 @@ def report_auth_failure(exc):
     }
     if isinstance(exc, ModuleNotFoundError):
         info["missing_module"] = exc.name
-    status = getattr(getattr(exc, "response", None), "status_code", None)
+    else:
+        info["error_detail"] = safe_error_text(exc, config)
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
     if status is not None:
         info["http_status"] = int(status)
+        info["response_content_type"] = getattr(response, "headers", {}).get("Content-Type", "")
+        try:
+            body = response.json()
+            if isinstance(body, dict):
+                message = body.get("message") or body.get("error") or body.get("detail")
+                if message:
+                    info["server_message"] = safe_error_text(message, config)
+        except (ValueError, AttributeError):
+            pass
     print(json.dumps(info, indent=2), file=sys.stderr)
 
 
@@ -111,8 +147,9 @@ def main(argv=None):
             page_token = field(page, "next_page_token", "nextPageToken")
             if not page_token:
                 break
-    except Exception:
-        raise SystemExit("Could not list competition files. Verify Kaggle authentication and accepted competition rules.") from None
+    except Exception as exc:
+        report_auth_failure(exc, stage="list_competition_files")
+        raise SystemExit("Could not list competition files (safe diagnostics above). No download was started.") from None
     if not files:
         raise SystemExit("Kaggle returned no files; download was not started.")
     sizes = [field(file, "total_bytes", "totalBytes", "size") for file in files]
@@ -135,8 +172,9 @@ def main(argv=None):
     archive_dir.mkdir(parents=True, exist_ok=True)
     try:
         api.competition_download_files(COMPETITION, path=str(archive_dir), quiet=False)
-    except Exception:
-        raise SystemExit("Official download failed. Verify access/rules and rerun; no dataset was indexed.") from None
+    except Exception as exc:
+        report_auth_failure(exc, stage="download_competition_files")
+        raise SystemExit("Official download failed (safe diagnostics above); no dataset was indexed.") from None
     archive = archive_dir / f"{COMPETITION}.zip"
     count = extract_training(archive, args.output_dir)
     (args.output_dir / "download_provenance.json").write_text(json.dumps({**listing, "extracted_files": count}, indent=2), encoding="utf-8")
