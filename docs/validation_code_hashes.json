@@ -1,0 +1,24 @@
+{
+  "checked_utc": "2026-11-27T19:27:45.257962+00:00",
+  "sha256": {
+    "src/forgery/__init__.py": "18a27404f5e76c59463248150970594e13181bd2badf7e6bc661a9b959abc086",
+    "src/forgery/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
+    "src/forgery/calibration.py": "71c3fcc68a4a0b34fb3a2194227c0f516ebb4355e470ee073c2462894b465d1b",
+    "src/forgery/classical.py": "6cc863b347e9e90c87dd5343857f1fa16ac26fa34f0986bc66eba4e80832c079",
+    "src/forgery/cli.py": "95ef9de259d9f147872a9eb8b042aad6ed03a36751b735f107235f28836716dd",
+    "src/forgery/data.py": "d34bade03b275b56ae3d9d5616a79c6d84c734e890b8db552c46de964696dca1",
+    "src/forgery/eda.py": "ffc088e6423444b16ee1dd70059d1e9149efe42c89f5f137ef917432d65aac44",
+    "src/forgery/metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc",
+    "src/forgery/neural.py": "897bce3573ce42806887a08433d9238b318dee052725ca0f47047f80f4e6ec74",
+    "src/forgery/training.py": "5e87a1ba18a26be8a3955b0cb5b511abf23435d2001832a7149befb785e23aac",
+    "slurm/common.sh": "5eefcd018ec3264ee27aa437e478a1386917bcc16465c0f1c5ba54a948048114",
+    "slurm/submit_all.sh": "65055d05130773727adedcb47fdc7f4087a2e026cb2adad47a45f58dc06a3a64",
+    "slurm/calibrate.sbatch": "92d65e5b9931bfff2dc514c7c3cb40492d042ba1769402b26302b681d4ec6994",
+    "slurm/classical.sbatch": "8efc13080bae042e074072169f1dc2ce44cdd7103c1dfec89d28d423481ebb40",
+    "slurm/prepare.sbatch": "b90db3aa9043522163b85a3d946869f67c1bd37d66fab5a5f9db0dbdbd563ab8",
+    "slurm/probe.sbatch": "d243deb796b47a1666c606474fa02247717d7b8bd440cf59266afd1ae1d86977",
+    "slurm/train.sbatch": "55d7483244404c852a271aa1304330ae458f820b04e161d33bf17b9592a9d9ba",
+    "scripts/download_data.sh": "2646a11d9958790e02cefbc0e796e5791508730c44330622eccde96054b4dc83",
+    "scripts/setup_cluster.sh": "142320aec493c6ce955def0f7885d3f893849aaa2e1db6bc6c92435858b049dd"
+  }
+}

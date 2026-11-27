@@ -1,0 +1,117 @@
+"""Download the official competition archive and extract labelled training files.
+
+Requires Kaggle authentication and previously accepted competition rules. Run
+--list-only first to inspect size. Credentials are never printed or persisted.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import zipfile
+from pathlib import Path, PurePosixPath
+
+COMPETITION = "recodai-luc-scientific-image-forgery-detection"
+
+
+def select_training_member(name):
+    parts = PurePosixPath(name.replace("\\", "/")).parts
+    return bool(parts) and ".." not in parts and parts[0] in {"train_images", "train_masks"}
+
+
+def extract_training(archive: Path, output: Path):
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with zipfile.ZipFile(archive) as zipped:
+        for member in zipped.infolist():
+            if member.is_dir() or not select_training_member(member.filename):
+                continue
+            destination = (output / member.filename.replace("\\", "/")).resolve()
+            if not destination.is_relative_to(output):
+                raise ValueError(f"Archive member escapes destination: {member.filename}")
+            # Archive symlinks are never materialized; bytes are written as regular files.
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            if destination.exists():
+                raise FileExistsError(f"Refusing to replace existing dataset file: {destination}")
+            with zipped.open(member) as source, destination.open("wb") as target:
+                shutil.copyfileobj(source, target, length=1024 * 1024)
+            count += 1
+    if not count:
+        raise ValueError("Archive contained no train_images/ or train_masks/ files.")
+    return count
+
+
+def field(value, *names, default=None):
+    for name in names:
+        item = value.get(name) if isinstance(value, dict) else getattr(value, name, None)
+        if item is not None:
+            return item
+    return default
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=Path("data/raw"))
+    parser.add_argument("--max-gb", type=float, default=5.0, help="Maximum listed uncompressed size; explicit cap before downloading")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--list-only", action="store_true")
+    mode.add_argument("--archive", type=Path, help="Extract an archive already downloaded from Kaggle; no credentials required")
+    args = parser.parse_args(argv)
+    if args.max_gb <= 0:
+        parser.error("--max-gb must be positive")
+    if args.archive:
+        with zipfile.ZipFile(args.archive) as zipped:
+            selected_size = sum(info.file_size for info in zipped.infolist() if select_training_member(info.filename))
+        if selected_size > args.max_gb * 1024**3:
+            raise SystemExit("Training archive exceeds --max-gb; inspect before explicitly increasing the cap.")
+        print(f"Extracted {extract_training(args.archive, args.output_dir)} training files.")
+        return
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        api = KaggleApi()
+        api.authenticate()
+    except Exception as exc:
+        raise SystemExit("Kaggle access is not configured. Install .[download], configure Kaggle credentials outside this repository, and accept the competition rules at https://www.kaggle.com/competitions/recodai-luc-scientific-image-forgery-detection/rules . No token should be sent in chat.") from None
+    files, page_token = [], None
+    try:
+        while True:
+            page = api.competition_list_files(COMPETITION, page_token=page_token, page_size=100)
+            files.extend(field(page, "files", default=[]))
+            page_token = field(page, "next_page_token", "nextPageToken")
+            if not page_token:
+                break
+    except Exception:
+        raise SystemExit("Could not list competition files. Verify Kaggle authentication and accepted competition rules.") from None
+    if not files:
+        raise SystemExit("Kaggle returned no files; download was not started.")
+    sizes = [field(file, "total_bytes", "totalBytes", "size") for file in files]
+    if any(size is None or not isinstance(size, (int, float)) for size in sizes):
+        raise SystemExit("Kaggle did not provide reliable file sizes; download was not started. Use a manually downloaded --archive.")
+    total = int(sum(sizes))
+    training = int(sum(size for file, size in zip(files, sizes) if select_training_member(field(file, "name", default=""))))
+    listing = {"competition": COMPETITION, "file_count": len(files), "listed_total_GiB": total / 1024**3, "labelled_training_GiB": training / 1024**3, "note": "One bulk archive download; only train_images/ and train_masks/ are extracted. Supplemental and Kaggle test data are not indexed or used."}
+    print(json.dumps(listing, indent=2), flush=True)
+    if args.list_only:
+        return
+    if total > args.max_gb * 1024**3:
+        raise SystemExit("Listed dataset exceeds --max-gb. Inspect the listing before explicitly increasing the cap.")
+    if (args.output_dir / "train_images").exists() or (args.output_dir / "train_masks").exists():
+        raise SystemExit("Dataset destination already contains training data; use it directly or choose another output directory.")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    if shutil.disk_usage(args.output_dir).free < 2.2 * total:
+        raise SystemExit("Insufficient free space for archive plus extracted training data.")
+    archive_dir = args.output_dir.parent / "archives"
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        api.competition_download_files(COMPETITION, path=str(archive_dir), quiet=False)
+    except Exception:
+        raise SystemExit("Official download failed. Verify access/rules and rerun; no dataset was indexed.") from None
+    archive = archive_dir / f"{COMPETITION}.zip"
+    count = extract_training(archive, args.output_dir)
+    (args.output_dir / "download_provenance.json").write_text(json.dumps({**listing, "extracted_files": count}, indent=2), encoding="utf-8")
+    print(f"Extracted {count} labelled training files to {args.output_dir}. Archive retained at {archive}.")
+
+
+if __name__ == "__main__":
+    main()

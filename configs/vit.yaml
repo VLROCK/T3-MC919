@@ -1,0 +1,43 @@
+method: vit
+model:
+  family: vit
+  # Public ImageNet-21k pretraining followed by ImageNet-1k fine-tuning.
+  # No weights trained on the forgery competition are used.
+  backbone: vit_small_patch16_224.augreg_in21k_ft_in1k
+  pretrained: true
+  input_size: 512
+  # Statistics specified by this timm AugReg pretrained checkpoint.
+  mean: [0.5, 0.5, 0.5]
+  std: [0.5, 0.5, 0.5]
+  drop_path_rate: 0.0
+training:
+  epochs: 30
+  warmup_epochs: 3
+  batch_size: 2
+  accumulation_steps: 8
+  workers: 2
+  seed: 42
+  device: auto
+  amp: true
+  freeze_encoder_bn: true
+  encoder_lr: 0.00003
+  decoder_lr: 0.0003
+  warmup_lr: 0.001
+  weight_decay: 0.0001
+  min_lr: 0.000001
+  patience: 8
+  gradient_clip: 1.0
+  # Preserve exact float32 sigmoid maps used for validation and final inference.
+  probability_dtype: float32
+augmentation:
+  horizontal_flip: 0.5
+  vertical_flip: 0.5
+  rotate90: 0.5
+  brightness_contrast_probability: 0.2
+  brightness_limit: 0.1
+  contrast_limit: 0.1
+postprocess:
+  threshold: 0.5
+  min_area_fraction: 0.0001
+  grouping: components
+  max_instances: 64

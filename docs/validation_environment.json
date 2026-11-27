@@ -1,0 +1,48 @@
+{
+  "python": "3.12.2",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.0.0",
+    "pandas": "2.2.2",
+    "scipy": "1.16.1",
+    "scikit-learn": "1.7.1",
+    "opencv-python": "4.13.0.92",
+    "numba": "0.68.1",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "timm": "1.0.31",
+    "segmentation-models-pytorch": "0.5.0"
+  },
+  "slurm_job_id": null,
+  "cuda_visible_devices": null,
+  "verification_device": "CPU",
+  "pretrained_smoke": "Both real public pretrained backbones loaded offline from cache and returned finite 1x1x512x512 outputs; see pretrained_smoke.json.",
+  "dataset_status": "Real competition data and credentials unavailable. No dataset metrics or full training results claimed.",
+  "tests": {
+    "full_suite": {
+      "passed": 119,
+      "skipped": 0,
+      "seconds": 50.49,
+      "command": "python -m pytest -q"
+    },
+    "cluster_scripts_after_python_cuda_configuration": {
+      "passed": 13,
+      "seconds": 1.8,
+      "real_scheduler_used": false
+    }
+  },
+  "cluster_target": {
+    "python": "/usr/bin/python3.13",
+    "torch": "2.11.0",
+    "torchvision": "0.26.0",
+    "wheel_index": "https://download.pytorch.org/whl/cu128",
+    "gpu": "NVIDIA L40S",
+    "driver_reported_by_user": "570.181",
+    "account": "recod",
+    "partition": "l40s",
+    "max_simultaneous_gpus": 1,
+    "cpus_per_job": 4,
+    "memory_per_job": "16G",
+    "executed_on_cluster": false
+  }
+}
