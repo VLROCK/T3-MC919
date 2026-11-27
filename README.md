@@ -31,6 +31,8 @@ O protocolo científico, as escolhas e os papers estão em [docs/protocolo.md](d
    .venv/bin/python scripts/download_data.py --archive /caminho/dataset.zip --output-dir data/raw --max-gb 5
    ```
 
+   Se o Kaggle responder HTTP 429, pare as tentativas até terminar a pausa indicada pelo script. O downloader respeita `Retry-After` quando informado; caso contrário, estabelece uma pausa local de 15 minutos, sem garantir que o limite remoto já terá sido liberado. Não faz tentativas automáticas. A listagem tem intervalo de dois segundos entre páginas; páginas bem-sucedidas são salvas em `.cache/kaggle/competition-files.json` para retomar de onde parou. Listagens completas são reutilizadas por 24 horas, inclusive entre `--list-only` e o download, reduzindo chamadas à API. Execute apenas um downloader de cada vez. O modo `--archive` permite usar o ZIP baixado no navegador sem consultar a API do cluster.
+
 3. Baixe os backbones públicos antes dos jobs, pois a execução SLURM opera sem acesso ao Hugging Face:
 
    ```bash

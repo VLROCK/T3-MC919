@@ -8,14 +8,76 @@ from __future__ import annotations
 import argparse
 import importlib.metadata
 import json
+import math
 import os
 import re
 import shutil
 import sys
+import time
 import zipfile
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path, PurePosixPath
 
 COMPETITION = "recodai-luc-scientific-image-forgery-detection"
+
+
+def retry_delay(exc):
+    """Honor Retry-After; use a conservative 15-minute pause when absent."""
+    value = getattr(getattr(exc, "response", None), "headers", {}).get("Retry-After")
+    if value:
+        try:
+            return max(1, int(value))
+        except ValueError:
+            try:
+                date = parsedate_to_datetime(value)
+                if date.tzinfo is None:
+                    date = date.replace(tzinfo=timezone.utc)
+                return max(1, int(date.timestamp() - time.time()) + 1)
+            except (ValueError, TypeError, OverflowError):
+                pass
+    return 900
+
+
+def save_listing_state(path, state):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state), encoding="utf-8")
+    temporary.replace(path)
+
+
+def load_listing_state(path):
+    if path.exists():
+        state = json.loads(path.read_text(encoding="utf-8"))
+        remaining = state.get("retry_not_before", 0) - time.time()
+        if remaining > 0:
+            raise SystemExit(f"Kaggle cooldown active: wait {math.ceil(remaining)} seconds before retrying. No API request was made.")
+        if state.get("competition") == COMPETITION and time.time() - state.get("created_at", 0) < 86400:
+            return state
+    return {"competition": COMPETITION, "created_at": time.time(), "files": [], "next_page_token": None, "complete": False}
+
+
+def record_rate_limit(exc, path):
+    if getattr(getattr(exc, "response", None), "status_code", None) != 429:
+        return
+    state = load_listing_state(path)
+    delay = retry_delay(exc)
+    state["retry_not_before"] = time.time() + delay
+    save_listing_state(path, state)
+    print(f"Kaggle rate limit: pause {delay} seconds. Successful listing pages were preserved; no automatic retry.", file=sys.stderr)
+
+
+def list_files_cached(api, path):
+    state = load_listing_state(path)
+    while not state["complete"]:
+        if state["files"]:
+            time.sleep(2)
+        page = api.competition_list_files(COMPETITION, page_token=state["next_page_token"], page_size=100)
+        state["files"].extend({"name": field(item, "name", default=""), "total_bytes": field(item, "total_bytes", "totalBytes", "size")} for item in field(page, "files", default=[]))
+        state["next_page_token"] = field(page, "next_page_token", "nextPageToken")
+        state["complete"] = not bool(state["next_page_token"])
+        save_listing_state(path, state)
+    return state["files"]
 
 
 def safe_error_text(value, config):
@@ -119,6 +181,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=Path("data/raw"))
     parser.add_argument("--max-gb", type=float, default=5.0, help="Maximum listed uncompressed size; explicit cap before downloading")
+    parser.add_argument("--listing-cache", type=Path, default=Path(".cache/kaggle/competition-files.json"), help="Preserves successful pages and cooldown; completed listing reused for 24 hours")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--list-only", action="store_true")
     mode.add_argument("--archive", type=Path, help="Extract an archive already downloaded from Kaggle; no credentials required")
@@ -132,22 +195,19 @@ def main(argv=None):
             raise SystemExit("Training archive exceeds --max-gb; inspect before explicitly increasing the cap.")
         print(f"Extracted {extract_training(args.archive, args.output_dir)} training files.")
         return
+    load_listing_state(args.listing_cache)  # Enforce cooldown before token introspection or other API calls.
     try:
         from kaggle.api.kaggle_api_extended import KaggleApi
         api = KaggleApi()
         api.authenticate()
     except (Exception, SystemExit) as exc:
+        record_rate_limit(exc, args.listing_cache)
         report_auth_failure(exc)
         raise SystemExit("Kaggle client initialization failed (safe diagnostics above). Check .venv dependencies and Kaggle authentication. Never share your token or credential files.") from None
-    files, page_token = [], None
     try:
-        while True:
-            page = api.competition_list_files(COMPETITION, page_token=page_token, page_size=100)
-            files.extend(field(page, "files", default=[]))
-            page_token = field(page, "next_page_token", "nextPageToken")
-            if not page_token:
-                break
+        files = list_files_cached(api, args.listing_cache)
     except Exception as exc:
+        record_rate_limit(exc, args.listing_cache)
         report_auth_failure(exc, stage="list_competition_files")
         raise SystemExit("Could not list competition files (safe diagnostics above). No download was started.") from None
     if not files:
@@ -173,6 +233,7 @@ def main(argv=None):
     try:
         api.competition_download_files(COMPETITION, path=str(archive_dir), quiet=False)
     except Exception as exc:
+        record_rate_limit(exc, args.listing_cache)
         report_auth_failure(exc, stage="download_competition_files")
         raise SystemExit("Official download failed (safe diagnostics above); no dataset was indexed.") from None
     archive = archive_dir / f"{COMPETITION}.zip"

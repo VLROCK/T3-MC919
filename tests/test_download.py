@@ -16,6 +16,12 @@ download = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(download)
 
 
+@pytest.fixture(autouse=True)
+def isolated_listing_cache(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(download.time, "sleep", lambda seconds: None)
+
+
 def make_archive(path, members):
     with zipfile.ZipFile(path, "w") as archive:
         for name, payload in members.items():
@@ -211,8 +217,66 @@ def test_listing_failure_reports_http_status_and_redacted_server_message(tmp_pat
         download.main(["--list-only"])
     output = capsys.readouterr().err
     assert secret not in output
-    info = json.loads(output)
+    info = json.loads(output[output.index("{"):])
     assert info["stage"] == "list_competition_files"
     assert info["http_status"] == status
     assert info["server_message"] == "Request refused [REDACTED]"
     assert not api.download_calls
+
+
+def test_completed_listing_is_reused_without_api_requests(tmp_path):
+    cache = tmp_path / "listing.json"
+    api = FakeKaggleApi([{"files": [{"name": "train_masks/a.npy", "totalBytes": 12}]}])
+    first = download.list_files_cached(api, cache)
+    assert download.list_files_cached(api, cache) == first
+    assert len(api.list_calls) == 1
+
+
+def test_rate_limit_resumes_last_successful_page_after_cooldown(tmp_path, monkeypatch):
+    from requests import HTTPError, Response
+    cache = tmp_path / "listing.json"
+    monkeypatch.setattr(download.time, "time", lambda: 1000)
+    first_page = {"files": [{"name": "a", "totalBytes": 1}], "next_page_token": "page-two"}
+    response = Response()
+    response.status_code = 429
+    response.headers["Retry-After"] = "120"
+    error = HTTPError("rate limit", response=response)
+    api = FakeKaggleApi([first_page])
+    calls = []
+    def request(competition, **kwargs):
+        calls.append(kwargs["page_token"])
+        if len(calls) == 1:
+            return first_page
+        raise error
+    api.competition_list_files = request
+    with pytest.raises(HTTPError):
+        download.list_files_cached(api, cache)
+    download.record_rate_limit(error, cache)
+    with pytest.raises(SystemExit, match="120 seconds"):
+        download.load_listing_state(cache)
+    monkeypatch.setattr(download.time, "time", lambda: 1121)
+    resumed = FakeKaggleApi([{"files": [{"name": "b", "totalBytes": 2}]}])
+    assert len(download.list_files_cached(resumed, cache)) == 2
+    assert resumed.list_calls[0][1] == "page-two"
+
+
+def test_cooldown_blocks_before_authentication(tmp_path, monkeypatch):
+    cache = tmp_path / "cache.json"
+    download.save_listing_state(cache, {"retry_not_before": download.time.time() + 300})
+    api = FakeKaggleApi([])
+    install_fake_api(monkeypatch, api)
+    with pytest.raises(SystemExit, match="No API request"):
+        download.main(["--list-only", "--listing-cache", str(cache)])
+    assert api.auth_calls == 0
+
+
+def test_retry_after_date_and_missing_header(monkeypatch):
+    from requests import HTTPError, Response
+    response = Response()
+    response.status_code = 429
+    response.headers["Retry-After"] = "Thu, 01 Jan 1970 00:20:00 GMT"
+    monkeypatch.setattr(download.time, "time", lambda: 1000)
+    error = HTTPError(response=response)
+    assert download.retry_delay(error) == 201
+    response.headers.clear()
+    assert download.retry_delay(error) == 900
