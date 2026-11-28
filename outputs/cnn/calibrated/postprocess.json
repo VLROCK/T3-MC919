@@ -1,0 +1,12 @@
+{
+  "postprocess": {
+    "threshold": 0.7,
+    "min_area_fraction": 0.001,
+    "grouping": "all",
+    "max_instances": 64
+  },
+  "checkpoint_sha256": "dd8f98122e5b0602465decb8a51c23ab863532e9fe38fd1d06b09b466e717746",
+  "val_csv_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+  "split": "val",
+  "selection_metric": "official S"
+}

@@ -1,0 +1,25 @@
+image_id,case_id,group_id,image_path,mask_path,label,width,height,aspect_ratio,megapixels,gray_std,n_instances,n_components_in_instances,foreground_fraction,smallest_instance_fraction,instances_disappeared_at_512,instances_under_4px_at_512,selection_reason
+train:authentic:6580,6580,g002256,train_images/authentic/6580.png,,0,512,512,1.0,0.262144,34.2887077331543,0,0,0.0,,0,0,amostra aleatória com semente fixa
+train:authentic:2050,2050,g000433,train_images/authentic/2050.png,,0,256,256,1.0,0.065536,35.224334716796875,0,0,0.0,,0,0,amostra aleatória com semente fixa
+train:forged:43120,43120,g001381,train_images/forged/43120.png,train_masks/43120.npy,1,431,1005,0.42885572139303485,0.433155,8.963127136230469,1,2,0.014253558195103369,0.014253558195103369,0,0,amostra aleatória com semente fixa
+train:forged:16227,16227,g002699,train_images/forged/16227.png,train_masks/16227.npy,1,638,512,1.24609375,0.326656,27.106781005859375,2,4,0.014443328761755485,0.005663450235109718,0,0,amostra aleatória com semente fixa
+train:forged:3062,3062,g000846,train_images/forged/3062.png,train_masks/3062.npy,1,687,512,1.341796875,0.351744,45.49607849121094,2,4,0.002601323689956332,0.001077488173216885,0,0,amostra aleatória com semente fixa
+train:forged:52524,52524,g001752,train_images/forged/52524.png,train_masks/52524.npy,1,568,118,4.813559322033898,0.067024,7.400531768798828,1,2,0.17483289567915972,0.17483289567915972,0,0,amostra aleatória com semente fixa
+train:authentic:20753,20753,g000447,train_images/authentic/20753.png,,0,562,119,4.722689075630252,0.066878,28.51698875427246,0,0,0.0,,0,0,amostra aleatória com semente fixa
+train:authentic:64589,64589,g002220,train_images/authentic/64589.png,,0,3888,2592,1.5,10.077696,24.598173141479492,0,0,0.0,,0,0,amostra aleatória com semente fixa
+train:authentic:21331,21331,g000475,train_images/authentic/21331.png,,0,276,397,0.6952141057934509,0.109572,42.7654914855957,0,0,0.0,,0,0,amostra aleatória com semente fixa
+train:forged:35467,35467,g001035,train_images/forged/35467.png,train_masks/35467.npy,1,1024,1024,1.0,1.048576,33.61102294921875,1,2,0.000942230224609375,0.000942230224609375,0,0,amostra aleatória com semente fixa
+train:forged:7050,7050,g002276,train_images/forged/7050.png,train_masks/7050.npy,1,1600,1200,1.3333333333333333,1.92,6.990675926208496,1,4,0.002932291666666667,0.002932291666666667,0,0,amostra aleatória com semente fixa
+train:authentic:35471,35471,g001036,train_images/authentic/35471.png,,0,1600,1200,1.3333333333333333,1.92,4.612374305725098,0,0,0.0,,0,0,amostra aleatória com semente fixa
+train:forged:43787,43787,g001407,train_images/forged/43787.png,train_masks/43787.npy,1,1280,1024,1.25,1.31072,18.877180099487305,2,5,0.00149993896484375,1.52587890625e-06,1,1,região pequena
+train:forged:12150,12150,g002487,train_images/forged/12150.png,train_masks/12150.npy,1,748,512,1.4609375,0.382976,19.76766014099121,5,10,0.01775045955882353,0.003316134692513369,0,0,múltiplas instâncias
+train:forged:26121,26121,g000676,train_images/forged/26121.png,train_masks/26121.npy,1,1192,64,18.625,0.076288,70.08767700195312,1,2,0.16802118288590603,0.16802118288590603,0,0,razão de aspecto alta
+train:forged:42832,42832,g001374,train_images/forged/42832.png,train_masks/42832.npy,1,124,1001,0.12387612387612387,0.124124,47.60686492919922,1,2,0.007581128548870484,0.007581128548870484,0,0,razão de aspecto baixa
+train:forged:55949,55949,g004557,train_images/forged/55949.png,train_masks/55949.npy,1,1600,1200,1.3333333333333333,1.92,1.1734592914581299,1,2,0.008333333333333333,0.008333333333333333,0,0,baixo contraste global
+train:authentic:49351,49351,g001615,train_images/authentic/49351.png,,0,2592,3888,0.6666666666666666,10.077696,25.520240783691406,0,0,0.0,,0,0,autêntica para inspeção de padrões repetitivos
+train:forged:12557,12557,g000120,train_images/forged/12557.png,train_masks/12557.npy,1,2592,3888,0.6666666666666666,10.077696,45.39989471435547,3,5,0.08063886824925062,1.5876644820403393e-06,1,1,região pequena
+train:forged:9759,9759,g005117,train_images/forged/9759.png,train_masks/9759.npy,1,512,526,0.973384030418251,0.269312,26.751066207885742,5,10,0.015528457699619773,0.002213046577946768,0,0,múltiplas instâncias
+train:authentic:26121,26121,g000676,train_images/authentic/26121.png,,0,1192,64,18.625,0.076288,67.5096664428711,0,0,0.0,,0,0,razão de aspecto alta
+train:authentic:42832,42832,g001374,train_images/authentic/42832.png,,0,124,1001,0.12387612387612387,0.124124,48.02278518676758,0,0,0.0,,0,0,razão de aspecto baixa
+train:forged:26020,26020,g003144,train_images/forged/26020.png,train_masks/26020.npy,1,526,169,3.1124260355029585,0.088894,1.667775273323059,1,2,0.07694557562940131,0.07694557562940131,0,0,baixo contraste global
+train:authentic:51101,51101,g001699,train_images/authentic/51101.png,,0,2592,3888,0.6666666666666666,10.077696,26.833642959594727,0,0,0.0,,0,0,autêntica para inspeção de padrões repetitivos

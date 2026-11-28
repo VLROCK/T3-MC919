@@ -1,0 +1,30 @@
+{
+  "S": 0.46344647519582244,
+  "n_images": 766,
+  "accuracy": 0.46344647519582244,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      355,
+      0
+    ],
+    [
+      411,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.0,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": 0.0,
+  "authentic_baseline_S": 0.46344647519582244,
+  "inference_seconds_total": 0.000527113676071167,
+  "inference_seconds_mean": 6.881379583174503e-07,
+  "inference_seconds_median": 5.848705768585205e-07,
+  "timing_note": "Includes model/method prediction, excludes image loading and official RLE; first image includes warm-up."
+}

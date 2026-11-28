@@ -1,0 +1,53 @@
+Python 3.13.18
+{
+  "S": 0.5603863391930809,
+  "n_images": 766,
+  "accuracy": 0.7911227154046997,
+  "precision": 0.8293963254593176,
+  "recall": 0.7688564476885644,
+  "F1_image": 0.797979797979798,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      290,
+      65
+    ],
+    [
+      95,
+      316
+    ]
+  ],
+  "authentic_false_positive_rate": 0.18309859154929578,
+  "oF1_detected_forged": 0.44068334120854424,
+  "oF1_all_forged": 0.33882222827712893,
+  "authentic_baseline_S": 0.46344647519582244
+}
+{
+  "S": 0.5882110652983105,
+  "n_images": 766,
+  "accuracy": 0.8080939947780679,
+  "precision": 0.8219512195121951,
+  "recall": 0.8199513381995134,
+  "F1_image": 0.8209500609013398,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      282,
+      73
+    ],
+    [
+      74,
+      337
+    ]
+  ],
+  "authentic_false_positive_rate": 0.2056338028169014,
+  "oF1_detected_forged": 0.5002067537641119,
+  "oF1_all_forged": 0.4101451971253181,
+  "authentic_baseline_S": 0.46344647519582244
+}

@@ -1,0 +1,18 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-5.14.0-570.37.1.el9_6.x86_64-x86_64-with-glibc2.34",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "opencv-python-headless": "4.14.0.94",
+    "numba": "0.68.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "timm": "1.0.31",
+    "segmentation-models-pytorch": "0.5.0"
+  },
+  "slurm_job_id": "198127",
+  "cuda_visible_devices": "0"
+}

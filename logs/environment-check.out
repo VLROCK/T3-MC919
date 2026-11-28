@@ -1,0 +1,8 @@
+Python 3.13.18
+dl-05
+Executable: /home/victor.roquetto/T3-MC919/.venv/bin/python
+Runtime: /home/victor.roquetto/T3-MC919/.python/cpython-3.13.18-linux-x86_64-gnu
+Torch: 2.11.0+cu128
+cnn public weights, imports and CPU forward OK
+vit public weights, imports and CPU forward OK
+ENVIRONMENT_OK

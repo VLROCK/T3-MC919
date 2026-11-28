@@ -1,0 +1,40 @@
+Python 3.13.18
+{
+  "schema_version": 1,
+  "seed": 42,
+  "method": "StratifiedGroupKFold(n_splits=20), folds 0:14/14:17/17:20",
+  "dataset_fingerprint": "039a4be6024731f9752cf45434f40ab6ff2143923924f1a622e8496f93b134d9",
+  "case_id_source": "case_mapping.csv image_path/case_id when provided; otherwise exact filename stem",
+  "grouping": "union of equal case_id and equal SHA256 of decoded RGB pixels plus image dimensions",
+  "target_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_images": 5128,
+  "total_groups": 2751,
+  "partitions": {
+    "train": {
+      "images": 3594,
+      "fraction": 0.7008580343213728,
+      "groups": 1929,
+      "authentic": 1665,
+      "forged": 1929
+    },
+    "val": {
+      "images": 766,
+      "fraction": 0.14937597503900157,
+      "groups": 411,
+      "authentic": 355,
+      "forged": 411
+    },
+    "test": {
+      "images": 768,
+      "fraction": 0.1497659906396256,
+      "groups": 411,
+      "authentic": 357,
+      "forged": 411
+    }
+  },
+  "warnings": []
+}

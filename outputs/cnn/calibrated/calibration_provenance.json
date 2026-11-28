@@ -1,0 +1,24 @@
+{
+  "split": "val",
+  "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+  "cache_metadata": {
+    "epoch": 19,
+    "split": "val",
+    "postprocess": {
+      "threshold": 0.5,
+      "min_area_fraction": 0.0001,
+      "grouping": "components",
+      "max_instances": 64
+    },
+    "val_csv_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+    "checkpoint_sha256": "dd8f98122e5b0602465decb8a51c23ab863532e9fe38fd1d06b09b466e717746",
+    "probability_dtype": "float32",
+    "metrics": {
+      "S": 0.46426080460559566,
+      "n_images": 766,
+      "validation_loss": 0.19534332140836094
+    }
+  },
+  "n_candidates": 40,
+  "selection_metric": "official S"
+}
