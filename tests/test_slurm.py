@@ -78,6 +78,7 @@ def usable_bash():
 @pytest.mark.parametrize("relative", [
     "scripts/setup_cluster.sh", "slurm/common.sh", "slurm/submit_all.sh",
     "slurm/prepare.sbatch", "slurm/classical.sbatch", "slurm/train.sbatch", "slurm/probe.sbatch", "slurm/calibrate.sbatch",
+    "scripts/bootstrap_shared_python.sh", "slurm/check_environment.sbatch",
 ])
 def test_shell_syntax(relative, usable_bash):
     command = [usable_bash, "-n", (ROOT / relative).as_posix()]
@@ -154,3 +155,71 @@ def test_submission_failure_does_not_submit_downstream_jobs(tmp_path, usable_bas
     submitted = read_submissions(log)
     assert len(submitted) == 2
     assert all(args[-1] not in {"slurm/train.sbatch", "slurm/calibrate.sbatch"} for args in submitted)
+
+
+def test_environment_probe_is_cpu_only_and_bounded():
+    job = directives(ROOT / 'slurm/check_environment.sbatch')
+    assert job['cpus-per-task'] == '1'
+    assert job['mem'] == '2G'
+    assert job['time'] == '00:05:00'
+    assert 'gres' not in job and 'gpus' not in job
+
+
+def shared_setup_project(tmp_path):
+    project = tmp_path / 'shared project'
+    scripts = project / 'scripts'
+    scripts.mkdir(parents=True)
+    for name in ('setup_cluster.sh', 'bootstrap_shared_python.sh'):
+        shutil.copyfile(ROOT / 'scripts' / name, scripts / name)
+    runtime = project / '.python/runtime'
+    (runtime / 'bin').mkdir(parents=True)
+    python = runtime / 'bin/python'
+    python.write_text('''#!/usr/bin/env bash
+set -euo pipefail
+if [[ "$1" == -c ]]; then
+  if [[ "$2" == *sys.base_prefix* ]]; then printf '%s\\n' "$FAKE_RUNTIME"; fi
+elif [[ "$1" == -m && "$2" == venv ]]; then
+  mkdir -p "$3/bin"
+  cp "$0" "$3/bin/python"
+else
+  printf '%s\\n' "$*" >> "$FAKE_PYTHON_CALLS"
+fi
+''', encoding='utf-8', newline='\n')
+    python.chmod(0o755)
+    uv = project / '.bootstrap/uv/bin/uv'
+    uv.parent.mkdir(parents=True)
+    uv.write_text('''#!/usr/bin/env bash
+set -euo pipefail
+printf '%s\\n' "$*" >> "$FAKE_UV_CALLS"
+if [[ "$1 $2" == 'python find' ]]; then printf '%s/bin/python\\n' "$FAKE_RUNTIME"; fi
+''', encoding='utf-8', newline='\n')
+    uv.chmod(0o755)
+    environment = dict(os.environ)
+    environment.pop('PYTHON_BIN', None)
+    environment.update(FAKE_RUNTIME=runtime.as_posix(), FAKE_PYTHON_CALLS=(project/'python.log').as_posix(), FAKE_UV_CALLS=(project/'uv.log').as_posix())
+    return project, environment
+
+
+def test_setup_uses_shared_runtime_without_system_python_or_network(tmp_path, usable_bash):
+    project, env = shared_setup_project(tmp_path)
+    result = subprocess.run([usable_bash, (project/'scripts/setup_cluster.sh').as_posix()], env=env, capture_output=True, text=True, timeout=15)
+    assert result.returncode == 0, result.stderr
+    assert (project/'.venv/bin/python').is_file()
+    commands = (project/'uv.log').read_text()
+    assert 'python install --no-bin 3.13' in commands
+    assert 'python find --managed-python 3.13' in commands
+    assert 'torch==2.11.0' in (project/'python.log').read_text()
+
+
+def test_setup_preserves_existing_incompatible_environment(tmp_path, usable_bash):
+    project, env = shared_setup_project(tmp_path)
+    (project/'.venv/bin').mkdir(parents=True)
+    old = project/'.venv/bin/python'
+    old.write_text('#!/usr/bin/env bash\nprintf /usr\\n\n', encoding='utf-8', newline='\n')
+    old.chmod(0o755)
+    before = old.read_bytes()
+    result = subprocess.run([usable_bash, (project/'scripts/setup_cluster.sh').as_posix()], env=env, capture_output=True, text=True, timeout=15)
+    assert result.returncode != 0
+    assert 'renaming' in result.stderr
+    assert old.read_bytes() == before
+    assert not (project/'python.log').exists()

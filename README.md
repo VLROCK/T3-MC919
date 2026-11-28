@@ -6,13 +6,15 @@ O protocolo científico, as escolhas e os papers estão em [docs/protocolo.md](d
 
 ## Executar no cluster informado
 
-1. Clone o projeto em uma pasta compartilhada acessível pelos nós. O setup já usa `/usr/bin/python3.13`, encontrado no seu cluster; o Python 3.9 padrão fica fora deste ambiente. Prepare o ambiente no nó de login:
+1. Clone o projeto em uma pasta compartilhada acessível pelos nós. O setup instala um Python 3.13 gerenciado pelo uv em `.python/`, no diretório compartilhado. Isso evita depender de `/usr/bin/python3.13`, que existe no headnode mas não nos nós de computação. O Python do sistema só inicializa o instalador no headnode. Prepare o ambiente no nó de login:
 
    ```bash
    git clone https://github.com/VLROCK/T3-MC919.git
    cd T3-MC919
    bash scripts/setup_cluster.sh
    ```
+
+   Para migrar o ambiente antigo, preserve-o antes do setup: `mv .venv ".venv-headnode-only-$(date +%Y%m%d-%H%M%S)"`. Depois execute `bash scripts/setup_cluster.sh`. Dados, partições e caches de pesos permanecem em suas pastas. O runtime gerenciado deve ficar no mesmo caminho compartilhado durante o uso da `.venv`. Referência: [Python gerenciado pelo uv](https://docs.astral.sh/uv/guides/install-python/).
 
    O script instala **PyTorch 2.11.0 + torchvision 0.26.0, CUDA 12.8**, e registra `environment-cluster.lock.txt`; não treina modelos. Foram conferidas as wheels oficiais para Linux/Python 3.13. O driver informado, `570.181`, atende ao requisito CUDA 12.8. Fontes: [pares oficiais PyTorch/torchvision](https://pytorch.org/get-started/previous-versions/) e [compatibilidade NVIDIA](https://docs.nvidia.com/cuda/archive/12.8.0/cuda-toolkit-release-notes/index.html).
 
@@ -44,6 +46,11 @@ O protocolo científico, as escolhas e os papers estão em [docs/protocolo.md](d
 4. Submeta o pipeline:
 
    ```bash
+   # Primeiro, verifique a nova instalação em um nó: 1 CPU, 2 GB, nenhuma GPU.
+   mkdir -p logs
+   sbatch --wait slurm/check_environment.sbatch
+   # Confira ENVIRONMENT_OK no arquivo logs/t3-env-<jobid>.out.
+
    export DATA_ROOT="$PWD/data/raw"
    bash slurm/submit_all.sh
    squeue -u "$USER"

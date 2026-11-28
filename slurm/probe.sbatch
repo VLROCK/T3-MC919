@@ -11,4 +11,4 @@
 #SBATCH --output=logs/%x-%j.out
 set -euo pipefail
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
-/usr/bin/python3.13 --version
+"${PROJECT_ROOT:-$SLURM_SUBMIT_DIR}/.venv/bin/python" --version

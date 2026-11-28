@@ -15,9 +15,12 @@ export NUMEXPR_NUM_THREADS="$OMP_NUM_THREADS"
 export HF_HUB_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 if [[ ! -x "$PYTHON_BIN" ]]; then
-  printf '%s\n' 'Missing environment: run bash scripts/setup_cluster.sh first.' >&2
+  printf 'Python is unavailable on node %s: %s\nProject: %s\n' "$(hostname)" "$PYTHON_BIN" "$PROJECT_ROOT" >&2
+  ls -l "$PROJECT_ROOT/.venv/bin/python"* >&2 || true
+  printf '%s\n' 'Check the venv target interpreter; headnode system Python may not exist on compute nodes. Use the shared Python setup.' >&2
   exit 1
 fi
+"$PYTHON_BIN" --version
 if [[ ! -d "$DATA_ROOT/train_images" || ! -d "$DATA_ROOT/train_masks" ]]; then
   printf 'Training data not found in %s. Run scripts/download_data.py or set DATA_ROOT.\n' "$DATA_ROOT" >&2
   exit 1
