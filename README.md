@@ -2,6 +2,8 @@
 
 Etapas 1 e 2 implementadas com seis baselines: **authentic, ORB, SIFT, DCT, U-Net/ResNet34 e ViT-S/16 com decoder linear**. O dataset real não acompanha o repositório; os testes automatizados usam imagens sintéticas. Resultados desses testes não são resultados da competição.
 
+O **pipeline proposto** acrescenta RootSIFT por regiões, DINOv3 pequeno, fusão seletiva e associação em instâncias, mantendo os baselines separados. Inclui síntese de figuras/cópias somente no treino, quatro ablações, diagnóstico de domínio dos suplementares, cache verificado e execução SLURM CPU → GPU → CPU. Os comandos e limitações estão em [docs/pipeline.md](docs/pipeline.md). Comece com `bash scripts/setup_pipeline.sh` e, após definir `DATA_ROOT`, `bash slurm/submit_pipeline.sh`. Nenhum desses comandos avalia o teste reservado.
+
 O protocolo científico, as escolhas e os papers estão em [docs/protocolo.md](docs/protocolo.md). Os parâmetros executáveis estão em `configs/`. A métrica original do Kaggle está preservada em `vendor/metric/` com versão e SHA-256. Nenhum peso treinado por terceiros na competição é utilizado.
 
 ## Executar no cluster informado

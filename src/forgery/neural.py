@@ -179,6 +179,83 @@ def build_model(config: dict[str, Any], pretrained: bool | None = None):
             decoder_channels=tuple(cfg.get("decoder_channels", [256, 128, 64, 32, 16])),
             in_channels=3, classes=1, activation=None,
         )
+    if family == "dino":
+        try:
+            import timm
+        except ImportError as exc:
+            raise ImportError("DINO segmentation requires timm>=1.0.31; install the neural dependencies.") from exc
+
+        class DinoSegmenter(nn.Module):
+            """Spatial DINO tokens plus a small RGB-detail skip decoder.
+
+            The public DINOv3 encoder is a timm Eva implementation with five
+            prefix tokens. Read the encoder's prefix count rather than assuming
+            that only the CLS token precedes the spatial patch grid.
+            """
+            def __init__(self):
+                super().__init__()
+                name = cfg.get("backbone", "vit_small_patch16_dinov3.lvd1689m")
+                if "dinov" not in name:
+                    raise ValueError("The DINO family requires an explicit DINOv2/DINOv3 backbone identifier.")
+                try:
+                    self.backbone = timm.create_model(
+                        name, pretrained=use_pretrained, img_size=size,
+                        num_classes=0, global_pool="",
+                        drop_path_rate=float(cfg.get("drop_path_rate", 0.0)),
+                    )
+                except Exception as exc:
+                    if not use_pretrained:
+                        raise
+                    raise RuntimeError(
+                        "Could not load the configured public DINO backbone. Run scripts/cache_weights.py "
+                        "--configs <the-same-config.yaml> on the internet-enabled headnode before submitting. "
+                        "If Hugging Face requests access, accept the model terms and configure local HF "
+                        "authentication; never put tokens in YAML or chat. There is no automatic backbone fallback."
+                    ) from exc
+                mean, std = normalization_parameters(config)
+                metadata = self.backbone.pretrained_cfg
+                if not (np.allclose(mean, metadata["mean"]) and np.allclose(std, metadata["std"])):
+                    raise ValueError("DINO normalization differs from the configured public checkpoint metadata.")
+                self.patch_size = self.backbone.patch_embed.patch_size
+                channels = int(cfg.get("decoder_channels", 64))
+                if channels < 16 or channels % 8:
+                    raise ValueError("DINO decoder_channels must be a multiple of 8, at least 16.")
+                self.projection = nn.Sequential(
+                    nn.Conv2d(self.backbone.num_features, channels, 1, bias=False),
+                    nn.GroupNorm(8, channels), nn.GELU(),
+                )
+                self.rgb_detail = nn.Sequential(
+                    nn.Conv2d(3, 16, 3, stride=2, padding=1, bias=False),
+                    nn.GroupNorm(4, 16), nn.GELU(),
+                    nn.Conv2d(16, 32, 3, stride=2, padding=1, bias=False),
+                    nn.GroupNorm(8, 32), nn.GELU(),
+                )
+                self.decoder = nn.Sequential(
+                    nn.Conv2d(channels + 32, channels, 3, padding=1, bias=False),
+                    nn.GroupNorm(8, channels), nn.GELU(),
+                    nn.Conv2d(channels, 32, 3, padding=1, bias=False),
+                    nn.GroupNorm(8, 32), nn.GELU(), nn.Conv2d(32, 1, 1),
+                )
+
+            def forward(self, inputs):
+                if any(p.requires_grad for p in self.backbone.parameters()):
+                    tokens = self.backbone.forward_features(inputs)
+                else:
+                    with torch.no_grad():
+                        tokens = self.backbone.forward_features(inputs)
+                tokens = tokens[:, self.backbone.num_prefix_tokens:, :]
+                h = inputs.shape[-2] // self.patch_size[0]
+                w = inputs.shape[-1] // self.patch_size[1]
+                if tokens.shape[1] != h * w:
+                    raise ValueError("DINO spatial token count differs from the patch grid.")
+                dense = tokens.transpose(1, 2).reshape(inputs.shape[0], -1, h, w)
+                dense = self.projection(dense)
+                detail = self.rgb_detail(inputs)
+                dense = F.interpolate(dense, size=detail.shape[-2:], mode="bilinear", align_corners=False)
+                logits = self.decoder(torch.cat([dense, detail], dim=1))
+                return F.interpolate(logits, size=inputs.shape[-2:], mode="bilinear", align_corners=False)
+
+        return DinoSegmenter()
     if family == "vit":
         try:
             import timm
@@ -214,6 +291,37 @@ def build_model(config: dict[str, Any], pretrained: bool | None = None):
 
 def encoder_module(model):
     return model.backbone if hasattr(model, "backbone") else model.encoder
+
+
+def configure_encoder_trainability(model, training_config: dict[str, Any], epoch: int) -> dict[str, int]:
+    """Freeze warmup encoder, then optionally unfreeze only its last blocks.
+
+    Epoch is zero-based. Missing encoder_unfreeze_last_blocks preserves the
+    original CNN/ViT full-fine-tuning behavior. Zero keeps the encoder frozen.
+    Frozen prefix/position embeddings stay frozen for the partial policy.
+    """
+    encoder = encoder_module(model)
+    enabled = int(epoch) >= int(training_config.get("warmup_epochs", 3))
+    partial = training_config.get("encoder_unfreeze_last_blocks")
+    for parameter in encoder.parameters():
+        parameter.requires_grad_(enabled and partial is None)
+    if enabled and partial is not None:
+        count = int(partial)
+        blocks = getattr(encoder, "blocks", None)
+        if count < 0 or blocks is None or count > len(blocks):
+            raise ValueError("encoder_unfreeze_last_blocks must be between zero and the encoder block count.")
+        if count:
+            for block in list(blocks)[-count:]:
+                for parameter in block.parameters():
+                    parameter.requires_grad_(True)
+            for name in ("norm", "fc_norm"):
+                module = getattr(encoder, name, None)
+                if module is not None:
+                    for parameter in module.parameters():
+                        parameter.requires_grad_(True)
+    return {"encoder_trainable_parameters": sum(p.numel() for p in encoder.parameters() if p.requires_grad),
+            "decoder_trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad)
+             - sum(p.numel() for p in encoder.parameters() if p.requires_grad)}
 
 
 def freeze_encoder_batchnorm(model) -> None:

@@ -22,7 +22,7 @@ from typing import Any, Callable
 import numpy as np
 
 from .neural import (
-    Letterbox, build_model, encoder_module, freeze_encoder_batchnorm,
+    Letterbox, build_model, configure_encoder_trainability, encoder_module, freeze_encoder_batchnorm,
     letterbox_image, letterbox_mask, load_checkpoint, normalization_parameters, probability_to_instances,
     restore_probability, select_device,
 )
@@ -114,6 +114,8 @@ def _augment(image: np.ndarray, mask: np.ndarray, rng: np.random.Generator,
 class ForgeryDataset:
     """A map-style PyTorch dataset, importable without importing PyTorch itself."""
     def __init__(self, frame, data_root: str | Path, config: dict[str, Any], augment: bool):
+        if augment and ("split" not in frame or set(frame["split"].astype(str)) != {"train"}):
+            raise ValueError("Training augmentation requires rows explicitly marked as train.")
         self.records = frame.to_dict("records")
         self.data_root = Path(data_root)
         self.size = int(config["model"].get("input_size", 512))
@@ -122,12 +124,15 @@ class ForgeryDataset:
         self.augmentation = config.get("augmentation", {})
         self.seed = int(config.get("training", {}).get("seed", 42))
         self.epoch = 0
+        self.authentic_indices = [i for i, row in enumerate(self.records) if not int(row["label"])]
+        for name in ("synthetic_copy_move_probability", "compound_probability", "compound_hard_negative_probability", "cross_panel_copy_probability"):
+            if not 0 <= float(self.augmentation.get(name, 0)) <= 1:
+                raise ValueError(f"augmentation.{name} must be in [0, 1].")
 
     def __len__(self):
         return len(self.records)
 
-    def __getitem__(self, index):
-        import torch
+    def _read_record(self, index):
         from .data import load_instance_masks, load_rgb, resolve_path
         row = self.records[index]
         image = load_rgb(resolve_path(self.data_root, row["image_path"]))
@@ -139,11 +144,46 @@ class ForgeryDataset:
         union = np.logical_or.reduce(masks) if masks else np.zeros((height, width), dtype=bool)
         if bool(union.any()) != bool(int(row["label"])):
             raise ValueError(f"Class and annotation disagree for image_id={row['image_id']}.")
+        return image, union
+
+    @staticmethod
+    def _identity_keys(record):
+        return {f"{key}:{record[key]}" for key in ("image_id", "case_id", "group_id", "sha256", "pixel_sha256")
+                if key in record and str(record[key]).strip().lower() not in {"", "nan", "none"}}
+
+    def __getitem__(self, index):
+        import torch
+        row = self.records[index]
+        image, union = self._read_record(index)
         if self.augment:
             # Epoch/index-based randomness remains reproducible across worker
             # counts and when continuing a checkpoint at an epoch boundary.
             rng = np.random.default_rng(np.random.SeedSequence([self.seed, self.epoch, index]))
+            from .augment import compound_figure, copy_move_authentic, image_degradation
+            p_copy = float(self.augmentation.get("synthetic_copy_move_probability", 0))
+            if p_copy and not union.any() and rng.random() < p_copy:
+                image, union = copy_move_authentic(image, union, rng, self.augmentation)
+            p_compound = float(self.augmentation.get("compound_probability", 0))
+            if p_compound and rng.random() < p_compound:
+                negative = (not union.any() and rng.random() <
+                            float(self.augmentation.get("compound_hard_negative_probability", .5)))
+                pool = self.authentic_indices if negative else list(range(len(self.records)))
+                samples = [(image, union)]
+                identities = self._identity_keys(row)
+                wanted = int(rng.choice([2, 4]))
+                for _ in range(48):
+                    if len(samples) >= wanted or not pool:
+                        break
+                    donor = int(pool[int(rng.integers(len(pool)))])
+                    keys = self._identity_keys(self.records[donor])
+                    if keys & identities:
+                        continue
+                    samples.append(self._read_record(donor))
+                    identities |= keys
+                image, union = compound_figure(samples, rng, self.size,
+                                               float(self.augmentation.get("cross_panel_copy_probability", 0)))
             image, union = _augment(image, union, rng, self.augmentation)
+            image = image_degradation(image, rng, self.augmentation)
         pixels, valid, geometry = letterbox_image(image, self.size, self.mean, self.std)
         mask = letterbox_mask(union, geometry, self.size)
         return {
@@ -276,6 +316,9 @@ def _pretrained_provenance(config: dict[str, Any]) -> dict[str, Any]:
                        else cfg.get("backbone", "vit_small_patch16_224.augreg_in21k_ft_in1k")),
         "competition_trained_weights": False,
         "normalization_mean": mean.tolist(), "normalization_std": std.tolist(),
+        "encoder_unfreeze_last_blocks": config.get("training", {}).get("encoder_unfreeze_last_blocks"),
+        "pretrained_data": cfg.get("pretrained_data", "ImageNet" if family == "cnn" else "see backbone identifier"),
+        "source_url": cfg.get("source_url"),
         "note": "Generic public pretrained backbone only; segmentation decoder initialized randomly.",
     }
 
@@ -330,7 +373,8 @@ def _validate(model, loader, frame, device, amp: bool, postprocess: dict[str, An
                         predictions[image_id] = [mapped[i] for i in range(mapped.shape[0])]
                     else:
                         predictions[image_id] = []
-                    index_rows.append({"image_id": image_id, "probability_path": probability_path.name})
+                    index_rows.append({"image_id": image_id, "probability_path": probability_path.name,
+                                       "sha256": _fingerprint(probability_path)})
         if set(predictions) != set(frame["image_id"].astype(str)):
             raise ValueError("Validation predictions do not cover exactly the validation partition.")
         metrics = dict(callback(frame, predictions))
@@ -340,7 +384,7 @@ def _validate(model, loader, frame, device, amp: bool, postprocess: dict[str, An
             raise ValueError("The official S score must be between zero and one.")
         metrics["validation_loss"] = loss_total / max(images_total, 1)
         with (cache_dir / "index.csv").open("w", newline="", encoding="utf-8") as handle:
-            writer = csv.DictWriter(handle, fieldnames=["image_id", "probability_path"])
+            writer = csv.DictWriter(handle, fieldnames=["image_id", "probability_path", "sha256"])
             writer.writeheader()
             writer.writerows(index_rows)
         return metrics
@@ -475,8 +519,7 @@ Callers configure metric provenance and CSV encoding in that callback.
         rates = _phase_learning_rates(epoch, cfg)
         for group, lr in zip(optimizer.param_groups, rates):
             group["lr"] = lr
-        for parameter in encoder.parameters():
-            parameter.requires_grad_(epoch >= int(cfg["warmup_epochs"]))
+        trainable_counts = configure_encoder_trainability(model, cfg, epoch)
         model.train()
         if cfg.get("freeze_encoder_bn", True):
             freeze_encoder_batchnorm(model)
@@ -521,6 +564,7 @@ Callers configure metric provenance and CSV encoding in that callback.
                 os.replace(cache_dir / "index.csv", best_cache / "index.csv")
                 _json_write({"epoch": epoch + 1, "split": "val", "postprocess": config.get("postprocess", {}),
                              "val_csv_sha256": fingerprints["val"], "checkpoint_sha256": None,
+                             "index_sha256": _fingerprint(best_cache / "index.csv"),
                              "probability_dtype": cfg.get("probability_dtype", "float32"),
                              "metrics": metrics}, best_cache / "metadata.json")
             else:
@@ -530,6 +574,7 @@ Callers configure metric provenance and CSV encoding in that callback.
             "encoder_lr": rates[0], "decoder_lr": rates[1], **metrics,
             "epoch_seconds": time.perf_counter() - epoch_started,
             "peak_gpu_memory_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else 0,
+            **trainable_counts,
         }
         history.append(record)
         payload = {

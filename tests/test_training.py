@@ -79,9 +79,11 @@ def test_train_select_official_checkpoint_resume_and_cache(tmp_path):
     assert metadata["split"] == "val"
     assert metadata["val_csv_sha256"] == hashlib.sha256(val_csv.read_bytes()).hexdigest()
     assert metadata["checkpoint_sha256"] == hashlib.sha256(resumed_path.read_bytes()).hexdigest()
+    assert metadata["index_sha256"] == hashlib.sha256((cache / "index.csv").read_bytes()).hexdigest()
     index = pd.read_csv(cache / "index.csv", dtype=str)
     assert set(index.image_id) == {"val-0", "val-1"}
     for row in index.itertuples(index=False):
+        assert row.sha256 == hashlib.sha256((cache / row.probability_path).read_bytes()).hexdigest()
         with np.load(cache / row.probability_path) as stored:
             assert stored["probability"].shape == (64, 80)
     assert not list(resumed_dir.glob(".validation-*"))

@@ -1,0 +1,47 @@
+# MC919 proposed pipeline. Generic weights only; original split files preserved.
+method: hybrid
+mode: hybrid
+matching:
+  backend: rootsift
+  rootsift: true
+  contrast_threshold: 0.005
+  nfeatures: 6000
+  max_total_features: 8000
+  max_side: 1024
+  ratio: 0.8
+  neighbors: 5
+  max_neighbors_per_point: 3
+  max_matches: 12000
+  max_records: 16
+  panel_proposals: true
+  max_panels: 12
+  include_self_matching: true
+  clahe: false
+  mirror: false
+  text_exclusion: false
+  ransac_threshold: 3
+  min_inliers: 8
+  min_inliers_sparse: 6
+  seed: 42
+fusion:
+  threshold: 0.65
+  fallback_threshold: 0.85
+  fallback_grouping: all
+  fallback_policy: unmatched
+  min_area_fraction: 0.0001
+  min_area_pixels: 16
+  geometry_min_quality: 0.15
+  strong_geometry_quality: 0.45
+  min_neural_support: 0.10
+  growth_radius: 12
+  merge_iomin: 0.35
+  max_instances: 32
+  instance_graph: true
+  graph_allow_shared_endpoint: false
+  assignment_margin: 0.15
+calibration:
+  thresholds: [0.5, 0.65, 0.8]
+  min_area_fractions: [0, 0.0001, 0.001]
+  fallback_thresholds: [0.85, 0.95]
+  # Every ablation chooses its own decoding parameters on val, then compare S.
+  select_mode: best

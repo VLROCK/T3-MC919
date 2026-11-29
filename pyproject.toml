@@ -14,12 +14,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-neural = ["torch>=2.3,<3", "torchvision>=0.18,<1", "timm>=1.0.12,<2", "segmentation-models-pytorch>=0.4,<0.6"]
+neural = ["torch>=2.3,<3", "torchvision>=0.18,<1", "timm>=1.0.31,<2", "segmentation-models-pytorch>=0.4,<0.6"]
 download = ["kaggle>=1.7,<3", "six>=1.16,<2"]
+matching = ["lightglue @ git+https://github.com/cvg/LightGlue.git@5a650c444718caffc2669dc0094cde908f42dd73"]
 dev = ["pytest>=8,<10", "nbformat>=5.9,<6"]
 
 [project.scripts]
 forgery = "forgery.cli:main"
+forgery-pipeline = "forgery.pipeline_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,36 @@
+# Optional comparison. Generic SIFT+LightGlue weights, explicitly kept on CPU
+# so the CPU cache and subsequent frozen inference use the same numerical path.
+method: hybrid
+mode: hybrid
+matching:
+  backend: lightglue
+  lightglue_device: cpu
+  lightglue_nfeatures: 2048
+  include_self_matching: true
+  max_side: 1024
+  panel_proposals: true
+  max_panels: 12
+  lightglue_max_pairs: 8
+  max_total_features: 8000
+  max_matches: 12000
+  max_records: 16
+  contrast_threshold: 0.005
+  seed: 42
+fusion:
+  threshold: 0.65
+  fallback_threshold: 0.85
+  fallback_grouping: all
+  fallback_policy: unmatched
+  min_area_fraction: 0.0001
+  min_area_pixels: 16
+  geometry_min_quality: 0.15
+  strong_geometry_quality: 0.45
+  growth_radius: 12
+  merge_iomin: 0.35
+  max_instances: 32
+  instance_graph: true
+calibration:
+  thresholds: [0.5, 0.65, 0.8]
+  min_area_fractions: [0, 0.0001, 0.001]
+  fallback_thresholds: [0.85, 0.95]
+  select_mode: best

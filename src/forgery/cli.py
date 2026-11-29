@@ -72,7 +72,7 @@ def environment_info():
 
 
 def _run_predictions(frame, data_root, method, config, checkpoint=None, device="auto", postprocess=None):
-    if method in {"cnn", "vit"}:
+    if method in {"cnn", "vit", "dino"}:
         from .neural import NeuralPredictor
         if checkpoint is None:
             raise ValueError("Neural inference requires --checkpoint.")
@@ -87,7 +87,7 @@ def _run_predictions(frame, data_root, method, config, checkpoint=None, device="
         started = time.perf_counter()
         if method == "authentic":
             masks = []
-        elif method in {"cnn", "vit"}:
+        elif method in {"cnn", "vit", "dino"}:
             masks = predictor.predict(image, config_override=postprocess)
         else:
             masks = predict_classical(image, method, config)
@@ -168,7 +168,12 @@ def run_evaluation(args):
         key = "image_id"
     else:
         key = "case_id"
-        if frame.case_id.duplicated().any():
+        if set(submission[key]) == set(frame.image_id):
+            # Unique local image IDs exported in the two-column submission
+            # schema, for partitions with authentic/forged sharing case_id.
+            submission = submission.rename(columns={"case_id": "image_id"})
+            key = "image_id"
+        if key == "case_id" and frame.case_id.duplicated().any():
             raise ValueError("Repeated case_id requires predictions containing image_id.")
     if submission[key].duplicated().any() or set(submission[key]) != set(frame[key]):
         raise ValueError("Prediction IDs must uniquely and exactly match the selected manifest.")
@@ -202,7 +207,7 @@ def run_freeze(args):
             config = args.config_dir / f"{method}.yaml"
             spec["config"] = str(config.resolve())
             files.append(config)
-        if method in {"cnn", "vit"}:
+        if method in {"cnn", "vit", "dino"}:
             checkpoint = getattr(args, f"{method}_checkpoint")
             if checkpoint is None:
                 raise ValueError(f"--{method}-checkpoint is required for freezing {method}.")
@@ -237,6 +242,10 @@ def run_final(args):
     assert_partition(frame, manifest_path, "test")
     verify_manifest_files(frame, args.data_root)
     ledger = args.bundle.with_suffix(args.bundle.suffix + ".test-used.json")
+    if ledger.exists():
+        raise FileExistsError("The frozen bundle has already started test evaluation.")
+    from .holdout import claim_holdout
+    shared_marker = claim_holdout(manifest_path, args.bundle)
     # Exclusive creation prevents accidentally opening the holdout twice.
     with ledger.open("x", encoding="utf-8") as stream:
         json.dump({"started_utc": datetime.now(timezone.utc).isoformat(), "bundle_sha256": file_hash(args.bundle), "status": "running"}, stream, indent=2)
@@ -256,6 +265,7 @@ def run_final(args):
         comparisons.append({"method": spec["method"], **{k: v for k, v in result.items() if k != "per_image"}})
     write_json(args.output_dir / "comparison.json", comparisons)
     write_json(ledger, {"status": "complete", "completed_utc": datetime.now(timezone.utc).isoformat(), "bundle_sha256": file_hash(args.bundle)})
+    write_json(shared_marker, {"status": "complete", "completed_utc": datetime.now(timezone.utc).isoformat(), "bundle_sha256": file_hash(args.bundle)})
 
 
 def build_parser():
@@ -276,13 +286,13 @@ def build_parser():
         command = commands.add_parser(name, help="Predict and evaluate a development partition")
         command.add_argument("--data-root", type=Path, required=True)
         command.add_argument("--manifest", type=Path, default=Path("splits/val.csv"))
-        command.add_argument("--method", choices=["authentic", "orb", "sift", "dct", "cnn", "vit"], required=True)
+        command.add_argument("--method", choices=["authentic", "orb", "sift", "dct", "cnn", "vit", "dino"], required=True)
         command.add_argument("--config", type=Path)
         command.add_argument("--checkpoint", type=Path)
         command.add_argument("--postprocess-config", type=Path)
         command.add_argument("--device", default="auto")
         command.add_argument("--output-dir", type=Path, required=True)
-    train = commands.add_parser("train", help="Train CNN or ViT, selecting checkpoints by official validation S")
+    train = commands.add_parser("train", help="Train CNN, ViT or DINO, selecting checkpoints by official validation S")
     train.add_argument("--data-root", type=Path, required=True)
     train.add_argument("--train-csv", type=Path, default=Path("splits/train.csv"))
     train.add_argument("--val-csv", type=Path, default=Path("splits/val.csv"))
@@ -309,8 +319,8 @@ def build_parser():
     freeze = commands.add_parser("freeze", help="Pin artifacts before the single final holdout evaluation")
     freeze.add_argument("--split-dir", type=Path, default=Path("splits"))
     freeze.add_argument("--config-dir", type=Path, default=Path("configs"))
-    freeze.add_argument("--methods", nargs="+", choices=["authentic", "orb", "sift", "dct", "cnn", "vit"], default=["authentic", "orb", "sift", "dct", "cnn", "vit"])
-    for method in ("cnn", "vit"):
+    freeze.add_argument("--methods", nargs="+", choices=["authentic", "orb", "sift", "dct", "cnn", "vit", "dino"], default=["authentic", "orb", "sift", "dct", "cnn", "vit"])
+    for method in ("cnn", "vit", "dino"):
         freeze.add_argument(f"--{method}-checkpoint", type=Path)
         freeze.add_argument(f"--{method}-postprocess", type=Path)
     freeze.add_argument("--output", type=Path, required=True)
