@@ -1,0 +1,146 @@
+Python 3.13.18
+Calibration: 25/766 images, 48 candidates
+Calibration: 50/766 images, 48 candidates
+Calibration: 75/766 images, 48 candidates
+Calibration: 100/766 images, 48 candidates
+Calibration: 125/766 images, 48 candidates
+Calibration: 150/766 images, 48 candidates
+Calibration: 175/766 images, 48 candidates
+Calibration: 200/766 images, 48 candidates
+Calibration: 225/766 images, 48 candidates
+Calibration: 250/766 images, 48 candidates
+Calibration: 275/766 images, 48 candidates
+Calibration: 300/766 images, 48 candidates
+Calibration: 325/766 images, 48 candidates
+Calibration: 350/766 images, 48 candidates
+Calibration: 375/766 images, 48 candidates
+Calibration: 400/766 images, 48 candidates
+Calibration: 425/766 images, 48 candidates
+Calibration: 450/766 images, 48 candidates
+Calibration: 475/766 images, 48 candidates
+Calibration: 500/766 images, 48 candidates
+Calibration: 525/766 images, 48 candidates
+Calibration: 550/766 images, 48 candidates
+Calibration: 575/766 images, 48 candidates
+Calibration: 600/766 images, 48 candidates
+Calibration: 625/766 images, 48 candidates
+Calibration: 650/766 images, 48 candidates
+Calibration: 675/766 images, 48 candidates
+Calibration: 700/766 images, 48 candidates
+Calibration: 725/766 images, 48 candidates
+Calibration: 750/766 images, 48 candidates
+Calibration: 766/766 images, 48 candidates
+{
+  "S": 0.5388993339374489,
+  "n_images": 766,
+  "accuracy": 0.660574412532637,
+  "precision": 0.796078431372549,
+  "recall": 0.49391727493917276,
+  "F1_image": 0.6096096096096096,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      303,
+      52
+    ],
+    [
+      208,
+      203
+    ]
+  ],
+  "authentic_false_positive_rate": 0.14647887323943662,
+  "oF1_detected_forged": 0.5408713783058419,
+  "oF1_all_forged": 0.2671457172654158,
+  "authentic_baseline_S": 0.46344647519582244,
+  "fusion_seconds_mean": 0.01890411083015076,
+  "timing_note": "Fusion and RLE over cached evidence only; not end-to-end inference latency."
+}
+{
+  "S": 0.43466000911641123,
+  "n_images": 766,
+  "accuracy": 0.6409921671018277,
+  "precision": 0.6965317919075145,
+  "recall": 0.5863746958637469,
+  "F1_image": 0.6367239101717305,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      250,
+      105
+    ],
+    [
+      170,
+      241
+    ]
+  ],
+  "authentic_false_positive_rate": 0.29577464788732394,
+  "oF1_detected_forged": 0.34418907461896686,
+  "oF1_all_forged": 0.2018237639493212,
+  "authentic_baseline_S": 0.46344647519582244,
+  "fusion_seconds_mean": 0.013731006095210193,
+  "timing_note": "Fusion and RLE over cached evidence only; not end-to-end inference latency."
+}
+{
+  "S": 0.6087211388921392,
+  "n_images": 766,
+  "accuracy": 0.7558746736292428,
+  "precision": 0.8888888888888888,
+  "recall": 0.6228710462287105,
+  "F1_image": 0.7324749642346209,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      323,
+      32
+    ],
+    [
+      155,
+      256
+    ]
+  ],
+  "authentic_false_positive_rate": 0.09014084507042254,
+  "oF1_detected_forged": 0.5596890327788231,
+  "oF1_all_forged": 0.3486140934096804,
+  "authentic_baseline_S": 0.46344647519582244,
+  "fusion_seconds_mean": 0.03682755877314909,
+  "timing_note": "Fusion and RLE over cached evidence only; not end-to-end inference latency."
+}
+{
+  "S": 0.6087211388921392,
+  "n_images": 766,
+  "accuracy": 0.7558746736292428,
+  "precision": 0.8888888888888888,
+  "recall": 0.6228710462287105,
+  "F1_image": 0.7324749642346209,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      323,
+      32
+    ],
+    [
+      155,
+      256
+    ]
+  ],
+  "authentic_false_positive_rate": 0.09014084507042254,
+  "oF1_detected_forged": 0.5596890327788231,
+  "oF1_all_forged": 0.3486140934096804,
+  "authentic_baseline_S": 0.46344647519582244,
+  "fusion_seconds_mean": 0.04109601300044408,
+  "timing_note": "Fusion and RLE over cached evidence only; not end-to-end inference latency."
+}
+Selected hybrid_no_graph: validation S=0.608721; test remains unopened.
+Validation ablations and separate domain diagnostics complete. Reserved test was not evaluated.

@@ -1,0 +1,18 @@
+{
+  "synthetic_memory_probe": true,
+  "pretrained_weights_used": false,
+  "device": "cuda",
+  "input_shape": [
+    1,
+    3,
+    768,
+    768
+  ],
+  "trainability": {
+    "encoder_trainable_parameters": 3548928,
+    "decoder_trainable_parameters": 103793
+  },
+  "seconds": 9.18879535421729,
+  "peak_gpu_memory_bytes": 324679168,
+  "note": "Single synthetic forward/backward; not a training result or full dataloader/optimizer memory measurement."
+}

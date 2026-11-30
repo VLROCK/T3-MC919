@@ -1,0 +1,121 @@
+{
+  "purpose": "bounded_inference_profile_not_accuracy_evaluation",
+  "config": {
+    "method": "hybrid",
+    "mode": "hybrid",
+    "matching": {
+      "backend": "rootsift",
+      "rootsift": true,
+      "contrast_threshold": 0.005,
+      "nfeatures": 6000,
+      "max_total_features": 8000,
+      "max_side": 1024,
+      "ratio": 0.8,
+      "neighbors": 5,
+      "max_neighbors_per_point": 3,
+      "max_matches": 12000,
+      "max_records": 16,
+      "panel_proposals": true,
+      "max_panels": 12,
+      "include_self_matching": true,
+      "clahe": false,
+      "mirror": false,
+      "text_exclusion": false,
+      "ransac_threshold": 3,
+      "min_inliers": 8,
+      "min_inliers_sparse": 6,
+      "seed": 42
+    },
+    "fusion": {
+      "threshold": 0.65,
+      "fallback_threshold": 0.85,
+      "fallback_grouping": "all",
+      "fallback_policy": "unmatched",
+      "min_area_fraction": 0.0001,
+      "min_area_pixels": 16,
+      "geometry_min_quality": 0.15,
+      "strong_geometry_quality": 0.45,
+      "min_neural_support": 0.1,
+      "growth_radius": 12,
+      "merge_iomin": 0.35,
+      "max_instances": 32,
+      "instance_graph": true,
+      "graph_allow_shared_endpoint": false,
+      "assignment_margin": 0.15
+    },
+    "calibration": {
+      "thresholds": [
+        0.5,
+        0.65,
+        0.8
+      ],
+      "min_area_fractions": [
+        0,
+        0.0001,
+        0.001
+      ],
+      "fallback_thresholds": [
+        0.85,
+        0.95
+      ],
+      "select_mode": "best"
+    }
+  },
+  "checkpoint_sha256": "012189d70198ef0457e68c010812a232cd0eb0cdb276413d3f26ec699140895d",
+  "n_images": 8,
+  "samples": [
+    {
+      "image_id": "train:authentic:653",
+      "height": 666,
+      "width": 1000,
+      "n_predictions": 0
+    },
+    {
+      "image_id": "train:authentic:8401",
+      "height": 512,
+      "width": 512,
+      "n_predictions": 0
+    },
+    {
+      "image_id": "train:forged:20828",
+      "height": 308,
+      "width": 1305,
+      "n_predictions": 1
+    },
+    {
+      "image_id": "train:forged:26035",
+      "height": 1200,
+      "width": 1600,
+      "n_predictions": 2
+    },
+    {
+      "image_id": "train:forged:40022",
+      "height": 666,
+      "width": 1000,
+      "n_predictions": 1
+    },
+    {
+      "image_id": "train:forged:54150",
+      "height": 405,
+      "width": 234,
+      "n_predictions": 0
+    },
+    {
+      "image_id": "train:forged:57800",
+      "height": 512,
+      "width": 512,
+      "n_predictions": 2
+    },
+    {
+      "image_id": "train:forged:7715",
+      "height": 666,
+      "width": 1000,
+      "n_predictions": 1
+    }
+  ],
+  "inference_seconds_mean": 0.7685730835655704,
+  "inference_seconds_median": 0.8799471077509224,
+  "inference_seconds_total": 6.148584668524563,
+  "peak_gpu_memory_bytes": 160979968,
+  "timing_note": "Prototype configuration; first prediction includes warmup. Excludes image loading/RLE/GT; not selected-model throughput."
+}

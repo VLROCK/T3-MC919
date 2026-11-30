@@ -1,0 +1,73 @@
+{
+  "config": {
+    "method": "hybrid",
+    "mode": "hybrid",
+    "matching": {
+      "backend": "rootsift",
+      "rootsift": true,
+      "contrast_threshold": 0.005,
+      "nfeatures": 6000,
+      "max_total_features": 8000,
+      "max_side": 1024,
+      "ratio": 0.8,
+      "neighbors": 5,
+      "max_neighbors_per_point": 3,
+      "max_matches": 12000,
+      "max_records": 16,
+      "panel_proposals": true,
+      "max_panels": 12,
+      "include_self_matching": true,
+      "clahe": false,
+      "mirror": false,
+      "text_exclusion": false,
+      "ransac_threshold": 3,
+      "min_inliers": 8,
+      "min_inliers_sparse": 6,
+      "seed": 42
+    },
+    "fusion": {
+      "threshold": 0.5,
+      "fallback_threshold": 0.95,
+      "fallback_grouping": "all",
+      "fallback_policy": "unmatched",
+      "min_area_fraction": 0.001,
+      "min_area_pixels": 16,
+      "geometry_min_quality": 0.15,
+      "strong_geometry_quality": 0.45,
+      "min_neural_support": 0.1,
+      "growth_radius": 12,
+      "merge_iomin": 0.35,
+      "max_instances": 32,
+      "instance_graph": false,
+      "graph_allow_shared_endpoint": false,
+      "assignment_margin": 0.15
+    },
+    "calibration": {
+      "thresholds": [
+        0.5,
+        0.65,
+        0.8
+      ],
+      "min_area_fractions": [
+        0,
+        0.0001,
+        0.001
+      ],
+      "fallback_thresholds": [
+        0.85,
+        0.95
+      ],
+      "select_mode": "best"
+    }
+  },
+  "selected_ablation": "hybrid_no_graph",
+  "candidate": 17,
+  "checkpoint_sha256": "012189d70198ef0457e68c010812a232cd0eb0cdb276413d3f26ec699140895d",
+  "val_csv_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+  "selection_metric": "official S",
+  "split": "val",
+  "validation_S": 0.6087211388921392,
+  "n_candidates": 48,
+  "matching_weights": null,
+  "classical_cache_metadata_sha256": "2e3c52ca88609fd2bbb9c721bee5dc252da551993a8af2ecbdac6179a7aacdc7"
+}

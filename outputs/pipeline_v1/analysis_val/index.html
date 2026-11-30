@@ -1,0 +1,92 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnósticos de desenvolvimento</title><style>body{font:16px/1.5 system-ui;max-width:1200px;margin:30px auto;padding:0 20px;color:#192b3b}img{max-width:100%;height:auto}figure{margin:20px 0}td,th{padding:5px 10px;border:1px solid #ccd5df}table{border-collapse:collapse}figcaption{color:#405367}</style>
+<h1>Diagnósticos: val</h1><p>766 imagens; 411 grupos. A partição de teste permanece reservada.</p>
+<p>As cores na coluna GT representam a anotação fornecida; a última coluna mostra as predições do método indicado. As figuras foram escolhidas para análise de erros e não estimam prevalência.</p>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>S</th>
+      <th>accuracy</th>
+      <th>precision</th>
+      <th>recall</th>
+      <th>F1_image</th>
+      <th>authentic_false_positive_rate</th>
+      <th>oF1_detected_forged</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>classical</th>
+      <td>0.5389</td>
+      <td>0.6606</td>
+      <td>0.7961</td>
+      <td>0.4939</td>
+      <td>0.6096</td>
+      <td>0.1465</td>
+      <td>0.5409</td>
+    </tr>
+    <tr>
+      <th>neural</th>
+      <td>0.4347</td>
+      <td>0.6410</td>
+      <td>0.6965</td>
+      <td>0.5864</td>
+      <td>0.6367</td>
+      <td>0.2958</td>
+      <td>0.3442</td>
+    </tr>
+    <tr>
+      <th>hybrid_no_graph</th>
+      <td>0.6087</td>
+      <td>0.7559</td>
+      <td>0.8889</td>
+      <td>0.6229</td>
+      <td>0.7325</td>
+      <td>0.0901</td>
+      <td>0.5597</td>
+    </tr>
+    <tr>
+      <th>hybrid</th>
+      <td>0.6087</td>
+      <td>0.7559</td>
+      <td>0.8889</td>
+      <td>0.6229</td>
+      <td>0.7325</td>
+      <td>0.0901</td>
+      <td>0.5597</td>
+    </tr>
+    <tr>
+      <th>baseline_sift</th>
+      <td>0.5617</td>
+      <td>0.6214</td>
+      <td>0.9007</td>
+      <td>0.3309</td>
+      <td>0.4840</td>
+      <td>0.0423</td>
+      <td>0.6634</td>
+    </tr>
+    <tr>
+      <th>baseline_cnn</th>
+      <td>0.5604</td>
+      <td>0.7911</td>
+      <td>0.8294</td>
+      <td>0.7689</td>
+      <td>0.7980</td>
+      <td>0.1831</td>
+      <td>0.4407</td>
+    </tr>
+    <tr>
+      <th>baseline_vit</th>
+      <td>0.5882</td>
+      <td>0.8081</td>
+      <td>0.8220</td>
+      <td>0.8200</td>
+      <td>0.8210</td>
+      <td>0.2056</td>
+      <td>0.5002</td>
+    </tr>
+  </tbody>
+</table><p>Escores entre 0 e 1. Resultados do diagnóstico suplementar não devem selecionar hiperparâmetros. Intervalos bootstrap são descritivos e não corrigem seleção de modelos.</p>
+<p><a href="summary.json">Métricas, complementaridade e bootstrap</a> | <a href="strata.csv">Estratos</a> | <a href="per_case.csv">Por caso</a> | <a href="per_image.csv">Por imagem</a> | <a href="modality_annotations_template.csv">Modelo para anotar modalidade/layout</a></p>
+<img src="comparison.png" alt="S oficial por método"><figure><img loading="lazy" src="examples/example_001.png" alt="GT e predição"><figcaption>classical | train:authentic:12307 | false_positive | escore=0.0000</figcaption></figure><figure><img loading="lazy" src="examples/example_002.png" alt="GT e predição"><figcaption>neural | train:forged:54527 | success | escore=0.9005</figcaption></figure><figure><img loading="lazy" src="examples/example_003.png" alt="GT e predição"><figcaption>hybrid_no_graph | train:forged:12307 | localization_low | escore=0.0000</figcaption></figure><figure><img loading="lazy" src="examples/example_004.png" alt="GT e predição"><figcaption>hybrid | train:forged:10 | false_negative | escore=0.0000</figcaption></figure><figure><img loading="lazy" src="examples/example_005.png" alt="GT e predição"><figcaption>baseline_sift | train:authentic:13511 | false_positive | escore=0.0000</figcaption></figure><figure><img loading="lazy" src="examples/example_006.png" alt="GT e predição"><figcaption>baseline_cnn | train:forged:6508 | success | escore=0.7833</figcaption></figure><figure><img loading="lazy" src="examples/example_007.png" alt="GT e predição"><figcaption>baseline_vit | train:forged:9299 | localization_low | escore=0.0000</figcaption></figure><figure><img loading="lazy" src="examples/example_008.png" alt="GT e predição"><figcaption>classical | train:forged:10 | false_negative | escore=0.0000</figcaption></figure></html>

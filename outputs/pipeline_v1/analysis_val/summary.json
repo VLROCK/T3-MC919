@@ -1,0 +1,1075 @@
+{
+  "schema_version": 1,
+  "partition": "val",
+  "n_images": 766,
+  "class_counts": {
+    "authentic": 355,
+    "forged": 411
+  },
+  "n_groups": 411,
+  "selection_allowed": true,
+  "metrics": {
+    "classical": {
+      "S": 0.5388993339374489,
+      "n_images": 766,
+      "accuracy": 0.660574412532637,
+      "precision": 0.796078431372549,
+      "recall": 0.49391727493917276,
+      "F1_image": 0.6096096096096096,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          303,
+          52
+        ],
+        [
+          208,
+          203
+        ]
+      ],
+      "authentic_false_positive_rate": 0.14647887323943662,
+      "oF1_detected_forged": 0.5408713783058419,
+      "oF1_all_forged": 0.2671457172654158,
+      "authentic_baseline_S": 0.46344647519582244,
+      "case_macro_S": 0.5136394581524931
+    },
+    "neural": {
+      "S": 0.43466000911641123,
+      "n_images": 766,
+      "accuracy": 0.6409921671018277,
+      "precision": 0.6965317919075145,
+      "recall": 0.5863746958637469,
+      "F1_image": 0.6367239101717305,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          250,
+          105
+        ],
+        [
+          170,
+          241
+        ]
+      ],
+      "authentic_false_positive_rate": 0.29577464788732394,
+      "oF1_detected_forged": 0.34418907461896686,
+      "oF1_all_forged": 0.2018237639493212,
+      "authentic_baseline_S": 0.46344647519582244,
+      "case_macro_S": 0.4136058513811666
+    },
+    "hybrid_no_graph": {
+      "S": 0.6087211388921392,
+      "n_images": 766,
+      "accuracy": 0.7558746736292428,
+      "precision": 0.8888888888888888,
+      "recall": 0.6228710462287105,
+      "F1_image": 0.7324749642346209,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          323,
+          32
+        ],
+        [
+          155,
+          256
+        ]
+      ],
+      "authentic_false_positive_rate": 0.09014084507042254,
+      "oF1_detected_forged": 0.5596890327788231,
+      "oF1_all_forged": 0.3486140934096804,
+      "authentic_baseline_S": 0.46344647519582244,
+      "case_macro_S": 0.5822779916473632
+    },
+    "hybrid": {
+      "S": 0.6087211388921392,
+      "n_images": 766,
+      "accuracy": 0.7558746736292428,
+      "precision": 0.8888888888888888,
+      "recall": 0.6228710462287105,
+      "F1_image": 0.7324749642346209,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          323,
+          32
+        ],
+        [
+          155,
+          256
+        ]
+      ],
+      "authentic_false_positive_rate": 0.09014084507042254,
+      "oF1_detected_forged": 0.5596890327788231,
+      "oF1_all_forged": 0.3486140934096804,
+      "authentic_baseline_S": 0.46344647519582244,
+      "case_macro_S": 0.5822779916473632
+    },
+    "baseline_sift": {
+      "S": 0.5616543352397956,
+      "n_images": 766,
+      "accuracy": 0.6214099216710183,
+      "precision": 0.9006622516556292,
+      "recall": 0.3309002433090024,
+      "F1_image": 0.48398576512455516,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          340,
+          15
+        ],
+        [
+          275,
+          136
+        ]
+      ],
+      "authentic_false_positive_rate": 0.04225352112676056,
+      "oF1_detected_forged": 0.6634354470123782,
+      "oF1_all_forged": 0.21953095083621277,
+      "authentic_baseline_S": 0.46344647519582244,
+      "case_macro_S": 0.526643755910906
+    },
+    "baseline_cnn": {
+      "S": 0.5603863391930809,
+      "n_images": 766,
+      "accuracy": 0.7911227154046997,
+      "precision": 0.8293963254593176,
+      "recall": 0.7688564476885644,
+      "F1_image": 0.797979797979798,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          290,
+          65
+        ],
+        [
+          95,
+          316
+        ]
+      ],
+      "authentic_false_positive_rate": 0.18309859154929578,
+      "oF1_detected_forged": 0.44068334120854424,
+      "oF1_all_forged": 0.33882222827712893,
+      "authentic_baseline_S": 0.46344647519582244,
+      "case_macro_S": 0.535253159639004
+    },
+    "baseline_vit": {
+      "S": 0.5882110652983105,
+      "n_images": 766,
+      "accuracy": 0.8080939947780679,
+      "precision": 0.8219512195121951,
+      "recall": 0.8199513381995134,
+      "F1_image": 0.8209500609013398,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          282,
+          73
+        ],
+        [
+          74,
+          337
+        ]
+      ],
+      "authentic_false_positive_rate": 0.2056338028169014,
+      "oF1_detected_forged": 0.5002067537641119,
+      "oF1_all_forged": 0.4101451971253181,
+      "authentic_baseline_S": 0.46344647519582244,
+      "case_macro_S": 0.5590221473332733
+    }
+  },
+  "paired_comparisons": [
+    {
+      "a": "classical",
+      "b": "neural",
+      "bootstrap": {
+        "difference": 0.1042393248210377,
+        "ci95_descriptive": [
+          0.07458644834954496,
+          0.13402182727130055
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 137,
+        "only_a_detects": 66,
+        "only_b_detects": 104,
+        "neither_detects": 104
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 25,
+        "only_a_detects": 27,
+        "only_b_detects": 80,
+        "neither_detects": 223
+      },
+      "oF1_same_detected_forged": {
+        "n": 137,
+        "scores": {
+          "classical": 0.5574419231542473,
+          "neural": 0.37748526792630227
+        }
+      }
+    },
+    {
+      "a": "classical",
+      "b": "hybrid_no_graph",
+      "bootstrap": {
+        "difference": -0.06982180495469033,
+        "ci95_descriptive": [
+          -0.09171714813594577,
+          -0.04649849054245628
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 197,
+        "only_a_detects": 6,
+        "only_b_detects": 59,
+        "neither_detects": 149
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 19,
+        "only_a_detects": 33,
+        "only_b_detects": 13,
+        "neither_detects": 290
+      },
+      "oF1_same_detected_forged": {
+        "n": 197,
+        "scores": {
+          "classical": 0.5532696762296803,
+          "hybrid_no_graph": 0.6458393165325104
+        }
+      }
+    },
+    {
+      "a": "classical",
+      "b": "hybrid",
+      "bootstrap": {
+        "difference": -0.06982180495469033,
+        "ci95_descriptive": [
+          -0.09171714813594577,
+          -0.04649849054245628
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 197,
+        "only_a_detects": 6,
+        "only_b_detects": 59,
+        "neither_detects": 149
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 19,
+        "only_a_detects": 33,
+        "only_b_detects": 13,
+        "neither_detects": 290
+      },
+      "oF1_same_detected_forged": {
+        "n": 197,
+        "scores": {
+          "classical": 0.5532696762296803,
+          "hybrid": 0.6458393165325104
+        }
+      }
+    },
+    {
+      "a": "classical",
+      "b": "baseline_sift",
+      "bootstrap": {
+        "difference": -0.022755001302346648,
+        "ci95_descriptive": [
+          -0.047923765840420164,
+          0.002672874061023094
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 135,
+        "only_a_detects": 68,
+        "only_b_detects": 1,
+        "neither_detects": 207
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 14,
+        "only_a_detects": 38,
+        "only_b_detects": 1,
+        "neither_detects": 302
+      },
+      "oF1_same_detected_forged": {
+        "n": 135,
+        "scores": {
+          "classical": 0.5662235556027662,
+          "baseline_sift": 0.6671420981754445
+        }
+      }
+    },
+    {
+      "a": "classical",
+      "b": "baseline_cnn",
+      "bootstrap": {
+        "difference": -0.02148700525563197,
+        "ci95_descriptive": [
+          -0.05505540061608894,
+          0.017013430966445527
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 160,
+        "only_a_detects": 43,
+        "only_b_detects": 156,
+        "neither_detects": 52
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 3,
+        "only_a_detects": 49,
+        "only_b_detects": 62,
+        "neither_detects": 241
+      },
+      "oF1_same_detected_forged": {
+        "n": 160,
+        "scores": {
+          "classical": 0.5452542345785394,
+          "baseline_cnn": 0.48574520548421524
+        }
+      }
+    },
+    {
+      "a": "classical",
+      "b": "baseline_vit",
+      "bootstrap": {
+        "difference": -0.04931173136086141,
+        "ci95_descriptive": [
+          -0.0831663801057546,
+          -0.013019663580985224
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 176,
+        "only_a_detects": 27,
+        "only_b_detects": 161,
+        "neither_detects": 47
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 4,
+        "only_a_detects": 48,
+        "only_b_detects": 69,
+        "neither_detects": 234
+      },
+      "oF1_same_detected_forged": {
+        "n": 176,
+        "scores": {
+          "classical": 0.5567160659296962,
+          "baseline_vit": 0.5899631659015255
+        }
+      }
+    },
+    {
+      "a": "neural",
+      "b": "hybrid_no_graph",
+      "bootstrap": {
+        "difference": -0.17406112977572802,
+        "ci95_descriptive": [
+          -0.19913525311458083,
+          -0.14864341255132957
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 196,
+        "only_a_detects": 45,
+        "only_b_detects": 60,
+        "neither_detects": 110
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 28,
+        "only_a_detects": 77,
+        "only_b_detects": 4,
+        "neither_detects": 246
+      },
+      "oF1_same_detected_forged": {
+        "n": 196,
+        "scores": {
+          "neural": 0.3831624833437813,
+          "hybrid_no_graph": 0.5475445061954821
+        }
+      }
+    },
+    {
+      "a": "neural",
+      "b": "hybrid",
+      "bootstrap": {
+        "difference": -0.17406112977572802,
+        "ci95_descriptive": [
+          -0.19913525311458083,
+          -0.14864341255132957
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 196,
+        "only_a_detects": 45,
+        "only_b_detects": 60,
+        "neither_detects": 110
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 28,
+        "only_a_detects": 77,
+        "only_b_detects": 4,
+        "neither_detects": 246
+      },
+      "oF1_same_detected_forged": {
+        "n": 196,
+        "scores": {
+          "neural": 0.3831624833437813,
+          "hybrid": 0.5475445061954821
+        }
+      }
+    },
+    {
+      "a": "neural",
+      "b": "baseline_sift",
+      "bootstrap": {
+        "difference": -0.12699432612338435,
+        "ci95_descriptive": [
+          -0.15416398360681424,
+          -0.10090181655155962
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 105,
+        "only_a_detects": 136,
+        "only_b_detects": 31,
+        "neither_detects": 139
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 10,
+        "only_a_detects": 95,
+        "only_b_detects": 5,
+        "neither_detects": 245
+      },
+      "oF1_same_detected_forged": {
+        "n": 105,
+        "scores": {
+          "neural": 0.40320350693426915,
+          "baseline_sift": 0.7157073616841046
+        }
+      }
+    },
+    {
+      "a": "neural",
+      "b": "baseline_cnn",
+      "bootstrap": {
+        "difference": -0.1257263300766697,
+        "ci95_descriptive": [
+          -0.15490734256501315,
+          -0.09812176519654331
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 222,
+        "only_a_detects": 19,
+        "only_b_detects": 94,
+        "neither_detects": 76
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 30,
+        "only_a_detects": 75,
+        "only_b_detects": 35,
+        "neither_detects": 215
+      },
+      "oF1_same_detected_forged": {
+        "n": 222,
+        "scores": {
+          "neural": 0.3571486393457997,
+          "baseline_cnn": 0.4636952288000707
+        }
+      }
+    },
+    {
+      "a": "neural",
+      "b": "baseline_vit",
+      "bootstrap": {
+        "difference": -0.15355105618189913,
+        "ci95_descriptive": [
+          -0.18231770468426484,
+          -0.12283135415530093
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 228,
+        "only_a_detects": 13,
+        "only_b_detects": 109,
+        "neither_detects": 61
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 32,
+        "only_a_detects": 73,
+        "only_b_detects": 41,
+        "neither_detects": 209
+      },
+      "oF1_same_detected_forged": {
+        "n": 228,
+        "scores": {
+          "neural": 0.3525867015892046,
+          "baseline_vit": 0.5478876426136998
+        }
+      }
+    },
+    {
+      "a": "hybrid_no_graph",
+      "b": "hybrid",
+      "bootstrap": {
+        "difference": 0.0,
+        "ci95_descriptive": [
+          0.0,
+          0.0
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 256,
+        "only_a_detects": 0,
+        "only_b_detects": 0,
+        "neither_detects": 155
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 32,
+        "only_a_detects": 0,
+        "only_b_detects": 0,
+        "neither_detects": 323
+      },
+      "oF1_same_detected_forged": {
+        "n": 256,
+        "scores": {
+          "hybrid_no_graph": 0.5596890327788231,
+          "hybrid": 0.5596890327788231
+        }
+      }
+    },
+    {
+      "a": "hybrid_no_graph",
+      "b": "baseline_sift",
+      "bootstrap": {
+        "difference": 0.04706680365234366,
+        "ci95_descriptive": [
+          0.02555245658369779,
+          0.06739773022442716
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 134,
+        "only_a_detects": 122,
+        "only_b_detects": 2,
+        "neither_detects": 153
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 9,
+        "only_a_detects": 23,
+        "only_b_detects": 6,
+        "neither_detects": 317
+      },
+      "oF1_same_detected_forged": {
+        "n": 134,
+        "scores": {
+          "hybrid_no_graph": 0.6907490125841241,
+          "baseline_sift": 0.6721207705498881
+        }
+      }
+    },
+    {
+      "a": "hybrid_no_graph",
+      "b": "baseline_cnn",
+      "bootstrap": {
+        "difference": 0.048334799699058364,
+        "ci95_descriptive": [
+          0.018474234821854167,
+          0.07986897499573
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 214,
+        "only_a_detects": 42,
+        "only_b_detects": 102,
+        "neither_detects": 53
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 8,
+        "only_a_detects": 24,
+        "only_b_detects": 57,
+        "neither_detects": 266
+      },
+      "oF1_same_detected_forged": {
+        "n": 214,
+        "scores": {
+          "hybrid_no_graph": 0.5599178700622671,
+          "baseline_cnn": 0.4738830812372446
+        }
+      }
+    },
+    {
+      "a": "hybrid_no_graph",
+      "b": "baseline_vit",
+      "bootstrap": {
+        "difference": 0.02051007359382891,
+        "ci95_descriptive": [
+          -0.006935715711369187,
+          0.04956146623741502
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 227,
+        "only_a_detects": 29,
+        "only_b_detects": 110,
+        "neither_detects": 45
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 9,
+        "only_a_detects": 23,
+        "only_b_detects": 64,
+        "neither_detects": 259
+      },
+      "oF1_same_detected_forged": {
+        "n": 227,
+        "scores": {
+          "hybrid_no_graph": 0.5725407097579615,
+          "baseline_vit": 0.5604524295375002
+        }
+      }
+    },
+    {
+      "a": "hybrid",
+      "b": "baseline_sift",
+      "bootstrap": {
+        "difference": 0.04706680365234366,
+        "ci95_descriptive": [
+          0.02555245658369779,
+          0.06739773022442716
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 134,
+        "only_a_detects": 122,
+        "only_b_detects": 2,
+        "neither_detects": 153
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 9,
+        "only_a_detects": 23,
+        "only_b_detects": 6,
+        "neither_detects": 317
+      },
+      "oF1_same_detected_forged": {
+        "n": 134,
+        "scores": {
+          "hybrid": 0.6907490125841241,
+          "baseline_sift": 0.6721207705498881
+        }
+      }
+    },
+    {
+      "a": "hybrid",
+      "b": "baseline_cnn",
+      "bootstrap": {
+        "difference": 0.048334799699058364,
+        "ci95_descriptive": [
+          0.018474234821854167,
+          0.07986897499573
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 214,
+        "only_a_detects": 42,
+        "only_b_detects": 102,
+        "neither_detects": 53
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 8,
+        "only_a_detects": 24,
+        "only_b_detects": 57,
+        "neither_detects": 266
+      },
+      "oF1_same_detected_forged": {
+        "n": 214,
+        "scores": {
+          "hybrid": 0.5599178700622671,
+          "baseline_cnn": 0.4738830812372446
+        }
+      }
+    },
+    {
+      "a": "hybrid",
+      "b": "baseline_vit",
+      "bootstrap": {
+        "difference": 0.02051007359382891,
+        "ci95_descriptive": [
+          -0.006935715711369187,
+          0.04956146623741502
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 227,
+        "only_a_detects": 29,
+        "only_b_detects": 110,
+        "neither_detects": 45
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 9,
+        "only_a_detects": 23,
+        "only_b_detects": 64,
+        "neither_detects": 259
+      },
+      "oF1_same_detected_forged": {
+        "n": 227,
+        "scores": {
+          "hybrid": 0.5725407097579615,
+          "baseline_vit": 0.5604524295375002
+        }
+      }
+    },
+    {
+      "a": "baseline_sift",
+      "b": "baseline_cnn",
+      "bootstrap": {
+        "difference": 0.001267996046714683,
+        "ci95_descriptive": [
+          -0.027559553742462294,
+          0.02978556747215181
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 114,
+        "only_a_detects": 22,
+        "only_b_detects": 202,
+        "neither_detects": 73
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 2,
+        "only_a_detects": 13,
+        "only_b_detects": 63,
+        "neither_detects": 277
+      },
+      "oF1_same_detected_forged": {
+        "n": 114,
+        "scores": {
+          "baseline_sift": 0.7096541314783245,
+          "baseline_cnn": 0.5090802958862178
+        }
+      }
+    },
+    {
+      "a": "baseline_sift",
+      "b": "baseline_vit",
+      "bootstrap": {
+        "difference": -0.026556730058514756,
+        "ci95_descriptive": [
+          -0.054790041976958914,
+          0.0008444559296363578
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 120,
+        "only_a_detects": 16,
+        "only_b_detects": 217,
+        "neither_detects": 58
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 4,
+        "only_a_detects": 11,
+        "only_b_detects": 69,
+        "neither_detects": 271
+      },
+      "oF1_same_detected_forged": {
+        "n": 120,
+        "scores": {
+          "baseline_sift": 0.7038448937387703,
+          "baseline_vit": 0.6538662714927894
+        }
+      }
+    },
+    {
+      "a": "baseline_cnn",
+      "b": "baseline_vit",
+      "bootstrap": {
+        "difference": -0.027824726105229437,
+        "ci95_descriptive": [
+          -0.05238285145465188,
+          -0.0034027209470136313
+        ],
+        "groups": 411,
+        "draws": 2000,
+        "seed": 42,
+        "scope": "Paired group bootstrap; image-weighted S; not adjusted for model selection."
+      },
+      "forged": {
+        "n": 411,
+        "both_detect": 291,
+        "only_a_detects": 25,
+        "only_b_detects": 46,
+        "neither_detects": 49
+      },
+      "authentic": {
+        "n": 355,
+        "both_detect": 32,
+        "only_a_detects": 33,
+        "only_b_detects": 41,
+        "neither_detects": 249
+      },
+      "oF1_same_detected_forged": {
+        "n": 291,
+        "scores": {
+          "baseline_cnn": 0.46280496855144804,
+          "baseline_vit": 0.5325303856552729
+        }
+      }
+    }
+  ],
+  "inference_metadata": {
+    "classical": {
+      "available": false,
+      "note": "No measured inference timings were supplied; diagnostics runtime is separate."
+    },
+    "neural": {
+      "available": false,
+      "note": "No measured inference timings were supplied; diagnostics runtime is separate."
+    },
+    "hybrid_no_graph": {
+      "available": false,
+      "note": "No measured inference timings were supplied; diagnostics runtime is separate."
+    },
+    "hybrid": {
+      "available": false,
+      "note": "No measured inference timings were supplied; diagnostics runtime is separate."
+    },
+    "baseline_sift": {
+      "available": true,
+      "inference_seconds_total": 147.40164225175977,
+      "inference_seconds_mean": 0.19243034236522163,
+      "inference_seconds_median": 0.04905880615115166,
+      "timing_note": "Includes model/method prediction, excludes image loading and official RLE; first image includes warm-up.",
+      "source": "/home/victor.roquetto/T3-MC919/outputs/sift/val/metrics.json"
+    },
+    "baseline_cnn": {
+      "available": false,
+      "note": "No measured inference timings were supplied; diagnostics runtime is separate."
+    },
+    "baseline_vit": {
+      "available": false,
+      "note": "No measured inference timings were supplied; diagnostics runtime is separate."
+    }
+  },
+  "examples": [
+    {
+      "image_id": "train:authentic:12307",
+      "method": "classical",
+      "category": "false_positive",
+      "score": 0.0,
+      "path": "examples/example_001.png"
+    },
+    {
+      "image_id": "train:forged:54527",
+      "method": "neural",
+      "category": "success",
+      "score": 0.9005229600974282,
+      "path": "examples/example_002.png"
+    },
+    {
+      "image_id": "train:forged:12307",
+      "method": "hybrid_no_graph",
+      "category": "localization_low",
+      "score": 0.0,
+      "path": "examples/example_003.png"
+    },
+    {
+      "image_id": "train:forged:10",
+      "method": "hybrid",
+      "category": "false_negative",
+      "score": 0.0,
+      "path": "examples/example_004.png"
+    },
+    {
+      "image_id": "train:authentic:13511",
+      "method": "baseline_sift",
+      "category": "false_positive",
+      "score": 0.0,
+      "path": "examples/example_005.png"
+    },
+    {
+      "image_id": "train:forged:6508",
+      "method": "baseline_cnn",
+      "category": "success",
+      "score": 0.7832851655450829,
+      "path": "examples/example_006.png"
+    },
+    {
+      "image_id": "train:forged:9299",
+      "method": "baseline_vit",
+      "category": "localization_low",
+      "score": 0.0,
+      "path": "examples/example_007.png"
+    },
+    {
+      "image_id": "train:forged:10",
+      "method": "classical",
+      "category": "false_negative",
+      "score": 0.0,
+      "path": "examples/example_008.png"
+    }
+  ],
+  "sources": {
+    "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+    "predictions_sha256": {
+      "classical": "6ca833f14aed7f1a72145e949449573487e145e7c8972ed64c9113ee09269921",
+      "neural": "9bf047123116d3ffc9cee8291b00ea9b5add95ff0d198de8a957a78e388be771",
+      "hybrid_no_graph": "bb270fc26f7364bd0569b635cfc15db15b293aafc9c9db47bc7d1403f08ef356",
+      "hybrid": "bb270fc26f7364bd0569b635cfc15db15b293aafc9c9db47bc7d1403f08ef356",
+      "baseline_sift": "9c0afb7c10bdc284110ca7de695b767ed90f4179d5592c1cf266c76a435f9021",
+      "baseline_cnn": "1c2d5d7b2619ce8db8e02b24a021febbd235f008c72ba70af1050c3734d27c28",
+      "baseline_vit": "8e23e4c7825da2fbb33d04a271d3be029bf7b985ffd52a5131f168f13be2c98c"
+    },
+    "official_metric_sha256": "36eca438bfe114739b3f5c945302613cf4d1f75e8bd268f0ee733c56183e7318"
+  },
+  "diagnostics_seconds": 77.58043551445007,
+  "notes": [
+    "S is image-weighted; case_macro_S is a different, explicitly named statistic.",
+    "Bootstrap intervals are descriptive and not adjusted for model/checkpoint/threshold selection.",
+    "Complementarity counts describe detection decisions, not an evaluated mask ensemble.",
+    "Gallery localization_low/success are the lowest/highest scores among detected forged examples; consult their numeric scores.",
+    "Global class metrics retain the evaluator's zero-division convention; absent authentic samples do not estimate false-positive rate.",
+    "Strata are derived from GT for analysis only; they are never inputs to the predictor.",
+    "No original test images or masks are consumed by this command."
+  ]
+}

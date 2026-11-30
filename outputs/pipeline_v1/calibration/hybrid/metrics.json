@@ -1,0 +1,28 @@
+{
+  "S": 0.6087211388921392,
+  "n_images": 766,
+  "accuracy": 0.7558746736292428,
+  "precision": 0.8888888888888888,
+  "recall": 0.6228710462287105,
+  "F1_image": 0.7324749642346209,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      323,
+      32
+    ],
+    [
+      155,
+      256
+    ]
+  ],
+  "authentic_false_positive_rate": 0.09014084507042254,
+  "oF1_detected_forged": 0.5596890327788231,
+  "oF1_all_forged": 0.3486140934096804,
+  "authentic_baseline_S": 0.46344647519582244,
+  "fusion_seconds_mean": 0.04109601300044408,
+  "timing_note": "Fusion and RLE over cached evidence only; not end-to-end inference latency."
+}
