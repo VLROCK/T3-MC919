@@ -193,6 +193,9 @@ class ForgeryDataset:
                                                    float(self.augmentation.get("cross_panel_copy_probability", 0)))
             image, union = _augment(image, union, rng, self.augmentation)
             image = image_degradation(image, rng, self.augmentation)
+            if self.augmentation.get("native_panel_crop_probability", 0):
+                from .panel_training import sample_panel
+                image, union = sample_panel(image, union, rng, self.augmentation)
         pixels, valid, geometry = letterbox_image(image, self.size, self.mean, self.std)
         mask = letterbox_mask(union, geometry, self.size)
         return {
@@ -447,6 +450,11 @@ Callers configure metric provenance and CSV encoding in that callback.
     _check_disjoint(train_frame, val_frame)
     fingerprints = {"train": _fingerprint(train_csv), "val": _fingerprint(val_csv)}
     augmentation = config.get("augmentation", {})
+    if augmentation.get("native_panel_crop_probability", 0):
+        # Layout changes invalidate a resumed panel-training experiment, while
+        # unchanged legacy runs retain exactly their previous fingerprints.
+        for name in ("panel_training.py", "matching_v2.py"):
+            fingerprints["panel_augmentation_"+name] = _fingerprint(Path(__file__).with_name(name))
     if int(augmentation.get("version", 1)) == 2 and augmentation.get("modality_csv"):
         fingerprints["augmentation_modality_csv"] = _fingerprint(Path(augmentation["modality_csv"]).expanduser())
     output_dir = Path(output_dir).resolve()

@@ -152,3 +152,9 @@ Para exportar o híbrido e executar um notebook offline no Kaggle, consulte [doc
 ```
 
 Os testes cobrem isolamento de casos/duplicatas, congelamento, máscaras, métrica oficial, matching, geometria, CNN/ViT com forward/backward, checkpoints e retomada de treino. Redes são testadas com entrada pequena e `pretrained=False`, sem acesso à rede. Também foi feito um smoke test separado com os dois backbones públicos pré-treinados em 512×512, registrado em `docs/pretrained_smoke.json`. O ambiente local verificado é registrado em `docs/validation_environment.json`; ele usa Python 3.12 e PyTorch CPU 2.15, enquanto o alvo do cluster é Python 3.13/PyTorch CUDA 2.11. A execução efetiva em GPU será verificada quando os jobs forem rodados no cluster.
+
+## Investigação de localização
+
+Para os experimentos de paridade, máscara global versus painéis, veto neural,
+um treino CNN e recuperação de pares com LeJEPA, consulte
+[docs/mask_investigation.md](docs/mask_investigation.md).

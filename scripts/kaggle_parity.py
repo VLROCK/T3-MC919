@@ -22,6 +22,8 @@ def prepare_subset(data_root, val_csv, reference, output, samples=32):
     from forgery.data import load_manifest, resolve_path
     from PIL import Image
     import pandas as pd
+    if not 2 <= int(samples) <= 64 or int(samples) % 2:
+        raise ValueError("Use an even number of parity images between 2 and 64.")
     frame = load_manifest(val_csv)
     assert_partition(frame, val_csv, "val")
     reference = Path(reference)
@@ -86,8 +88,10 @@ def verify_input(directory):
     return meta
 
 
-def compare(directory, actual, report):
+def compare(directory, actual, report, reference=None):
     from forgery.metrics import validate_annotation
+    import importlib.metadata
+    import cv2
     import numpy as np
     meta = verify_input(directory)
     def read(path):
@@ -96,8 +100,9 @@ def compare(directory, actual, report):
         if len(rows) != len({x["case_id"] for x in rows}):
             raise ValueError("Duplicate parity IDs.")
         return {r["case_id"]: r["annotation"] for r in rows}
-    expected, observed = read(Path(directory) / "expected.csv"), read(actual)
-    if set(expected) != set(observed):
+    reference = Path(reference) if reference else Path(directory) / "expected.csv"
+    expected, observed = read(reference), read(actual)
+    if set(expected) != set(observed) or set(expected) != {x['case_id'] for x in meta['images']}:
         raise ValueError("Parity ID mismatch; compare complete outputs only.")
     rows = []
     for image in meta["images"]:
@@ -108,7 +113,8 @@ def compare(directory, actual, report):
         b = np.logical_or.reduce(second) if second else np.zeros(shape, bool)
         union = int((a | b).sum())
         rows.append({"case_id": case_id, "reference_instances": len(first), "actual_instances": len(second),
-                     "same_instances": sorted(expected[case_id].split(";")) == sorted(observed[case_id].split(";")),
+                     "same_instances": sorted(hashlib.sha256(x.tobytes()).hexdigest() for x in first) ==
+                                       sorted(hashlib.sha256(x.tobytes()).hexdigest() for x in second),
                      "same_detection": bool(first) == bool(second),
                      "union_IoU": float((a & b).sum()/union) if union else 1.})
     value = {"kind": "deployment_parity_not_accuracy", "n_images": len(rows),
@@ -116,10 +122,51 @@ def compare(directory, actual, report):
              "detection_disagreements": sum(not x["same_detection"] for x in rows),
              "mean_union_IoU": float(np.mean([x["union_IoU"] for x in rows])),
              "all_exact": all(x["same_instances"] for x in rows), "images": rows,
+             "reference_sha256": file_hash(reference), "actual_sha256": file_hash(actual),
+             "mean_union_IoU_nonempty": float(np.mean([x['union_IoU'] for x in rows
+                 if x['reference_instances'] or x['actual_instances']])) if any(
+                 x['reference_instances'] or x['actual_instances'] for x in rows) else None,
              "note": "Compare pipeline outputs only; no scientific accuracy or ground-truth score is measured."}
+    value['comparison_environment'] = {'python':sys.version.split()[0], 'opencv':cv2.__version__}
+    for package in ('torch','torchvision','timm','numpy','scipy','numba'):
+        try: value['comparison_environment'][package]=importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError: value['comparison_environment'][package]=None
+    sidecar=Path(actual).with_suffix('.provenance.json')
+    if sidecar.exists():
+        provenance=json.loads(sidecar.read_text())
+        if provenance.get('n_images')!=len(rows):
+            raise ValueError('Inference provenance image count differs from the actual parity CSV.')
+        value['actual_inference_provenance']=provenance
     write_json(report, value)
     print(json.dumps({k:v for k,v in value.items() if k != "images"}, indent=2))
     return value
+
+
+def bundle_cluster(directory, actual, output):
+    """Attach the exact packaged cluster output for the third comparison leg."""
+    meta = verify_input(directory)
+    directory, actual, output = Path(directory), Path(actual), Path(output)
+    if output.exists(): raise FileExistsError(output)
+    # Validate completeness/RLE before shipping a reference; no masks/labels read.
+    with tempfile.TemporaryDirectory() as tmp:
+        compare(directory, actual, Path(tmp)/'check.json')
+    with zipfile.ZipFile(output, 'x', zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(directory.rglob('*')):
+            if path.is_file() and path.name not in {'compare_parity.py','parity.json'}:
+                archive.write(path, path.relative_to(directory))
+        # An existing subset may contain an older comparator. Upgrade only the
+        # new transport bundle, preserving the fixed images and original folder.
+        meta = dict(meta, comparator_sha256=file_hash(__file__))
+        archive.write(__file__, 'compare_parity.py')
+        archive.writestr('parity.json', json.dumps(meta, indent=2))
+        archive.write(actual, 'cluster.csv')
+        info = {'cluster_sha256':file_hash(actual),'n_images':len(meta['images'])}
+        provenance = actual.with_suffix('.provenance.json')
+        if provenance.exists():
+            archive.write(provenance,'cluster.provenance.json')
+            info['provenance_sha256'] = file_hash(provenance)
+        archive.writestr('cluster_reference.json',json.dumps(info,indent=2))
+    print(f'Upload this dataset for three-way parity: {output}')
 
 
 def run_package(package, directory, output, device="cuda"):
@@ -161,13 +208,20 @@ def main():
     a.add_argument("--input", type=Path, required=True)
     a.add_argument("--actual", type=Path, required=True)
     a.add_argument("--report", type=Path, required=True)
+    a.add_argument("--reference", type=Path, help="Optional packaged cluster CSV instead of original saved predictions")
+    a = sub.add_parser("bundle-cluster")
+    a.add_argument("--input", type=Path, default=Path("outputs/parity_v1"))
+    a.add_argument("--actual", type=Path, default=Path("outputs/parity_cluster.csv"))
+    a.add_argument("--output", type=Path, default=Path("outputs/parity_v1_cluster.zip"))
     args = p.parse_args()
     if args.command == "prepare":
         prepare_subset(args.data_root, args.val_csv, args.reference, args.output, args.samples)
     elif args.command == "run":
         run_package(args.package, args.input, args.output, args.device)
+    elif args.command == 'bundle-cluster':
+        bundle_cluster(args.input,args.actual,args.output)
     else:
-        compare(args.input, args.actual, args.report)
+        compare(args.input, args.actual, args.report, args.reference)
 
 
 if __name__ == "__main__":

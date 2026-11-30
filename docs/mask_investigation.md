@@ -1,0 +1,164 @@
+# Investigação das máscaras: paridade, vistas e apoio neural
+
+Esta rodada investiga a queda da V1 entre validação (0,6087) e Kaggle (público
+0,19079; privado 0,13528), e a V2 clássica (validação 0,5817). Não assume bug de
+exportação. Os suplementares já mostraram que indicar falsificação pode coexistir
+com máscaras completamente erradas. Não há leitura do teste local reservado nem
+submissão automática ao Kaggle. Os suplementares são evidência de desenvolvimento
+já inspecionada; não constituem teste independente para futuras decisões.
+
+## Experimentos fixados antes da execução
+
+1. **Paridade em três pontos:** previsões V1 antigas → pacote exato no cluster →
+   pacote exato no Kaggle, em 32 imagens fixas da validação, 16 por classe. Sem
+   treinamento. Comparação de decisão, instâncias e IoU da união. O IoU das
+   imagens com alguma previsão aparece separado, para não diluir divergências
+   com autênticas vazias. Máscaras idênticas com instâncias em outra ordem ou
+   formatação JSON diferente contam como iguais. Não mede acurácia científica.
+2. **Dez ablações por backbone:** duas vistas (figura inteira e painéis nativos)
+   × cinco pós-processamentos. CNN/ViT/DINO usam exatamente os pesos existentes.
+   Vistas usam o mesmo agrupamento de saída por painel, isolando a entrada da
+   rede do agrupamento. Não se compara essa nota diretamente com o antigo
+   pós-processamento global como se apenas uma variável tivesse mudado.
+3. **Um novo treino CNN**, opcional no wrapper, ativado por padrão nesta rodada
+   autorizada: ResNet34 + decoder U-Net existente, entrada 512, ImageNet; até
+   20 épocas, paciência 5, lote 2 com acumulação 8, AdamW encoder 1e-4/decoder
+   3e-4, weight decay 1e-4. Usa as aumentações V2 (cópias parciais, doadores
+   autênticos do treino, repetição legítima de texto/escalas) e probabilidade
+   0,5 de recortar um painel nativo. Escolha por layout e área, independente
+   da máscara; imagem e anotação sofrem exatamente o mesmo recorte. Um painel
+   sem falsificação é um negativo legítimo. Sem proposta válida, mantém figura
+   inteira. Validação/seleção de checkpoint conserva o protocolo global antigo,
+   usando S oficial; a avaliação posterior compara ambas as vistas. Este piloto
+   altera aumentação, recortes e orçamento, portanto não isola causalmente cada
+   um deles. Não é alegada generalização fora da distribuição antes dos resultados.
+4. **LeJEPA como recuperação de pares:** compara o ResNet18 ImageNet e o LeJEPA
+   já treinado, sem novo SSL. Amostra fixa por hash de até 64 casos falsificados
+   da validação, um por grupo. Descritores globais dos painéis propostos, cosseno,
+   recall/hit @1 e @4. GT só define positivos para avaliação: dois painéis
+   contendo, cada um, pelo menos 5% e 16 pixels de uma mesma instância anotada.
+   As consultas e o número de figuras elegíveis são reportados: cópias dentro
+   de um único painel não entram nesse proxy. Não é segmentação nem S e não
+   seleciona pesos ou hiperparâmetros. Nenhuma promessa de isotropia ou OOD.
+
+Os cinco pós-processamentos por vista são:
+
+| Nome | Mecanismo | Limiar |
+|---|---|---:|
+| neural_text | Somente máscara neural, com exclusão final de texto | 0,8 |
+| neural_no_text | Mesmo mapa, sem exclusão final de texto | 0,8 |
+| hybrid_hard | Geometria verificada + veto neural nos dois extremos | 0,8 |
+| hybrid_hard_t05 | Mesmo mecanismo, âncora do limiar usado na V1 | 0,5 |
+| hybrid_advisory | Geometria preservada, rede só permite crescimento local | 0,8 |
+
+Área mínima relativa 0,001, mínimo 16 pixels, máximo 16 instâncias. Sem fallback
+neural em híbridos. Crescimento local existente de 8 pixels; em advisory a rede
+não elimina a correspondência. Isso é apoio não obrigatório, não uma nova regra
+probabilística treinada. A ablação de texto só altera a exclusão na máscara final;
+o filtro de texto durante extração SIFT continua fixo. Não recupera keypoints
+excluídos anteriormente. O estudo mede a fração da GT coberta pelas caixas de
+texto e não atribui automaticamente toda perda de localização a esse filtro.
+
+Saídas por variante: S oficial, TP/FP/FN/TN, FPR quando existem autênticas, recall,
+oF1 nas falsas, Dice da união, recall de pixels, quantidade de instâncias, fator
+de penalidade por excesso, casos detectados com interseção zero, veto neural e
+fração da GT excluída como texto. Galerias mostram os primeiros dois exemplos
+falsificados do manifesto; não escolhem visualmente só sucessos. Não há seleção
+automática de vencedor ou alteração do pacote de submissão.
+
+## Executar no cluster
+
+```bash
+cd ~/T3-MC919
+git pull --ff-only
+export DATA_ROOT="$PWD/data/raw"
+export PARTITION=a5000
+bash slurm/submit_mask_study.sh
+```
+
+O wrapper usa conta recod e cinco jobs **sequenciais**: GPU diagnóstico (até
+1h30), CPU análise (até 3h), GPU treino CNN (até 4h), GPU inferência CNN nova
+(até 1h30), CPU comparação (até 3h). Cada job pede 4 CPUs/16 GiB; só jobs GPU
+pedem uma GPU. Sem exclusividade e sem grades/arrays. Limites de tempo são tetos,
+não estimativas de duração. Não usa H100. Para executar só investigação inicial:
+
+```bash
+RUN_MASK_TRAINING=0 bash slurm/submit_mask_study.sh
+```
+
+O arquivo exato V1 esperado é `outputs/kaggle/hybrid_v1.zip`. Pode apontar o
+diretório extraído da MESMA versão do Dataset Kaggle:
+
+```bash
+export PARITY_PACKAGE=/caminho/para/o/pacote/original
+bash slurm/submit_mask_study.sh
+```
+
+Não reexporte com outros pesos para investigar a submissão anterior. Sem esse
+arquivo, o wrapper anuncia `PARITY PENDING` e prossegue com as máscaras; a
+paridade fica explicitamente pendente. `RUN_PARITY=1` exige o pacote e falha
+antes da submissão se ele não existir. Pesos ImageNet CNN são pré-carregados no
+headnode; os jobs ficam offline. Não rode treino no headnode.
+
+O teste de pares usa por padrão `outputs/lejepa_v1_retry1/best.pt`; ajuste
+`LEJEPA_CHECKPOINT` se necessário. Os caches V2 existentes são validados e nunca
+reescritos. O estudo guarda mapas full/panel comprimidos em seu próprio
+diretório, aumentando o uso de disco; o cálculo dos mapas de painel antigos é
+reaproveitado. Não altere os arquivos V2 selados enquanto jobs estiverem rodando.
+
+## Etapa Kaggle da paridade
+
+Quando o primeiro job terminar, baixe do cluster
+`outputs/parity_v1_cluster.zip` (imagens fixas, previsões anteriores e previsões
+do pacote no cluster). Suba-o como um Dataset privado no Kaggle. Use o notebook
+`notebooks/kaggle_parity.ipynb`, anexando somente esse Dataset e a MESMA versão
+original do Dataset do modelo V1. GPU ligada, internet desligada. Não anexe os
+dados oficiais da competição e não submeta esse notebook como competição.
+
+Baixe `parity_kaggle.json`, `parity_cluster_vs_kaggle.json`,
+`parity_kaggle.provenance.json` e, se houver divergências, `parity_kaggle.csv`.
+Coloque-os em `results/mask_study_v1/kaggle_parity/`. A primeira comparação é
+contra a execução original; a segunda isola o mesmo pacote entre ambientes.
+O ZIP precisa ser transferido, pois está corretamente no gitignore.
+
+## Resultados e retomada
+
+```bash
+squeue -u "$USER"
+sacct -X -S today --format=JobID,JobName%30,State,Elapsed,ExitCode
+```
+
+Mapas ficam em `outputs/mask_study_v1/probabilities/`; os relatórios, galerias e
+tabelas em `outputs/mask_study_v1/analysis/`. As comparações inicial e pós-treino
+têm nomes diferentes. O coletor copia automaticamente arquivos pequenos para
+`results/mask_study_v1/`, incluindo treino, teste de pares e paridade disponível.
+Nunca copia pesos, NPZ ou imagens brutas. Essa pasta não é ignorada pelo Git.
+
+Depois de todos os jobs terminarem:
+
+```bash
+.venv/bin/python scripts/collect_mask_study.py
+sacct -X -S today --format=JobID,JobName%30,NodeList%20,State,Elapsed,ExitCode \
+  > results/mask_study_v1/jobs.txt
+git add results/mask_study_v1
+git commit -m "Adiciona investigacao das mascaras e treino CNN por paineis"
+git push origin main
+```
+
+Cache de inferência retoma imagens seladas, verificação detecta arquivos
+alterados e a análise reutiliza resultados completos. Para falha no treino,
+preserve `best.pt` e `last.pt`, use `TRAIN_RESUME=.../last.pt` com
+`slurm/train_v2_optional.sbatch`, e reenfileire somente os estágios seguintes.
+O wrapper recusa novo treino sobre checkpoints existentes. O coletor também
+pode ser executado após uma falha para trazer os resultados parciais e logs.
+
+## Fundamentação e limites
+
+U-Net (Ronneberger et al., MICCAI 2015,
+https://arxiv.org/abs/1505.04597) fundamenta a arquitetura de localização e o uso
+de aumentação em imagens biomédicas. A mistura específica 50/50 e os limiares
+são hipóteses operacionais deste experimento, não recomendações universais do
+paper. LeJEPA (Balestriero e LeCun, https://arxiv.org/abs/2511.08544) fundamenta
+o aprendizado de representações; recuperação de pares científicos é a hipótese
+downstream que estamos testando. Nenhum dos papers garante bom desempenho
+neste conjunto ou elimina a necessidade de localizar e agrupar instâncias.
