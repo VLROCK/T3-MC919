@@ -1,0 +1,49 @@
+Python 3.13.18
+NVIDIA L40S
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/victor.roquetto/T3-MC919/src/forgery/pipeline_v2_cli.py", line 374, in <module>
+    main()
+    ~~~~^^
+  File "/home/victor.roquetto/T3-MC919/src/forgery/pipeline_v2_cli.py", line 361, in main
+    cache_v2(args.data_root, args.manifest, read_config(args.config), args.output_dir, args.branch,
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             args.checkpoint, args.device, args.allow_diagnostic, args.classical_context_cache)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/victor.roquetto/T3-MC919/src/forgery/v2_evidence.py", line 123, in cache_v2
+    predictor = V2Predictor({**config, "mode": "neural"}, checkpoint, device)
+  File "/home/victor.roquetto/T3-MC919/src/forgery/hybrid_v2.py", line 371, in __init__
+    self.neural = NeuralPredictor(checkpoint, device=device)
+                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/victor.roquetto/T3-MC919/src/forgery/neural.py", line 362, in __init__
+    self.model.to(self.device).eval()
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1384, in to
+    return self._apply(convert)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 934, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  File "/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 934, in _apply
+    module._apply(fn)
+    ~~~~~~~~~~~~~^^^^
+  File "/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 965, in _apply
+    param_applied = fn(param)
+  File "/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1370, in convert
+    return t.to(
+           ~~~~^
+        device,
+        ^^^^^^^
+        dtype if t.is_floating_point() or t.is_complex() else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        non_blocking,
+        ^^^^^^^^^^^^^
+    )
+    ^
+torch.AcceleratorError: CUDA error: uncorrectable ECC error encountered
+Search for `cudaErrorECCUncorrectable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

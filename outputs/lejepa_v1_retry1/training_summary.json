@@ -1,0 +1,10 @@
+{
+  "epochs_completed": 20,
+  "requested_epochs": 20,
+  "time_limit_reached": false,
+  "training_seconds_this_session": 822.4214539267123,
+  "best_train_ssl_loss": 0.06935264707471316,
+  "checkpoint": "best.pt",
+  "downstream_evaluated": false,
+  "note": "SSL loss/collapse diagnostics do not establish forgery generalization."
+}

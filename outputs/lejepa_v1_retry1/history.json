@@ -1,0 +1,362 @@
+[
+  {
+    "epoch": 1,
+    "ssl_loss": 0.20380565853646168,
+    "invariance_loss": 0.05298575300436754,
+    "sigreg_loss": 3.069383841294509,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 34.75308381021023,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.36223214864730835,
+      "std_min": 0.2638336718082428,
+      "effective_rank": 54.28213882446289,
+      "offdiagonal_covariance_rms": 0.021017037332057953,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 2,
+    "ssl_loss": 0.12023984726804954,
+    "invariance_loss": 0.044760938912916645,
+    "sigreg_loss": 1.5543390993888562,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 33.453202202916145,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.8672978281974792,
+      "std_min": 0.514106810092926,
+      "effective_rank": 13.031210899353027,
+      "offdiagonal_covariance_rms": 0.2704344391822815,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 3,
+    "ssl_loss": 0.10548164308644258,
+    "invariance_loss": 0.03802953836006614,
+    "sigreg_loss": 1.3870716324219337,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 33.01066456735134,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.8765843510627747,
+      "std_min": 0.4736255407333374,
+      "effective_rank": 14.263282775878906,
+      "offdiagonal_covariance_rms": 0.25211793184280396,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 4,
+    "ssl_loss": 0.09900824195490433,
+    "invariance_loss": 0.035456048826185554,
+    "sigreg_loss": 1.306499882386281,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 49.39466379955411,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9038892388343811,
+      "std_min": 0.5125144720077515,
+      "effective_rank": 15.609217643737793,
+      "offdiagonal_covariance_rms": 0.24647949635982513,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 5,
+    "ssl_loss": 0.09511247048011193,
+    "invariance_loss": 0.033550865589999236,
+    "sigreg_loss": 1.2647829605982854,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 48.65795920789242,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9292033314704895,
+      "std_min": 0.5321212410926819,
+      "effective_rank": 16.252344131469727,
+      "offdiagonal_covariance_rms": 0.2471984475851059,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 6,
+    "ssl_loss": 0.08875998267187522,
+    "invariance_loss": 0.03027053610779918,
+    "sigreg_loss": 1.2000594505896935,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 33.62908900901675,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9463245868682861,
+      "std_min": 0.6236633062362671,
+      "effective_rank": 16.889463424682617,
+      "offdiagonal_covariance_rms": 0.24639736115932465,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 7,
+    "ssl_loss": 0.08650543225499299,
+    "invariance_loss": 0.027907149185641453,
+    "sigreg_loss": 1.1998728055220385,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 32.60145580768585,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9188268780708313,
+      "std_min": 0.6062211394309998,
+      "effective_rank": 17.409788131713867,
+      "offdiagonal_covariance_rms": 0.22426600754261017,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 8,
+    "ssl_loss": 0.08370100176678254,
+    "invariance_loss": 0.027141831098840788,
+    "sigreg_loss": 1.1583252342847676,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 48.95394714549184,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9146390557289124,
+      "std_min": 0.554712176322937,
+      "effective_rank": 17.714942932128906,
+      "offdiagonal_covariance_rms": 0.22010400891304016,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 9,
+    "ssl_loss": 0.08167595316011173,
+    "invariance_loss": 0.024947974651765365,
+    "sigreg_loss": 1.159507534824885,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 34.1114739254117,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9168732762336731,
+      "std_min": 0.6029537320137024,
+      "effective_rank": 17.340255737304688,
+      "offdiagonal_covariance_rms": 0.22261759638786316,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 10,
+    "ssl_loss": 0.07897241370609173,
+    "invariance_loss": 0.023433035955979273,
+    "sigreg_loss": 1.1342205760570674,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 49.462162762880325,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9337651133537292,
+      "std_min": 0.5546533465385437,
+      "effective_rank": 17.541669845581055,
+      "offdiagonal_covariance_rms": 0.22812990844249725,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 11,
+    "ssl_loss": 0.07887980356239356,
+    "invariance_loss": 0.022857093395522006,
+    "sigreg_loss": 1.1433112839093575,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 49.218849543482065,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9193661212921143,
+      "std_min": 0.3836408853530884,
+      "effective_rank": 18.695680618286133,
+      "offdiagonal_covariance_rms": 0.21074450016021729,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 12,
+    "ssl_loss": 0.07517238061588544,
+    "invariance_loss": 0.02117112375652561,
+    "sigreg_loss": 1.1011962512364755,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 48.80746841803193,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9538524150848389,
+      "std_min": 0.4340973496437073,
+      "effective_rank": 18.340076446533203,
+      "offdiagonal_covariance_rms": 0.22762298583984375,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 13,
+    "ssl_loss": 0.0752760419765344,
+    "invariance_loss": 0.02049975272697898,
+    "sigreg_loss": 1.1160255200587785,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 34.517105262726545,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9576256275177002,
+      "std_min": 0.4546152353286743,
+      "effective_rank": 18.574596405029297,
+      "offdiagonal_covariance_rms": 0.22770848870277405,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 14,
+    "ssl_loss": 0.07376822986854957,
+    "invariance_loss": 0.019685859236722954,
+    "sigreg_loss": 1.1013332536587348,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 34.10631285980344,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9231539964675903,
+      "std_min": 0.5719542503356934,
+      "effective_rank": 18.592567443847656,
+      "offdiagonal_covariance_rms": 0.21197324991226196,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 15,
+    "ssl_loss": 0.0719511041847559,
+    "invariance_loss": 0.019010439031542495,
+    "sigreg_loss": 1.077823736346685,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 49.168802198022604,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9313544631004333,
+      "std_min": 0.5175161361694336,
+      "effective_rank": 19.594194412231445,
+      "offdiagonal_covariance_rms": 0.20769084990024567,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 16,
+    "ssl_loss": 0.07209385107629575,
+    "invariance_loss": 0.018966735806316137,
+    "sigreg_loss": 1.0815090181735845,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 33.353699047118425,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9408227205276489,
+      "std_min": 0.6023955345153809,
+      "effective_rank": 19.524869918823242,
+      "offdiagonal_covariance_rms": 0.21245184540748596,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 17,
+    "ssl_loss": 0.07058986097287673,
+    "invariance_loss": 0.017587489215657115,
+    "sigreg_loss": 1.077634919148225,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 49.3773906417191,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9443005323410034,
+      "std_min": 0.6112626194953918,
+      "effective_rank": 19.747488021850586,
+      "offdiagonal_covariance_rms": 0.21045292913913727,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 18,
+    "ssl_loss": 0.06964752543717623,
+    "invariance_loss": 0.017855165490450766,
+    "sigreg_loss": 1.0537023555773954,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 33.76320722699165,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9541555047035217,
+      "std_min": 0.64365553855896,
+      "effective_rank": 19.617080688476562,
+      "offdiagonal_covariance_rms": 0.2145681232213974,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 19,
+    "ssl_loss": 0.07068640967974296,
+    "invariance_loss": 0.017243255807373386,
+    "sigreg_loss": 1.0861063186938946,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 34.051374129951,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9412803649902344,
+      "std_min": 0.6270419359207153,
+      "effective_rank": 20.143497467041016,
+      "offdiagonal_covariance_rms": 0.2053823620080948,
+      "collapse_flag": false
+    }
+  },
+  {
+    "epoch": 20,
+    "ssl_loss": 0.06935264707471316,
+    "invariance_loss": 0.0174732175655663,
+    "sigreg_loss": 1.0550617988292987,
+    "steps": 52,
+    "real_batch_size": 32,
+    "epoch_seconds": 48.82136973366141,
+    "projection_diagnostics": {
+      "n_samples": 256,
+      "dimensions": 128,
+      "std_mean": 0.9382882714271545,
+      "std_min": 0.5985217094421387,
+      "effective_rank": 19.85731315612793,
+      "offdiagonal_covariance_rms": 0.2080991417169571,
+      "collapse_flag": false
+    }
+  }
+]

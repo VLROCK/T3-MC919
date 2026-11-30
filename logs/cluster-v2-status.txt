@@ -1,0 +1,10 @@
+JobID                               JobName                  NodeList      State    Elapsed ExitCode 
+------------ ------------------------------ ------------------------- ---------- ---------- -------- 
+198730                      t3-v2-classical                     dl-05  COMPLETED   00:17:16      0:0 
+198731                         t3-v2-neural                     dl-01     FAILED   00:01:51      1:0 
+198902                            t3-lejepa                     dl-01     FAILED   00:01:00      1:0 
+198983                               python                     dl-05     FAILED   00:00:29      1:0 
+198985                         t3-v2-neural                     dl-06  COMPLETED   00:21:20      0:0 
+198986                        t3-v2-analyze                     dl-06  COMPLETED   00:21:09      0:0 
+198987                            t3-lejepa                     dl-06  COMPLETED   00:14:42      0:0 
+198988                      t3-lejepa-probe                     dl-06  COMPLETED   00:00:15      0:0 

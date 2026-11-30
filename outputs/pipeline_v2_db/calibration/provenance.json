@@ -1,0 +1,20 @@
+{
+  "selected_sha256": "c4025d923f976b80ea1088a1eac077f3c1715772779d7c74d3f59ea01c4f0440",
+  "source_hashes": {
+    "v2_evidence.py": "e5f5ed67f13e7cd847ad09f374b9e1165a6804779965ee1c01e4d3b7a1c335dd",
+    "v2_controls.py": "9a198db9be41b698038a15efb27cd5f804a4306ea06ac3ac08cc0e1e7e00e572",
+    "text_regions.py": "ca90542c8b37ebfded7ab5660185eb936dc22465526ff8c34d700b95307c7592",
+    "matching_v2.py": "0b557166144780728564926396e8f4d01dcfa1b52cadc02d9c9d5f452af6c546",
+    "hybrid_v2.py": "e0a36add8e11329f126fcf3a4d9a7d2be78ef914aad5dfbc7184ab87dc8d0ab7",
+    "pipeline_v2_cli.py": "fef1653a248c6d930433d4ce7530e60e91bb3dbf076a886deb413ae3f4130cdd",
+    "matching.py": "06a347ca6d091129a154eaa4045ca8952249f0081796e2b3bfebb01f841742d7",
+    "hybrid.py": "022e95965286fedfae086d40616bb8068dc981e9f2d569e3f5e200786c1ccca0",
+    "neural.py": "36cf02f61262496e6032b7b527d8cb2c2e5874db2d6455a93e97a4df97462dac",
+    "data.py": "d34bade03b275b56ae3d9d5616a79c6d84c734e890b8db552c46de964696dca1",
+    "metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc",
+    "evidence.py": "b9a659041abe06d1fa0aad616052ad4288d7394d95e3b88abf48ebfee1536dfc",
+    "vendor/metric/recodai_f1.py": "36eca438bfe114739b3f5c945302613cf4d1f75e8bd268f0ee733c56183e7318",
+    "vendor/metric/provenance.json": "bc73589f2d6f9dece4c1a7d919a2db70986c0bd628bbe67e0d8135e0770ee95a"
+  },
+  "calibration_config_sha256": "23243422e06783fafd278c74a0410bc0483cd74934ca52b7b803af1c2f0d82c7"
+}

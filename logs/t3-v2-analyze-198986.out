@@ -1,0 +1,627 @@
+Python 3.13.18
+V2 calibration: 20/766 x 38 candidates
+V2 calibration: 40/766 x 38 candidates
+V2 calibration: 60/766 x 38 candidates
+V2 calibration: 80/766 x 38 candidates
+V2 calibration: 100/766 x 38 candidates
+V2 calibration: 120/766 x 38 candidates
+V2 calibration: 140/766 x 38 candidates
+V2 calibration: 160/766 x 38 candidates
+V2 calibration: 180/766 x 38 candidates
+V2 calibration: 200/766 x 38 candidates
+V2 calibration: 220/766 x 38 candidates
+V2 calibration: 240/766 x 38 candidates
+V2 calibration: 260/766 x 38 candidates
+V2 calibration: 280/766 x 38 candidates
+V2 calibration: 300/766 x 38 candidates
+V2 calibration: 320/766 x 38 candidates
+V2 calibration: 340/766 x 38 candidates
+V2 calibration: 360/766 x 38 candidates
+V2 calibration: 380/766 x 38 candidates
+V2 calibration: 400/766 x 38 candidates
+V2 calibration: 420/766 x 38 candidates
+V2 calibration: 440/766 x 38 candidates
+V2 calibration: 460/766 x 38 candidates
+V2 calibration: 480/766 x 38 candidates
+V2 calibration: 500/766 x 38 candidates
+V2 calibration: 520/766 x 38 candidates
+V2 calibration: 540/766 x 38 candidates
+V2 calibration: 560/766 x 38 candidates
+V2 calibration: 580/766 x 38 candidates
+V2 calibration: 600/766 x 38 candidates
+V2 calibration: 620/766 x 38 candidates
+V2 calibration: 640/766 x 38 candidates
+V2 calibration: 660/766 x 38 candidates
+V2 calibration: 680/766 x 38 candidates
+V2 calibration: 700/766 x 38 candidates
+V2 calibration: 720/766 x 38 candidates
+V2 calibration: 740/766 x 38 candidates
+V2 calibration: 760/766 x 38 candidates
+V2 calibration: 766/766 x 38 candidates
+{
+  "S": 0.5816578073657901,
+  "n_images": 766,
+  "accuracy": 0.6449086161879896,
+  "precision": 0.9212121212121213,
+  "recall": 0.36982968369829683,
+  "F1_image": 0.5277777777777778,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      342,
+      13
+    ],
+    [
+      259,
+      152
+    ]
+  ],
+  "authentic_false_positive_rate": 0.036619718309859155,
+  "oF1_detected_forged": 0.6812492134354949,
+  "oF1_all_forged": 0.25194618112456263,
+  "authentic_baseline_S": 0.46344647519582244
+}
+{
+  "S": 0.5601010557349109,
+  "n_images": 766,
+  "accuracy": 0.7767624020887729,
+  "precision": 0.8428571428571429,
+  "recall": 0.7177615571776156,
+  "F1_image": 0.7752956636005256,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      300,
+      55
+    ],
+    [
+      116,
+      295
+    ]
+  ],
+  "authentic_false_positive_rate": 0.15492957746478872,
+  "oF1_detected_forged": 0.4374149447218365,
+  "oF1_all_forged": 0.313959631856306,
+  "authentic_baseline_S": 0.46344647519582244
+}
+{
+  "S": 0.5744103342391605,
+  "n_images": 766,
+  "accuracy": 0.7872062663185379,
+  "precision": 0.8179487179487179,
+  "recall": 0.7761557177615572,
+  "F1_image": 0.7965043695380774,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      284,
+      71
+    ],
+    [
+      92,
+      319
+    ]
+  ],
+  "authentic_false_positive_rate": 0.2,
+  "oF1_detected_forged": 0.4890229342545361,
+  "oF1_all_forged": 0.3795579465381923,
+  "authentic_baseline_S": 0.46344647519582244
+}
+{
+  "S": 0.4852056443293871,
+  "n_images": 766,
+  "accuracy": 0.49869451697127937,
+  "precision": 1.0,
+  "recall": 0.06569343065693431,
+  "F1_image": 0.1232876712328767,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      355,
+      0
+    ],
+    [
+      384,
+      27
+    ]
+  ],
+  "authentic_false_positive_rate": 0.0,
+  "oF1_detected_forged": 0.617315687270761,
+  "oF1_all_forged": 0.04055358529515948,
+  "authentic_baseline_S": 0.46344647519582244
+}
+Selected classical: validation S=0.581658; holdout remains unopened.
+{
+  "S": 0.22998381271269255,
+  "n_images": 44,
+  "accuracy": 0.8409090909090909,
+  "precision": 1.0,
+  "recall": 0.8409090909090909,
+  "F1_image": 0.9135802469135802,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      37
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.2734942637664452,
+  "oF1_all_forged": 0.22998381271269255,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "classical"
+}
+{
+  "S": 0.22998381271269255,
+  "n_images": 44,
+  "accuracy": 0.8409090909090909,
+  "precision": 1.0,
+  "recall": 0.8409090909090909,
+  "F1_image": 0.9135802469135802,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      37
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.2734942637664452,
+  "oF1_all_forged": 0.22998381271269255,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "classical"
+}
+{
+  "S": 0.005388789255083752,
+  "n_images": 44,
+  "accuracy": 0.6136363636363636,
+  "precision": 1.0,
+  "recall": 0.6136363636363636,
+  "F1_image": 0.7605633802816901,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      17,
+      27
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.008781730637914263,
+  "oF1_all_forged": 0.005388789255083752,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "cnn"
+}
+{
+  "S": 0.005388789255083752,
+  "n_images": 44,
+  "accuracy": 0.6136363636363636,
+  "precision": 1.0,
+  "recall": 0.6136363636363636,
+  "F1_image": 0.7605633802816901,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      17,
+      27
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.008781730637914263,
+  "oF1_all_forged": 0.005388789255083752,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "cnn"
+}
+{
+  "S": 0.01322308487517291,
+  "n_images": 44,
+  "accuracy": 0.8636363636363636,
+  "precision": 1.0,
+  "recall": 0.8636363636363636,
+  "F1_image": 0.926829268292683,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      38
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.015310940381779159,
+  "oF1_all_forged": 0.01322308487517291,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "vit"
+}
+{
+  "S": 0.01322308487517291,
+  "n_images": 44,
+  "accuracy": 0.8636363636363636,
+  "precision": 1.0,
+  "recall": 0.8636363636363636,
+  "F1_image": 0.926829268292683,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      38
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.015310940381779159,
+  "oF1_all_forged": 0.01322308487517291,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "vit"
+}
+{
+  "S": 0.0147305305256764,
+  "n_images": 44,
+  "accuracy": 0.06818181818181818,
+  "precision": 1.0,
+  "recall": 0.06818181818181818,
+  "F1_image": 0.1276595744680851,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      41,
+      3
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.21604778104325387,
+  "oF1_all_forged": 0.0147305305256764,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "dino"
+}
+{
+  "S": 0.0147305305256764,
+  "n_images": 44,
+  "accuracy": 0.06818181818181818,
+  "precision": 1.0,
+  "recall": 0.06818181818181818,
+  "F1_image": 0.1276595744680851,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      41,
+      3
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.21604778104325387,
+  "oF1_all_forged": 0.0147305305256764,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "dino"
+}
+{
+  "S": 1.0,
+  "n_images": 8,
+  "accuracy": 1.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.0,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "classical"
+}
+{
+  "S": 1.0,
+  "n_images": 8,
+  "accuracy": 1.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.0,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "classical"
+}
+{
+  "S": 0.625,
+  "n_images": 8,
+  "accuracy": 0.625,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      3
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.375,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "cnn"
+}
+{
+  "S": 0.625,
+  "n_images": 8,
+  "accuracy": 0.625,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      3
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.375,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "cnn"
+}
+{
+  "S": 0.125,
+  "n_images": 8,
+  "accuracy": 0.125,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      7
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.875,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "vit"
+}
+{
+  "S": 0.125,
+  "n_images": 8,
+  "accuracy": 0.125,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      1,
+      7
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.875,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "vit"
+}
+{
+  "S": 1.0,
+  "n_images": 8,
+  "accuracy": 1.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.0,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "dino"
+}
+{
+  "S": 1.0,
+  "n_images": 8,
+  "accuracy": 1.0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "F1_image": 0.0,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      8,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "authentic_false_positive_rate": 0.0,
+  "oF1_detected_forged": null,
+  "oF1_all_forged": null,
+  "authentic_baseline_S": 1.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "dino"
+}
+/home/victor.roquetto/T3-MC919/outputs/pipeline_v2_db/runtime_report.json
+V2 validation and mandatory domain/negative diagnostics complete. No retraining, test evaluation or Kaggle submission performed.

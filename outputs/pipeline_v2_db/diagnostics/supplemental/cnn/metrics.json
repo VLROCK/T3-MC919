@@ -1,0 +1,30 @@
+{
+  "S": 0.005388789255083752,
+  "n_images": 44,
+  "accuracy": 0.6136363636363636,
+  "precision": 1.0,
+  "recall": 0.6136363636363636,
+  "F1_image": 0.7605633802816901,
+  "confusion_matrix_labels": [
+    "authentic",
+    "forged"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      0
+    ],
+    [
+      17,
+      27
+    ]
+  ],
+  "authentic_false_positive_rate": null,
+  "oF1_detected_forged": 0.008781730637914263,
+  "oF1_all_forged": 0.005388789255083752,
+  "authentic_baseline_S": 0.0,
+  "selection_allowed": false,
+  "training_allowed": false,
+  "diagnostic_only": true,
+  "variant": "cnn"
+}

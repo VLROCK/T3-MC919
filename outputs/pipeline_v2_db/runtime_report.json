@@ -1,0 +1,115 @@
+{
+  "purpose": "measured_cluster_branch_timings_only",
+  "branches": {
+    "val/classical": {
+      "n_images": 766,
+      "mean_seconds": 0.8680679171003265,
+      "median_seconds": 0.66712960973382,
+      "p90_seconds": 1.7643341459333897,
+      "max_seconds": 4.645067524164915,
+      "total_seconds": 664.9400244988501,
+      "index_sha256": "211ce32d8e64ed51f60dfc7b73c14e973c3c407a21d4864fa801a3f532898099"
+    },
+    "val/cnn": {
+      "n_images": 766,
+      "mean_seconds": 0.04502056220025991,
+      "median_seconds": 0.01923191547393799,
+      "p90_seconds": 0.11703263968229294,
+      "max_seconds": 4.195525523275137,
+      "total_seconds": 34.485750645399094,
+      "index_sha256": "701e913e14c28162d728e3db768aa9288d11e0599b13265c3157e5e6f9e79b6e"
+    },
+    "val/vit": {
+      "n_images": 766,
+      "mean_seconds": 0.041304973078108646,
+      "median_seconds": 0.018442193046212196,
+      "p90_seconds": 0.10865698009729385,
+      "max_seconds": 3.018268048763275,
+      "total_seconds": 31.63960937783122,
+      "index_sha256": "444fb206ae5a86a3ad3a3d7e0e6fba10af472cd110a4d060f09b40d7799fb38a"
+    },
+    "val/dino": {
+      "n_images": 766,
+      "mean_seconds": 0.0668782551162548,
+      "median_seconds": 0.030816776677966118,
+      "p90_seconds": 0.15190986916422844,
+      "max_seconds": 1.3513439036905766,
+      "total_seconds": 51.22874341905117,
+      "index_sha256": "5df22b6dba4cfbc143d4298062936438189a69e97730bc6346e3958509eb4707"
+    },
+    "supplemental/classical": {
+      "n_images": 44,
+      "mean_seconds": 3.740809188309041,
+      "median_seconds": 3.9524302165955305,
+      "p90_seconds": 5.434721294790506,
+      "max_seconds": 6.577581208199263,
+      "total_seconds": 164.5956042855978,
+      "index_sha256": "54d3ff89e1b8c03fbf5892dcaca9970dc1d5d187e81ceb737b28d625a844708a"
+    },
+    "supplemental/cnn": {
+      "n_images": 44,
+      "mean_seconds": 0.16255949590016494,
+      "median_seconds": 0.15705527737736702,
+      "p90_seconds": 0.2719649188220501,
+      "max_seconds": 0.3903938867151737,
+      "total_seconds": 7.152617819607258,
+      "index_sha256": "aaf5408f9c7529473efee3772b0b971cd9ddd3837ced3ae714f065755b1f2040"
+    },
+    "supplemental/vit": {
+      "n_images": 44,
+      "mean_seconds": 0.1594213250685822,
+      "median_seconds": 0.1492896843701601,
+      "p90_seconds": 0.2704159915447235,
+      "max_seconds": 0.40976204723119736,
+      "total_seconds": 7.014538303017616,
+      "index_sha256": "ec8f3bb2f2c61444da2e2f7ce51d22b357a4f4c9ba0219f7ff836ec1d6a07ce5"
+    },
+    "supplemental/dino": {
+      "n_images": 44,
+      "mean_seconds": 0.27797870634293015,
+      "median_seconds": 0.280209444463253,
+      "p90_seconds": 0.41749265044927597,
+      "max_seconds": 0.6514830067753792,
+      "total_seconds": 12.231063079088926,
+      "index_sha256": "59f32e492b5b81e47c2fd01f48d0727d702c773159207ccaa5d18900bcee41ad"
+    },
+    "negative_control/classical": {
+      "n_images": 8,
+      "mean_seconds": 1.170732578728348,
+      "median_seconds": 1.2674228567630053,
+      "p90_seconds": 1.4644351191818714,
+      "max_seconds": 1.4644351191818714,
+      "total_seconds": 9.365860629826784,
+      "index_sha256": "1fb3a0fdb3ac462b6df6e8ca89308ee94d0d0d7c90defb0e4648b893b64fa08a"
+    },
+    "negative_control/cnn": {
+      "n_images": 8,
+      "mean_seconds": 0.08050254546105862,
+      "median_seconds": 0.05905289016664028,
+      "p90_seconds": 0.27345817908644676,
+      "max_seconds": 0.27345817908644676,
+      "total_seconds": 0.6440203636884689,
+      "index_sha256": "6c268b8d7807a8de0c096565706014d8194c8daf68005d219caa2592a2165098"
+    },
+    "negative_control/vit": {
+      "n_images": 8,
+      "mean_seconds": 0.07878426555544138,
+      "median_seconds": 0.05554825812578201,
+      "p90_seconds": 0.2790980711579323,
+      "max_seconds": 0.2790980711579323,
+      "total_seconds": 0.630274124443531,
+      "index_sha256": "06dcdd0a408aee7fa69424a7ed147d41e6eb6634ba9c5429263bce2c02e935b9"
+    },
+    "negative_control/dino": {
+      "n_images": 8,
+      "mean_seconds": 0.13772127637639642,
+      "median_seconds": 0.11470731161534786,
+      "p90_seconds": 0.40489286184310913,
+      "max_seconds": 0.40489286184310913,
+      "total_seconds": 1.1017702110111713,
+      "index_sha256": "7ca79eb01f0f335ac1b53ec065d0f79dab4bc584e95ecdce3954ef07635b0672"
+    }
+  },
+  "scope": "Recorded branch inference; excludes input I/O, RLE, model setup and scoring. Neural branches reuse classical layout.",
+  "note": "Do not interpret these as Kaggle end-to-end throughput. Profile the selected portable package on Kaggle before submission."
+}

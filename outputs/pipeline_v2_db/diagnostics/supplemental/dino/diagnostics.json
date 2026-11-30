@@ -1,0 +1,845 @@
+[
+  {
+    "image_id": "diagnostic:supplemental:13977",
+    "n_predictions": 0,
+    "fusion_seconds": 0.16051044315099716,
+    "mode": "hybrid",
+    "n_input_records": 0,
+    "rejected": {},
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:14128",
+    "n_predictions": 0,
+    "fusion_seconds": 0.0033473335206508636,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:15257",
+    "n_predictions": 0,
+    "fusion_seconds": 0.15594929829239845,
+    "mode": "hybrid",
+    "n_input_records": 7,
+    "rejected": {
+      "neural_support": 7
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:16338",
+    "n_predictions": 0,
+    "fusion_seconds": 0.23212991282343864,
+    "mode": "hybrid",
+    "n_input_records": 5,
+    "rejected": {
+      "neural_support": 5
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:16714",
+    "n_predictions": 0,
+    "fusion_seconds": 0.06107589602470398,
+    "mode": "hybrid",
+    "n_input_records": 5,
+    "rejected": {
+      "neural_support": 5
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:16972",
+    "n_predictions": 0,
+    "fusion_seconds": 0.0010814554989337921,
+    "mode": "hybrid",
+    "n_input_records": 0,
+    "rejected": {},
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:1712",
+    "n_predictions": 0,
+    "fusion_seconds": 0.005607131868600845,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:18821",
+    "n_predictions": 0,
+    "fusion_seconds": 0.004877224564552307,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:19612",
+    "n_predictions": 0,
+    "fusion_seconds": 0.008479069918394089,
+    "mode": "hybrid",
+    "n_input_records": 2,
+    "rejected": {
+      "neural_support": 2
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:1970",
+    "n_predictions": 0,
+    "fusion_seconds": 0.41185833513736725,
+    "mode": "hybrid",
+    "n_input_records": 10,
+    "rejected": {
+      "neural_support": 10
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:20903",
+    "n_predictions": 0,
+    "fusion_seconds": 0.09734829887747765,
+    "mode": "hybrid",
+    "n_input_records": 5,
+    "rejected": {
+      "neural_support": 5
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:20942",
+    "n_predictions": 0,
+    "fusion_seconds": 0.007128618657588959,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:2110",
+    "n_predictions": 0,
+    "fusion_seconds": 0.08209751173853874,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:22617",
+    "n_predictions": 0,
+    "fusion_seconds": 0.11621971800923347,
+    "mode": "hybrid",
+    "n_input_records": 2,
+    "rejected": {
+      "neural_support": 2
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:26779",
+    "n_predictions": 0,
+    "fusion_seconds": 0.01537390798330307,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:28808",
+    "n_predictions": 0,
+    "fusion_seconds": 0.2937408313155174,
+    "mode": "hybrid",
+    "n_input_records": 8,
+    "rejected": {
+      "neural_support": 8
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:31978",
+    "n_predictions": 0,
+    "fusion_seconds": 0.0017284862697124481,
+    "mode": "hybrid",
+    "n_input_records": 0,
+    "rejected": {},
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:32248",
+    "n_predictions": 0,
+    "fusion_seconds": 0.003787670284509659,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:32567",
+    "n_predictions": 0,
+    "fusion_seconds": 0.001322321593761444,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:33036",
+    "n_predictions": 0,
+    "fusion_seconds": 0.0200025774538517,
+    "mode": "hybrid",
+    "n_input_records": 5,
+    "rejected": {
+      "neural_support": 5
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:36602",
+    "n_predictions": 1,
+    "fusion_seconds": 1.1094813384115696,
+    "mode": "hybrid",
+    "n_input_records": 9,
+    "rejected": {
+      "neural_support": 8
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 1,
+    "record_groups": [
+      [
+        5
+      ]
+    ],
+    "n_geometric_groups_before_area_filter": 1,
+    "n_geometric_instances": 1,
+    "n_instances": 1
+  },
+  {
+    "image_id": "diagnostic:supplemental:37723",
+    "n_predictions": 0,
+    "fusion_seconds": 0.003143172711133957,
+    "mode": "hybrid",
+    "n_input_records": 0,
+    "rejected": {},
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:37818",
+    "n_predictions": 1,
+    "fusion_seconds": 0.04206670820713043,
+    "mode": "hybrid",
+    "n_input_records": 2,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 1,
+    "record_groups": [
+      [
+        0
+      ]
+    ],
+    "n_geometric_groups_before_area_filter": 1,
+    "n_geometric_instances": 1,
+    "n_instances": 1
+  },
+  {
+    "image_id": "diagnostic:supplemental:39726",
+    "n_predictions": 0,
+    "fusion_seconds": 0.008322786539793015,
+    "mode": "hybrid",
+    "n_input_records": 3,
+    "rejected": {
+      "neural_support": 3
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:40574",
+    "n_predictions": 0,
+    "fusion_seconds": 0.005176592618227005,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:42502",
+    "n_predictions": 0,
+    "fusion_seconds": 0.060260623693466187,
+    "mode": "hybrid",
+    "n_input_records": 3,
+    "rejected": {
+      "neural_support": 3
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:42522",
+    "n_predictions": 0,
+    "fusion_seconds": 0.05144466459751129,
+    "mode": "hybrid",
+    "n_input_records": 4,
+    "rejected": {
+      "neural_support": 4
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:43444",
+    "n_predictions": 0,
+    "fusion_seconds": 0.007752764970064163,
+    "mode": "hybrid",
+    "n_input_records": 3,
+    "rejected": {
+      "neural_support": 3
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:44639",
+    "n_predictions": 0,
+    "fusion_seconds": 0.04492311552166939,
+    "mode": "hybrid",
+    "n_input_records": 2,
+    "rejected": {
+      "neural_support": 2
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:46513",
+    "n_predictions": 0,
+    "fusion_seconds": 0.07016115635633469,
+    "mode": "hybrid",
+    "n_input_records": 8,
+    "rejected": {
+      "neural_support": 8
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:47110",
+    "n_predictions": 0,
+    "fusion_seconds": 0.49601903930306435,
+    "mode": "hybrid",
+    "n_input_records": 14,
+    "rejected": {
+      "neural_support": 14
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:47470",
+    "n_predictions": 0,
+    "fusion_seconds": 0.0022786781191825867,
+    "mode": "hybrid",
+    "n_input_records": 0,
+    "rejected": {},
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:47493",
+    "n_predictions": 0,
+    "fusion_seconds": 0.0005742721259593964,
+    "mode": "hybrid",
+    "n_input_records": 0,
+    "rejected": {},
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:47833",
+    "n_predictions": 0,
+    "fusion_seconds": 0.00598565861582756,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:49484",
+    "n_predictions": 0,
+    "fusion_seconds": 0.8368419632315636,
+    "mode": "hybrid",
+    "n_input_records": 16,
+    "rejected": {
+      "neural_support": 15,
+      "text_overlap": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:50798",
+    "n_predictions": 0,
+    "fusion_seconds": 0.00447787344455719,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:51318",
+    "n_predictions": 0,
+    "fusion_seconds": 0.32922905683517456,
+    "mode": "hybrid",
+    "n_input_records": 15,
+    "rejected": {
+      "text_overlap": 2,
+      "neural_support": 13
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:5205",
+    "n_predictions": 0,
+    "fusion_seconds": 0.019848264753818512,
+    "mode": "hybrid",
+    "n_input_records": 6,
+    "rejected": {
+      "neural_support": 6
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:5355",
+    "n_predictions": 0,
+    "fusion_seconds": 0.2218620628118515,
+    "mode": "hybrid",
+    "n_input_records": 10,
+    "rejected": {
+      "neural_support": 10
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:59764",
+    "n_predictions": 0,
+    "fusion_seconds": 0.3461095839738846,
+    "mode": "hybrid",
+    "n_input_records": 5,
+    "rejected": {
+      "neural_support": 5
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:60087",
+    "n_predictions": 0,
+    "fusion_seconds": 0.7130347900092602,
+    "mode": "hybrid",
+    "n_input_records": 13,
+    "rejected": {
+      "neural_support": 13
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:63106",
+    "n_predictions": 0,
+    "fusion_seconds": 0.01710693910717964,
+    "mode": "hybrid",
+    "n_input_records": 0,
+    "rejected": {},
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  },
+  {
+    "image_id": "diagnostic:supplemental:63435",
+    "n_predictions": 3,
+    "fusion_seconds": 0.6111942678689957,
+    "mode": "hybrid",
+    "n_input_records": 16,
+    "rejected": {
+      "neural_support": 12
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 4,
+    "record_groups": [
+      [
+        7,
+        14
+      ],
+      [
+        10
+      ],
+      [
+        12
+      ]
+    ],
+    "n_geometric_groups_before_area_filter": 3,
+    "n_geometric_instances": 3,
+    "n_instances": 3
+  },
+  {
+    "image_id": "diagnostic:supplemental:64908",
+    "n_predictions": 0,
+    "fusion_seconds": 0.001841854304075241,
+    "mode": "hybrid",
+    "n_input_records": 1,
+    "rejected": {
+      "neural_support": 1
+    },
+    "n_neural_fallback_instances": 0,
+    "fallback_identity_limitation": false,
+    "area_reference": "native_panel",
+    "n_ambiguous_refinement_pixels": 0,
+    "n_records_retained": 0,
+    "record_groups": [],
+    "n_geometric_groups_before_area_filter": 0,
+    "n_geometric_instances": 0,
+    "n_instances": 0
+  }
+]

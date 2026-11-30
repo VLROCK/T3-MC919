@@ -1,0 +1,9 @@
+image_id,score,label,predicted_label
+v2_negative_000,0.0,0,1
+v2_negative_001,0.0,0,1
+v2_negative_002,0.0,0,1
+v2_negative_003,0.0,0,1
+v2_negative_004,0.0,0,1
+v2_negative_005,1.0,0,0
+v2_negative_006,0.0,0,1
+v2_negative_007,0.0,0,1

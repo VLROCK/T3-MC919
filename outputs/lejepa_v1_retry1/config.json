@@ -1,0 +1,28 @@
+{
+  "method": "lejepa",
+  "model": {
+    "backbone": "resnet18.a1_in1k",
+    "input_size": 224,
+    "projection_dim": 128
+  },
+  "mixing": 0.05,
+  "sigreg": {
+    "sketches": 256,
+    "knots": 17,
+    "t_max": 3.0
+  },
+  "training": {
+    "epochs": 20,
+    "batch_size": 32,
+    "accumulation_steps": 1,
+    "encoder_lr": 3e-05,
+    "projector_lr": 0.0003,
+    "weight_decay": 0.0001,
+    "seed": 42,
+    "workers": 2,
+    "threads": 4,
+    "amp": true,
+    "max_seconds": 10200,
+    "max_authentic_images": 1665
+  }
+}
