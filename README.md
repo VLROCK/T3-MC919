@@ -143,6 +143,8 @@ O bundle registra hashes de código, partições, configurações, pesos e calib
 
 ## Verificação
 
+O novo experimento por painéis nativos, a verificação de paridade com o Kaggle e as ablações dos checkpoints existentes estão em [docs/pipeline_v2.md](docs/pipeline_v2.md). O piloto opcional de adaptação autossupervisionada está em [docs/lejepa.md](docs/lejepa.md).
+
 Para exportar o híbrido e executar um notebook offline no Kaggle, consulte [docs/kaggle.md](docs/kaggle.md). A possibilidade de obter uma pontuação depende de submissões tardias estarem disponíveis na competição encerrada.
 
 ```bash

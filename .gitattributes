@@ -10,3 +10,4 @@
 # Preserve official source bytes exactly, including its transport-derived hash.
 vendor/metric/recodai_f1.py -text
 vendor/metric/recodai-f1.ipynb -text
+vendor/text_detection_db/LICENSE -text

@@ -13,6 +13,7 @@ logs/
 tmp/
 *.pt
 *.pth
+*.onnx
 *.zip
 *.7z
 kaggle.json

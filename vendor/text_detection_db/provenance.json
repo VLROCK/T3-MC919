@@ -1,0 +1,14 @@
+{
+  "sha256": "62fce3a058ac519952062fbd2cf45bae661130ce753d2a0fc918f4776ba3a02a",
+  "size_bytes": 48770395,
+  "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/b32d27c8f138ffd625efc52e2d82f8b7d54dabc7/models/text_detection_db/text_detection_DB_IC15_resnet18_2021sep.onnx",
+  "source_url": "https://github.com/opencv/opencv_zoo/blob/b32d27c8f138ffd625efc52e2d82f8b7d54dabc7/models/text_detection_db/db.py",
+  "revision": "b32d27c8f138ffd625efc52e2d82f8b7d54dabc7",
+  "model": "text_detection_DB_IC15_resnet18_2021sep.onnx",
+  "pretraining": "generic scene text detection, ICDAR2015",
+  "forgery_training": false,
+  "license": "Apache-2.0",
+  "license_url": "https://raw.githubusercontent.com/opencv/opencv_zoo/b32d27c8f138ffd625efc52e2d82f8b7d54dabc7/models/text_detection_db/LICENSE",
+  "archived_upstream_model": true,
+  "license_file_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+}

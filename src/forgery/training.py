@@ -122,6 +122,10 @@ class ForgeryDataset:
         self.mean, self.std = normalization_parameters(config)
         self.augment = augment
         self.augmentation = config.get("augmentation", {})
+        if int(self.augmentation.get("version", 1)) not in {1, 2}:
+            raise ValueError("augmentation.version must be 1 or 2.")
+        if int(self.augmentation.get("version", 1)) == 2 and self.augmentation.get("modality_csv"):
+            self._v2_modality_sha256 = _fingerprint(Path(self.augmentation["modality_csv"]).expanduser())
         self.seed = int(config.get("training", {}).get("seed", 42))
         self.epoch = 0
         self.authentic_indices = [i for i, row in enumerate(self.records) if not int(row["label"])]
@@ -159,29 +163,34 @@ class ForgeryDataset:
             # Epoch/index-based randomness remains reproducible across worker
             # counts and when continuing a checkpoint at an epoch boundary.
             rng = np.random.default_rng(np.random.SeedSequence([self.seed, self.epoch, index]))
-            from .augment import compound_figure, copy_move_authentic, image_degradation
-            p_copy = float(self.augmentation.get("synthetic_copy_move_probability", 0))
-            if p_copy and not union.any() and rng.random() < p_copy:
-                image, union = copy_move_authentic(image, union, rng, self.augmentation)
-            p_compound = float(self.augmentation.get("compound_probability", 0))
-            if p_compound and rng.random() < p_compound:
-                negative = (not union.any() and rng.random() <
-                            float(self.augmentation.get("compound_hard_negative_probability", .5)))
-                pool = self.authentic_indices if negative else list(range(len(self.records)))
-                samples = [(image, union)]
-                identities = self._identity_keys(row)
-                wanted = int(rng.choice([2, 4]))
-                for _ in range(48):
-                    if len(samples) >= wanted or not pool:
-                        break
-                    donor = int(pool[int(rng.integers(len(pool)))])
-                    keys = self._identity_keys(self.records[donor])
-                    if keys & identities:
-                        continue
-                    samples.append(self._read_record(donor))
-                    identities |= keys
-                image, union = compound_figure(samples, rng, self.size,
-                                               float(self.augmentation.get("cross_panel_copy_probability", 0)))
+            from .augment import image_degradation
+            if int(self.augmentation.get("version", 1)) == 2:
+                from .augment_v2 import augment_v2_sample
+                image, union = augment_v2_sample(self, index, image, union, rng)
+            else:
+                from .augment import compound_figure, copy_move_authentic
+                p_copy = float(self.augmentation.get("synthetic_copy_move_probability", 0))
+                if p_copy and not union.any() and rng.random() < p_copy:
+                    image, union = copy_move_authentic(image, union, rng, self.augmentation)
+                p_compound = float(self.augmentation.get("compound_probability", 0))
+                if p_compound and rng.random() < p_compound:
+                    negative = (not union.any() and rng.random() <
+                                float(self.augmentation.get("compound_hard_negative_probability", .5)))
+                    pool = self.authentic_indices if negative else list(range(len(self.records)))
+                    samples = [(image, union)]
+                    identities = self._identity_keys(row)
+                    wanted = int(rng.choice([2, 4]))
+                    for _ in range(48):
+                        if len(samples) >= wanted or not pool:
+                            break
+                        donor = int(pool[int(rng.integers(len(pool)))])
+                        keys = self._identity_keys(self.records[donor])
+                        if keys & identities:
+                            continue
+                        samples.append(self._read_record(donor))
+                        identities |= keys
+                    image, union = compound_figure(samples, rng, self.size,
+                                                   float(self.augmentation.get("cross_panel_copy_probability", 0)))
             image, union = _augment(image, union, rng, self.augmentation)
             image = image_degradation(image, rng, self.augmentation)
         pixels, valid, geometry = letterbox_image(image, self.size, self.mean, self.std)
@@ -409,6 +418,13 @@ Callers configure metric provenance and CSV encoding in that callback.
     from torch.utils.data import DataLoader
 
     config = copy.deepcopy(config)
+    augmentation = config.get("augmentation", {})
+    if int(augmentation.get("version", 1)) == 2 and augmentation.get("modality_csv"):
+        digest = _fingerprint(Path(augmentation["modality_csv"]).expanduser())
+        if augmentation.get("modality_csv_sha256", digest) != digest:
+            raise ValueError("Training modality CSV differs from its configured SHA256.")
+        # Included in checkpoint config and resume validation, not just a path string.
+        augmentation["modality_csv_sha256"] = digest
     cfg = config.setdefault("training", {})
     # Defaults are explicit here as well as in the YAMLs, allowing small offline
     # smoke configurations without changing the production files.
@@ -430,6 +446,9 @@ Callers configure metric provenance and CSV encoding in that callback.
     val_frame = _read_partition(val_csv, expected_split="val")
     _check_disjoint(train_frame, val_frame)
     fingerprints = {"train": _fingerprint(train_csv), "val": _fingerprint(val_csv)}
+    augmentation = config.get("augmentation", {})
+    if int(augmentation.get("version", 1)) == 2 and augmentation.get("modality_csv"):
+        fingerprints["augmentation_modality_csv"] = _fingerprint(Path(augmentation["modality_csv"]).expanduser())
     output_dir = Path(output_dir).resolve()
     if resume and Path(resume).resolve().parent != output_dir:
         raise ValueError("Resume must use the checkpoint's existing run directory; copy the complete run directory to migrate it.")
