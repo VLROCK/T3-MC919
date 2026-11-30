@@ -143,6 +143,8 @@ O bundle registra hashes de código, partições, configurações, pesos e calib
 
 ## Verificação
 
+Para exportar o híbrido e executar um notebook offline no Kaggle, consulte [docs/kaggle.md](docs/kaggle.md). A possibilidade de obter uma pontuação depende de submissões tardias estarem disponíveis na competição encerrada.
+
 ```bash
 .venv/bin/python -m pytest -q
 ```
