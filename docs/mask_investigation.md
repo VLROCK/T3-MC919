@@ -162,3 +162,52 @@ paper. LeJEPA (Balestriero e LeCun, https://arxiv.org/abs/2511.08544) fundamenta
 o aprendizado de representações; recuperação de pares científicos é a hipótese
 downstream que estamos testando. Nenhum dos papers garante bom desempenho
 neste conjunto ou elimina a necessidade de localizar e agrupar instâncias.
+
+## Resultado da paridade V1 recebida do Kaggle
+
+Foram recebidos os quatro arquivos em `results/mask_study_v1/kaggle_parity/`.
+O CSV tem 32 IDs únicos e seu SHA256 coincide com os dois relatórios. A
+reconstrução do lote fixo a partir de `splits/val.csv` e das previsões originais
+reproduziu exatamente o hash da referência: o mapeamento de aliases foi
+verificado antes de qualquer análise com anotações. Pacote e checkpoint são
+os informados na submissão anterior; a execução usa T4, Torch 2.11/cu130 e
+timm 1.0.31. Não houve novo treinamento ou seleção de parâmetros.
+
+| Comparação | Mudanças de decisão | Mudanças na quantidade de instâncias | IoU médio nas 14 imagens com previsão |
+|---|---:|---:|---:|
+| Previsão original × Kaggle | 0/32 | 0/32 | 0,996983 |
+| Pacote no cluster × Kaggle | 0/32 | 0/32 | 0,995240 |
+
+Há 18 previsões vazias, que foram excluídas desse IoU médio para não inflá-lo.
+As máscaras são exatamente iguais em 20/32 e 19/32 imagens, respectivamente;
+`all_exact=false` não implica um problema relevante. Entre original e Kaggle,
+só 87 pixels da união das máscaras mudaram no lote inteiro. O menor IoU é
+0,98005: nessa imagem, apenas oito pixels mudaram. Não foi isolado se as
+pequenas diferenças vêm de kernels GPU, bibliotecas ou outra fonte numérica.
+
+O script `scripts/analyze_parity_results.py` também reavaliou **somente essas
+32 imagens da validação** com suas anotações, como diagnóstico separado dos
+relatórios originais sem rótulos. S oficial: 0,7160982069 nas previsões antigas
+e 0,7161519068 nas previsões Kaggle; diferença +0,0000536999. As métricas de
+classificação são idênticas: TN=15, FP=1, FN=3, TP=13. Esses valores são do lote
+balanceado, não da validação inteira nem do teste oculto.
+
+A comparação original foi reconstruída independentemente com os RLEs. Para
+a comparação com a execução empacotada no cluster, foi conferida a coerência
+do relatório; o CSV bruto do cluster não foi fornecido nessa entrega.
+
+Conclusão operacional: a evidência não sustenta exportação ou ambiente como
+explicação da queda grande na leaderboard. O teste é limitado a 32 imagens e
+não prova identidade no conjunto oculto inteiro. A prioridade passa a ser
+generalização, máscaras e apoio neural, já cobertos pelos jobs em andamento.
+Não repetir paridade ou ajustar modelos enquanto essa rodada ainda executa.
+
+Artefatos derivados: `results/mask_study_v1/parity_audit/summary.json`,
+`per_image.csv`, mapeamento dos aliases e duas galerias de diferenças. Para
+reproduzir com os dados no cluster, use outro diretório de saída:
+
+```bash
+.venv/bin/python scripts/analyze_parity_results.py \
+  --data-root data/raw --score-validation \
+  --output outputs/parity_audit_reproduced
+```

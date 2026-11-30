@@ -11,3 +11,8 @@
 vendor/metric/recodai_f1.py -text
 vendor/metric/recodai-f1.ipynb -text
 vendor/text_detection_db/LICENSE -text
+# Preserve returned parity evidence byte-for-byte: embedded SHA256s include CSV
+# line endings, and normalizing Kaggle's CRLF CSV would invalidate the audit.
+results/mask_study_v1/kaggle_parity/* -text
+results/mask_study_v1/kaggle_parity/*.csv -text -diff
+results/mask_study_v1/parity_audit/expected.csv -text

@@ -1,0 +1,108 @@
+{
+  "kind": "returned_parity_audit",
+  "n_images": 32,
+  "validation_reference_mapping_verified_by_sha256": true,
+  "actual_csv_sha256": "83868aa6c5239daa833883efed5ea7c35041f0b8e95aa1fff9a42a16229dc968",
+  "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+  "input_sha256": {
+    "parity_cluster_vs_kaggle.json": "bfec5c079895af811da14d1ad71b8b8458257aba0093d8fb4ca067945ad202a8",
+    "parity_kaggle.csv": "83868aa6c5239daa833883efed5ea7c35041f0b8e95aa1fff9a42a16229dc968",
+    "parity_kaggle.json": "8dbc8e7f197be1756ec8f39eb56daab582671c7a080e8d8d224462a179d85b5b",
+    "parity_kaggle.provenance.json": "cdfcb60f7b6ec21dc33549ee0d9321ef7809363dd48a9f48e140b3e4f6814f52"
+  },
+  "checkpoint_sha256": "012189d70198ef0457e68c010812a232cd0eb0cdb276413d3f26ec699140895d",
+  "bundle_sha256": "737110f69406040fed7c74ec7f686a2f053f33dcdebd79adff6f5c875b4865af",
+  "original_vs_kaggle": {
+    "n_images": 32,
+    "nonempty_images": 14,
+    "detection_disagreements": 0,
+    "instance_count_disagreements": 0,
+    "exact_instances": 20,
+    "mean_union_IoU": 0.9986801725832465,
+    "mean_union_IoU_nonempty": 0.9969832516188492,
+    "min_union_IoU": 0.9800498753117207
+  },
+  "cluster_vs_kaggle": {
+    "n_images": 32,
+    "nonempty_images": 14,
+    "detection_disagreements": 0,
+    "instance_count_disagreements": 0,
+    "exact_instances": 19,
+    "mean_union_IoU": 0.9979175547475693,
+    "mean_union_IoU_nonempty": 0.9952401251373013,
+    "min_union_IoU": 0.9625935162094763
+  },
+  "original_comparison_independently_recomputed": true,
+  "cluster_comparison_independently_recomputed": false,
+  "cluster_comparison_note": "Raw cluster CSV not supplied; report aggregates and actual identities checked.",
+  "total_changed_union_pixels_original_vs_kaggle": 87,
+  "mean_instance_agreement_oF1_not_accuracy": 0.9993360073805637,
+  "seconds_for_32_images_reported": 55.961886349,
+  "local_test_opened": false,
+  "training_performed": false,
+  "threshold_selection_performed": false,
+  "source_sha256": "85dd4bff41714b3bb6e0dddba1abbdad9ae17077e3eb62666f683dd9f657eddd",
+  "scientific_validation_scoring_performed": true,
+  "interpretation": "Small pixel-level differences on this fixed batch; no detection or instance-count change. Does not explain the observed large leaderboard gap on this evidence. Hidden-test behavior is not proven.",
+  "validation_subset_metrics": {
+    "original": {
+      "S": 0.7160982068826462,
+      "n_images": 32,
+      "accuracy": 0.875,
+      "precision": 0.9285714285714286,
+      "recall": 0.8125,
+      "F1_image": 0.8666666666666667,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          15,
+          1
+        ],
+        [
+          3,
+          13
+        ]
+      ],
+      "authentic_false_positive_rate": 0.0625,
+      "oF1_detected_forged": 0.6088571246342062,
+      "oF1_all_forged": 0.4946964137652925,
+      "authentic_baseline_S": 0.5
+    },
+    "kaggle": {
+      "S": 0.7161519067766786,
+      "n_images": 32,
+      "accuracy": 0.875,
+      "precision": 0.9285714285714286,
+      "recall": 0.8125,
+      "F1_image": 0.8666666666666667,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          15,
+          1
+        ],
+        [
+          3,
+          13
+        ]
+      ],
+      "authentic_false_positive_rate": 0.0625,
+      "oF1_detected_forged": 0.608989308988747,
+      "oF1_all_forged": 0.494803813553357,
+      "authentic_baseline_S": 0.5
+    },
+    "S_delta": 5.36998940323663e-05
+  },
+  "validation_scoring_note": "Post-hoc diagnostic on the fixed balanced 32 validation images; not the full validation, not Kaggle hidden accuracy, and not an independent test.",
+  "matches_previous_scored_submission_checkpoint": true,
+  "known_previous_leaderboard_scores": {
+    "public": 0.19079,
+    "private": 0.13528
+  }
+}
