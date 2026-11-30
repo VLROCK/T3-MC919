@@ -76,7 +76,7 @@ referencing==0.37.0
 requests==2.34.2
 rpds-py==2026.9.1
 safetensors==0.8.0
--e git+https://github.com/VLROCK/T3-MC919.git@408e7be8d403a2085d9b1b64301b61f250d995d9#egg=scientific_copy_move_baselines
+-e git+https://github.com/VLROCK/T3-MC919.git@74eb1b4e5ecd08d44de0619a6039285b447cda0f#egg=scientific_copy_move_baselines
 scikit-learn==1.9.1
 scipy==1.18.1
 segmentation_models_pytorch==0.5.0
