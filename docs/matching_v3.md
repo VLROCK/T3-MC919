@@ -107,6 +107,15 @@ O setup preserva PyTorch/CUDA, NumPy e OpenCV já instalados. Instala o YOLO sem
 resolver novamente esses pacotes; faz prefetch de ~29 MB de pesos COCO + fonte e
 reutiliza o DBNet (~49 MB). Pesos e fonte têm SHA256 e tamanho fixos.
 
+O headnode apresentou `Illegal instruction` ao importar o runtime padrão do
+Polars: sua CPU não expõe AVX2 e outras instruções exigidas pelo binário. O setup
+agora instala `polars[rtcompat]==1.44.2`, conforme a
+[orientação oficial para CPUs antigas](https://docs.pola.rs/user-guide/installation/#legacy-cpu).
+O runtime compatível é selecionado no setup e nos jobs; o preflight verifica
+versões e uma pequena operação antes da submissão. Os pacotes runtime padrão e
+compatível podem coexistir. A correção não requer refazer downloads de pesos nem
+alterar CUDA. Não use `POLARS_SKIP_CPU_CHECK` para contornar essa incompatibilidade.
+
 A cadeia é serial: preparo CPU → painel GPU → texto GPU → layouts GPU →
 matching CPU (7 shards, concorrência **1**) → análise CPU/coleta. Cada job usa
 4 CPUs/16 GiB; somente os três estágios GPU pedem uma GPU. Não usa nós exclusivos.

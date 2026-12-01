@@ -10,6 +10,7 @@ export V3_OUT="${V3_OUT:-$PROJECT_ROOT/outputs/matching_v3}"
 export V3_CONFIG="${V3_CONFIG:-configs/matching_v3.yaml}"
 export V3_REPORTS="${V3_REPORTS:-$PROJECT_ROOT/results/matching_v3}"
 export V3_SHARDS="${V3_SHARDS:-7}"
+export POLARS_FORCE_PKG=compat
 [[ "$V3_SHARDS" =~ ^[1-9][0-9]*$ && "$V3_SHARDS" -le 32 ]] || { printf 'Use V3_SHARDS=1..32\n' >&2; exit 1; }
 "$PYTHON_BIN" scripts/cache_v3_assets.py --check-only
 "$PYTHON_BIN" scripts/v3_preflight.py
