@@ -155,6 +155,10 @@ Os testes cobrem isolamento de casos/duplicatas, congelamento, máscaras, métri
 
 ## Investigação de localização
 
+O experimento seguinte, com detectores próprios de painéis/texto e SIFT/G2NN,
+está em [docs/matching_v3.md](docs/matching_v3.md). Execute
+`bash scripts/setup_matching_v3.sh` e depois `bash slurm/submit_v3.sh` no cluster.
+
 Para os experimentos de paridade, máscara global versus painéis, veto neural,
 um treino CNN e recuperação de pares com LeJEPA, consulte
 [docs/mask_investigation.md](docs/mask_investigation.md).

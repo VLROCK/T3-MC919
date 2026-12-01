@@ -1,0 +1,52 @@
+# Independent, resource-bounded adaptation of shiba-inu's second-place method.
+version: 3
+seed: 42
+detectors:
+  panel_model: yolov8s.pt
+  text_model: yolov8n.pt
+  panel_epochs: 20
+  text_epochs: 15
+  panel_train_images: 1200
+  panel_val_images: 160
+  text_train_images: 1600
+  text_val_images: 200
+  image_size: 640
+  batch: 8
+  workers: 2
+  patience: 5
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  max_hours: 1.6
+  panel_confidence: 0.25
+  graph_confidence: 0.60
+  text_confidence: 0.30
+  text_sizes: [640, 1280]
+  text_padding: 1
+matching:
+  contrast_threshold: 0.001
+  max_features: 24000
+  upscale_small: 4.0
+  small_image_side: 1024
+  max_work_side: 4096
+  max_work_pixels: 12000000
+  neighbors: 48
+  g2nn_alpha: 0.7
+  max_matches: 32000
+  ransac_threshold: 2.0
+  ransac_iters: 3000
+  min_inlier_ratio: 0.20
+  min_inliers: 12
+  blot_proxy_inliers: 8
+  repetitive_proxy_inliers: 30
+  allow_reflection: true
+  max_scale: 4.0
+  global_models: 3
+  local_trials: 20
+  local_radius_fraction: 0.08
+  hdbscan_min_cluster_size: 4
+  stage1_transform_error: 0.02
+  stage1_distance_fraction: 0.20
+  stage2_iomin: 0.30
+  max_records: 32
+  max_instances: 32
+  min_area_pixels: 16
