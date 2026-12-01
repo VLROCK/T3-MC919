@@ -1,0 +1,114 @@
+{
+  "scope": "Exploratory probe on selected validation failures; full image, no layout/text exclusion. Not full V3 scoring. Five-neighbor alternatives use the first five of the same 48-neighbor search results.",
+  "opencv": "4.13.0",
+  "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+  "threads": 2,
+  "source_sha256": "b4ca2a860efc00cfe24ec2a0d76ca9bf9e3388f2722afc1d56a6f1e3ad26c717",
+  "observations": [
+    {
+      "image_id": "train:forged:57011",
+      "mode": "current_48",
+      "image_shape": [
+        3888,
+        2592
+      ],
+      "extraction": {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "n_features": 24000,
+        "work_shape": [
+          3888,
+          2592
+        ],
+        "feature_cap_reached": true
+      },
+      "matches_before_cap": 185705,
+      "matches_retained": 32000,
+      "retained_endpoint_coverage": 0.479625,
+      "largest_lower_endpoint_index": 2532,
+      "first_global_fit": {
+        "n_input": 32000,
+        "valid_transform": true,
+        "n_inliers": 40,
+        "ratio": 0.00125,
+        "fails_ratio": true
+      },
+      "fits_failing_ratio": 9,
+      "fits_attempted": 21,
+      "n_records": 0,
+      "records_global": 0,
+      "records_local": 0
+    },
+    {
+      "image_id": "train:forged:57011",
+      "mode": "current_5",
+      "image_shape": [
+        3888,
+        2592
+      ],
+      "extraction": {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "n_features": 24000,
+        "work_shape": [
+          3888,
+          2592
+        ],
+        "feature_cap_reached": true
+      },
+      "matches_before_cap": 3795,
+      "matches_retained": 3795,
+      "retained_endpoint_coverage": 0.257,
+      "largest_lower_endpoint_index": 23969,
+      "first_global_fit": {
+        "n_input": 3795,
+        "valid_transform": true,
+        "n_inliers": 2086,
+        "ratio": 0.5496706192358366,
+        "fails_ratio": false
+      },
+      "fits_failing_ratio": 0,
+      "fits_attempted": 34,
+      "n_records": 32,
+      "records_global": 32,
+      "records_local": 0
+    },
+    {
+      "image_id": "train:forged:57011",
+      "mode": "anchor_before_spatial_5",
+      "image_shape": [
+        3888,
+        2592
+      ],
+      "extraction": {
+        "scale_x": 1.0,
+        "scale_y": 1.0,
+        "n_features": 24000,
+        "work_shape": [
+          3888,
+          2592
+        ],
+        "feature_cap_reached": true
+      },
+      "matches_before_cap": 3934,
+      "matches_retained": 3934,
+      "retained_endpoint_coverage": 0.2638333333333333,
+      "largest_lower_endpoint_index": 23969,
+      "first_global_fit": {
+        "n_input": 3934,
+        "valid_transform": true,
+        "n_inliers": 2084,
+        "ratio": 0.5297407219115404,
+        "fails_ratio": false
+      },
+      "fits_failing_ratio": 0,
+      "fits_attempted": 34,
+      "n_records": 32,
+      "records_global": 32,
+      "records_local": 0
+    }
+  ],
+  "complete": true,
+  "weights_or_production_code_modified": false,
+  "test_evaluated": false
+}

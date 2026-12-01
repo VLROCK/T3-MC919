@@ -1,0 +1,9 @@
+{
+  "n_images": 20,
+  "scope": "All nonempty V3 validation predictions replayed with original GT and unmodified official evaluator",
+  "original_gt_mask_sha256_verified": true,
+  "max_abs_per_image_score_error": 5.551115123125783e-17,
+  "mean_oF1": 0.5485913100471611,
+  "test_evaluated": false,
+  "new_predictions_generated": false
+}

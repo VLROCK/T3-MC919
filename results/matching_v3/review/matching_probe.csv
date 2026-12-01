@@ -1,0 +1,10 @@
+image_id,mode,n_matches_before_cap,n_matches_retained,global_inliers,global_inlier_ratio,records_global,records_local
+train:forged:28614,current_48,190431,32000,336,0.0105,0,0
+train:forged:28614,current_5,1598,1598,1022,0.639549436795995,1,0
+train:forged:28614,anchor_before_spatial_5,1630,1630,1022,0.6269938650306749,1,0
+train:forged:3704,current_48,240026,32000,644,0.020125,0,0
+train:forged:3704,current_5,3502,3502,2959,0.8449457452884066,32,0
+train:forged:3704,anchor_before_spatial_5,3543,3543,2959,0.8351679367767428,32,0
+train:forged:57011,current_48,185705,32000,40,0.00125,0,0
+train:forged:57011,current_5,3795,3795,2086,0.5496706192358366,32,0
+train:forged:57011,anchor_before_spatial_5,3934,3934,2084,0.5297407219115404,32,0

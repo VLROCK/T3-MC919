@@ -1,0 +1,7 @@
+dataset,rule,S,baseline_S,n_overrides,delta_S,descriptive_ci95,n_groups,draws,selection_adjusted,exploratory_only,model_selection_performed
+val,prefer_v3_when_nonempty,0.5806544714744426,0.587654284954494,20,-0.006999813480051409,"[-0.012447724883346247, -0.0018419576241967659]",411,4000,False,True,False
+val,v3_only_if_previous_empty,0.5886979589880038,0.587654284954494,1,0.0010436740335097634,"[0.0, 0.003168246933956983]",411,4000,False,True,False
+supplemental,prefer_v3_when_nonempty,0.23010415639991316,0.23010415639991316,1,0.0,"[0.0, 0.0]",44,4000,False,True,False
+supplemental,v3_only_if_previous_empty,0.23010415639991316,0.23010415639991316,0,0.0,"[0.0, 0.0]",44,4000,False,True,False
+negative_control,prefer_v3_when_nonempty,0.875,1.0,1,-0.125,"[-0.375, 0.0]",8,4000,False,True,False
+negative_control,v3_only_if_previous_empty,0.875,1.0,1,-0.125,"[-0.375, 0.0]",8,4000,False,True,False

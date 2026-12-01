@@ -1,0 +1,200 @@
+{
+  "audit": {
+    "collection_files_verified": 84,
+    "sources_match": true,
+    "source_metadata_verified_after_CRLF_normalization": [
+      "metric/provenance.json"
+    ],
+    "logs_verified_after_CRLF_normalization": [
+      "job_logs/t3-v3-match-199202_1.out",
+      "job_logs/t3-v3-match-199202_6.out",
+      "job_logs/t3-v3-layouts-199201.out",
+      "job_logs/t3-v3-prepare-199198_4294967294.out",
+      "job_logs/t3-v3-match-199202_0.out",
+      "job_logs/t3-v3-match-199202_3.out",
+      "job_logs/t3-v3-match-199202_4.out",
+      "job_logs/t3-v3-match-199202_5.out",
+      "job_logs/t3-v3-match-199202_2.out",
+      "job_logs/t3-v3-analyze-199203_4294967294.out"
+    ],
+    "summaries_recomputed": 18,
+    "val_manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+    "authentic_train_sources": 1665,
+    "synthetic_train_val_group_overlap": 0,
+    "holdout_evaluated": false
+  },
+  "training": {
+    "panel": {
+      "seconds": 264.33385921642184,
+      "epochs": 18,
+      "best_epoch_reported": 13,
+      "best_mAP50_95_epoch": 13,
+      "best_mAP50": 0.995,
+      "best_mAP50_95": 0.99498,
+      "best_precision": 0.99762,
+      "best_recall": 1.0,
+      "validation": "inner synthetic/weak labels only; no real layout accuracy claim"
+    },
+    "text": {
+      "seconds": 192.81828886270523,
+      "epochs": 15,
+      "best_epoch_reported": null,
+      "best_mAP50_95_epoch": 15,
+      "best_mAP50": 0.98127,
+      "best_mAP50_95": 0.91483,
+      "best_precision": 0.98653,
+      "best_recall": 0.9477,
+      "validation": "inner synthetic/weak labels only; no real layout accuracy claim"
+    }
+  },
+  "diagnostics": {
+    "negative_control": {
+      "images": 8,
+      "zero_features": 0,
+      "feature_cap": 0,
+      "match_cap": 8,
+      "record_cap": 0,
+      "empty_panels": 0,
+      "nonzero_clusters": 1,
+      "nonzero_matches": 8,
+      "median_features": 8041.5,
+      "median_matches_before_cap": 84150.5,
+      "median_matches_retained": 32000.0,
+      "median_allowed_fraction": 0.5051428704660239,
+      "mean_allowed_fraction": 0.5224746129620064,
+      "min_allowed_fraction": 0.3298368988177226,
+      "mean_retained_match_fraction": 0.3853952992048585,
+      "total_matching_seconds": 51.48856299743056,
+      "label_0": {
+        "images": 8,
+        "nonzero_clusters": 1,
+        "match_cap": 8,
+        "zero_matches": 0
+      }
+    },
+    "supplemental": {
+      "images": 44,
+      "zero_features": 0,
+      "feature_cap": 27,
+      "match_cap": 41,
+      "record_cap": 0,
+      "empty_panels": 1,
+      "nonzero_clusters": 1,
+      "nonzero_matches": 43,
+      "median_features": 24000.0,
+      "median_matches_before_cap": 164848.0,
+      "median_matches_retained": 32000.0,
+      "median_allowed_fraction": 0.646766621486511,
+      "mean_allowed_fraction": 0.5989579627234082,
+      "min_allowed_fraction": 0.0,
+      "mean_retained_match_fraction": 0.26266043140500145,
+      "total_matching_seconds": 521.6775113753974,
+      "label_1": {
+        "images": 44,
+        "nonzero_clusters": 1,
+        "match_cap": 41,
+        "zero_matches": 1
+      }
+    },
+    "val": {
+      "images": 766,
+      "zero_features": 0,
+      "feature_cap": 503,
+      "match_cap": 739,
+      "record_cap": 0,
+      "empty_panels": 47,
+      "nonzero_clusters": 20,
+      "nonzero_matches": 766,
+      "median_features": 24000.0,
+      "median_matches_before_cap": 176848.5,
+      "median_matches_retained": 32000.0,
+      "median_allowed_fraction": 0.9960975646972656,
+      "mean_allowed_fraction": 0.9902108684649401,
+      "min_allowed_fraction": 0.4919402481222044,
+      "mean_retained_match_fraction": 0.2352607862571399,
+      "total_matching_seconds": 9775.342416021973,
+      "label_0": {
+        "images": 355,
+        "nonzero_clusters": 0,
+        "match_cap": 344,
+        "zero_matches": 0
+      },
+      "label_1": {
+        "images": 411,
+        "nonzero_clusters": 20,
+        "match_cap": 395,
+        "zero_matches": 0
+      }
+    }
+  },
+  "paired_comparisons": [
+    {
+      "reference": "CNN anterior/painéis",
+      "delta_S": -0.08233104763968475,
+      "descriptive_ci95": [
+        -0.10593140788879565,
+        -0.057600326163576535
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "reference": "CNN nova/painéis",
+      "delta_S": -0.085550812818384,
+      "descriptive_ci95": [
+        -0.10835777797835099,
+        -0.06173936286251973
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "reference": "ViT/painéis",
+      "delta_S": -0.09664032614393442,
+      "descriptive_ci95": [
+        -0.12371749222980874,
+        -0.06901727992653547
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "reference": "ViT + geometria sem veto",
+      "delta_S": -0.10988427685926784,
+      "descriptive_ci95": [
+        -0.13075107075069597,
+        -0.0893728562475485
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    }
+  ],
+  "detected_forged": {
+    "n_images": 20,
+    "mean_oF1": 0.5485913100471611,
+    "median_oF1": 0.5656892415903028,
+    "min_oF1": 0.1777708583631733,
+    "mean_union_dice": 0.5726204424895719,
+    "total_pred_instances": 21,
+    "total_gt_instances": 26
+  },
+  "metric_decomposition": {
+    "val_authentic_contribution": 0.46344647519582244,
+    "val_forged_contribution": 0.014323532899403685
+  },
+  "caveat": "Exploratory comparisons and descriptive intervals on reused validation. Supplemental diagnostics are not used for selection.",
+  "official_metric_replay": {
+    "n_images": 20,
+    "scope": "All nonempty V3 validation predictions replayed with original GT and unmodified official evaluator",
+    "original_gt_mask_sha256_verified": true,
+    "max_abs_per_image_score_error": 5.551115123125783e-17,
+    "mean_oF1": 0.5485913100471611,
+    "test_evaluated": false,
+    "new_predictions_generated": false
+  },
+  "matching_probe_scope": "Exploratory probe on selected validation failures; full image, no layout/text exclusion. Not full V3 scoring. Five-neighbor alternatives use the first five of the same 48-neighbor search results."
+}

@@ -1,0 +1,5 @@
+reference,detected_both,detected_only_v3,detected_only_previous,score_better_v3,score_better_previous
+CNN anterior/painéis,19,1,276,12,263
+CNN nova/painéis,19,1,281,12,267
+ViT/painéis,20,0,299,4,291
+ViT + geometria sem veto,19,1,132,6,146
