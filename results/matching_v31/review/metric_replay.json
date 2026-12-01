@@ -1,0 +1,18 @@
+{
+  "val": {
+    "n_images": 766,
+    "S_independent_replay": 0.7428221282880868,
+    "reported_S": 0.7428221282880868,
+    "absolute_error": 0.0,
+    "image_and_GT_mask_hashes_verified": true,
+    "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d"
+  },
+  "supplemental": {
+    "n_images": 44,
+    "S_independent_replay": 0.42799697773182627,
+    "reported_S": 0.4279969777318262,
+    "absolute_error": 5.551115123125783e-17,
+    "image_and_GT_mask_hashes_verified": true,
+    "manifest_sha256": "04ef5a7a11c6c80cf1765732c4c3ffc225d3d06d146eda99150963476aeafcfd"
+  }
+}

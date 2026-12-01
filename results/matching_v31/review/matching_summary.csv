@@ -1,0 +1,10 @@
+dataset,policy,images,feature_cap,match_cap,record_cap,median_candidates_before_cap,median_candidates,images_with_records,images_with_global_records,images_with_local_records
+negative_control,k5_only,8,0,0,0,437.0,437.0,0,0,0
+negative_control,local_support,8,0,0,0,464.5,464.5,0,0,0
+negative_control,selective,8,0,0,0,464.5,464.5,0,0,0
+supplemental,k5_only,44,27,0,1,1071.5,1071.5,31,16,24
+supplemental,local_support,44,27,0,1,1105.0,1105.0,34,33,17
+supplemental,selective,44,27,0,1,1105.0,1105.0,31,16,23
+val,k5_only,766,503,0,22,641.0,641.0,280,137,200
+val,local_support,766,503,0,24,668.0,668.0,301,285,104
+val,selective,766,503,0,23,668.0,668.0,276,130,202

@@ -1,0 +1,13 @@
+dataset,variant,TP,FP,FN,TN
+val,k5_only,277,3,134,352
+val,selective,275,1,136,354
+val,local_support,284,17,127,338
+val,selective_no_merge,275,1,136,354
+supplemental,k5_only,31,0,13,0
+supplemental,selective,31,0,13,0
+supplemental,local_support,34,0,10,0
+supplemental,selective_no_merge,31,0,13,0
+negative_control,k5_only,0,0,0,8
+negative_control,selective,0,0,0,8
+negative_control,local_support,0,0,0,8
+negative_control,selective_no_merge,0,0,0,8

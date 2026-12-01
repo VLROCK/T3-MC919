@@ -1,0 +1,320 @@
+{
+  "audit": {
+    "collected_files_verified": 67,
+    "logs_verified_after_CRLF_normalization": [
+      "job_logs/t3-v31-match-199279_5.out",
+      "job_logs/t3-v31-match-199279_2.out",
+      "job_logs/t3-v31-analyze-199280_4294967294.out",
+      "job_logs/t3-v31-match-199279_3.out",
+      "job_logs/t3-v31-match-199279_4.out",
+      "job_logs/t3-v31-pilot-199278_4294967294.out",
+      "job_logs/t3-v31-match-199279_0.out",
+      "job_logs/t3-v31-match-199279_1.out",
+      "job_logs/t3-v31-match-199279_6.out"
+    ],
+    "source_code_hashes_match": true,
+    "summaries_recomputed": 12,
+    "same_validation_manifest": true,
+    "same_detector_checkpoints": true,
+    "selection": "selective",
+    "holdout_evaluated": false,
+    "retraining_performed": false
+  },
+  "runtime": {
+    "negative_control": {
+      "matching_all_three_policies_seconds": 7.982725139707327,
+      "median_seconds": 0.8899344205856323,
+      "p95_seconds": 1.5829119658097621,
+      "v3_all_three_branches_seconds": 51.48856299743056,
+      "speedup_vs_v3": 6.4499982269611635,
+      "scope": "Cached layouts, RGB loading + SIFT + three matching policies. Mask generation/scoring/YOLO and queues excluded; not Kaggle latency."
+    },
+    "supplemental": {
+      "matching_all_three_policies_seconds": 104.28141729533672,
+      "median_seconds": 2.3406536374241114,
+      "p95_seconds": 4.203915363363923,
+      "v3_all_three_branches_seconds": 521.6775113753974,
+      "speedup_vs_v3": 5.002593222318296,
+      "scope": "Cached layouts, RGB loading + SIFT + three matching policies. Mask generation/scoring/YOLO and queues excluded; not Kaggle latency."
+    },
+    "val": {
+      "matching_all_three_policies_seconds": 1765.520835723728,
+      "median_seconds": 1.9190642535686493,
+      "p95_seconds": 3.88849687576294,
+      "v3_all_three_branches_seconds": 9775.342416021973,
+      "speedup_vs_v3": 5.536803768172373,
+      "scope": "Cached layouts, RGB loading + SIFT + three matching policies. Mask generation/scoring/YOLO and queues excluded; not Kaggle latency."
+    }
+  },
+  "matching": [
+    {
+      "dataset": "negative_control",
+      "policy": "k5_only",
+      "images": 8,
+      "feature_cap": 0,
+      "match_cap": 0,
+      "record_cap": 0,
+      "median_candidates_before_cap": 437.0,
+      "median_candidates": 437.0,
+      "images_with_records": 0,
+      "images_with_global_records": 0,
+      "images_with_local_records": 0,
+      "global_fit_status": {
+        "inlier_ratio": 5,
+        "no_valid_transform": 3
+      }
+    },
+    {
+      "dataset": "negative_control",
+      "policy": "local_support",
+      "images": 8,
+      "feature_cap": 0,
+      "match_cap": 0,
+      "record_cap": 0,
+      "median_candidates_before_cap": 464.5,
+      "median_candidates": 464.5,
+      "images_with_records": 0,
+      "images_with_global_records": 0,
+      "images_with_local_records": 0,
+      "global_fit_status": {
+        "no_supported_group": 6,
+        "no_valid_transform": 2
+      }
+    },
+    {
+      "dataset": "negative_control",
+      "policy": "selective",
+      "images": 8,
+      "feature_cap": 0,
+      "match_cap": 0,
+      "record_cap": 0,
+      "median_candidates_before_cap": 464.5,
+      "median_candidates": 464.5,
+      "images_with_records": 0,
+      "images_with_global_records": 0,
+      "images_with_local_records": 0,
+      "global_fit_status": {
+        "inlier_ratio": 6,
+        "no_valid_transform": 2
+      }
+    },
+    {
+      "dataset": "supplemental",
+      "policy": "k5_only",
+      "images": 44,
+      "feature_cap": 27,
+      "match_cap": 0,
+      "record_cap": 1,
+      "median_candidates_before_cap": 1071.5,
+      "median_candidates": 1071.5,
+      "images_with_records": 31,
+      "images_with_global_records": 16,
+      "images_with_local_records": 24,
+      "global_fit_status": {
+        "inlier_ratio": 37,
+        "accepted": 28,
+        "no_supported_group": 2,
+        "no_valid_transform": 1
+      }
+    },
+    {
+      "dataset": "supplemental",
+      "policy": "local_support",
+      "images": 44,
+      "feature_cap": 27,
+      "match_cap": 0,
+      "record_cap": 1,
+      "median_candidates_before_cap": 1105.0,
+      "median_candidates": 1105.0,
+      "images_with_records": 34,
+      "images_with_global_records": 33,
+      "images_with_local_records": 17,
+      "global_fit_status": {
+        "accepted": 70,
+        "no_supported_group": 28,
+        "no_valid_transform": 2
+      }
+    },
+    {
+      "dataset": "supplemental",
+      "policy": "selective",
+      "images": 44,
+      "feature_cap": 27,
+      "match_cap": 0,
+      "record_cap": 1,
+      "median_candidates_before_cap": 1105.0,
+      "median_candidates": 1105.0,
+      "images_with_records": 31,
+      "images_with_global_records": 16,
+      "images_with_local_records": 23,
+      "global_fit_status": {
+        "inlier_ratio": 34,
+        "accepted": 29,
+        "no_valid_transform": 2,
+        "no_supported_group": 2
+      }
+    },
+    {
+      "dataset": "val",
+      "policy": "k5_only",
+      "images": 766,
+      "feature_cap": 503,
+      "match_cap": 0,
+      "record_cap": 22,
+      "median_candidates_before_cap": 641.0,
+      "median_candidates": 641.0,
+      "images_with_records": 280,
+      "images_with_global_records": 137,
+      "images_with_local_records": 200,
+      "global_fit_status": {
+        "inlier_ratio": 557,
+        "accepted": 218,
+        "no_valid_transform": 129,
+        "no_supported_group": 24,
+        "fewer_than_four_inliers": 9
+      }
+    },
+    {
+      "dataset": "val",
+      "policy": "local_support",
+      "images": 766,
+      "feature_cap": 503,
+      "match_cap": 0,
+      "record_cap": 24,
+      "median_candidates_before_cap": 668.0,
+      "median_candidates": 668.0,
+      "images_with_records": 301,
+      "images_with_global_records": 285,
+      "images_with_local_records": 104,
+      "global_fit_status": {
+        "no_supported_group": 537,
+        "accepted": 488,
+        "no_valid_transform": 127,
+        "fewer_than_four_inliers": 12
+      }
+    },
+    {
+      "dataset": "val",
+      "policy": "selective",
+      "images": 766,
+      "feature_cap": 503,
+      "match_cap": 0,
+      "record_cap": 23,
+      "median_candidates_before_cap": 668.0,
+      "median_candidates": 668.0,
+      "images_with_records": 276,
+      "images_with_global_records": 130,
+      "images_with_local_records": 202,
+      "global_fit_status": {
+        "inlier_ratio": 585,
+        "accepted": 203,
+        "no_valid_transform": 104,
+        "no_supported_group": 23,
+        "fewer_than_four_inliers": 9
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "selective minus V3",
+      "delta_S": 0.2650521201928608,
+      "descriptive_ci95": [
+        0.24267643943167191,
+        0.28720976305191803
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "comparison": "selective minus ViT + geometry",
+      "delta_S": 0.1551678433335929,
+      "descriptive_ci95": [
+        0.1331769002271338,
+        0.17762255125042678
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "comparison": "selective minus V1 hybrid",
+      "delta_S": 0.1341009893959476,
+      "descriptive_ci95": [
+        0.10912178391339807,
+        0.15935214555439858
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "comparison": "selective minus k5_only",
+      "delta_S": 0.0016392738237892223,
+      "descriptive_ci95": [
+        -0.003397787882310586,
+        0.007206872329569451
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "comparison": "selective minus local_support",
+      "delta_S": 0.021904998167254677,
+      "descriptive_ci95": [
+        0.008337650646183659,
+        0.036166950969700865
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "comparison": "selective minus selective_no_merge",
+      "delta_S": 0.10153800634751212,
+      "descriptive_ci95": [
+        0.08509433548641719,
+        0.11802667641122201
+      ],
+      "n_groups": 411,
+      "draws": 4000,
+      "selection_adjusted": false
+    },
+    {
+      "comparison": "supplemental selective minus prior advisory",
+      "delta_S": 0.1978928213319131,
+      "descriptive_ci95": [
+        0.08156783334363996,
+        0.32089058123819186
+      ],
+      "n_groups": 44,
+      "draws": 4000,
+      "selection_adjusted": false
+    }
+  ],
+  "official_metric_replay": {
+    "val": {
+      "n_images": 766,
+      "S_independent_replay": 0.7428221282880868,
+      "reported_S": 0.7428221282880868,
+      "absolute_error": 0.0,
+      "image_and_GT_mask_hashes_verified": true,
+      "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d"
+    },
+    "supplemental": {
+      "n_images": 44,
+      "S_independent_replay": 0.42799697773182627,
+      "reported_S": 0.4279969777318262,
+      "absolute_error": 5.551115123125783e-17,
+      "image_and_GT_mask_hashes_verified": true,
+      "manifest_sha256": "04ef5a7a11c6c80cf1765732c4c3ffc225d3d06d146eda99150963476aeafcfd"
+    }
+  },
+  "interpretation_limits": [
+    "Repeated validation selection; bootstrap intervals are descriptive, not selection-adjusted.",
+    "Supplemental contains 44 forged images only; cannot measure authentic false positives there.",
+    "Eight negative controls are insufficient to certify a real-world FPR.",
+    "Local scores and supplemental scores are not Kaggle leaderboard scores."
+  ]
+}
