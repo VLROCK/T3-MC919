@@ -1,0 +1,12 @@
+{
+  "best_epoch": 20,
+  "best_S": 0.4679440858459604,
+  "training_seconds": 11242.730863194913,
+  "training_seconds_scope": "Alias of training_seconds_this_session; not cumulative across resumes.",
+  "training_seconds_this_session": 11242.730863194913,
+  "training_seconds_this_session_scope": "Current training loop including checkpoint I/O; excludes setup and earlier sessions.",
+  "cumulative_epoch_seconds": 11215.443222049624,
+  "cumulative_epoch_seconds_scope": "Completed epochs across sessions; excludes checkpoint I/O and setup.",
+  "epochs_completed": 20,
+  "checkpoint": "best.pt"
+}

@@ -1,0 +1,19 @@
+{
+  "epoch": 20,
+  "split": "val",
+  "postprocess": {
+    "threshold": 0.5,
+    "min_area_fraction": 0.0001,
+    "grouping": "components",
+    "max_instances": 64
+  },
+  "val_csv_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+  "checkpoint_sha256": "6f89e1e541dfd6fc08102a4c78c7261d171290fbbaf91ce9f3494971d7f96399",
+  "index_sha256": "7ec4302981968612dcd1019f10bd63b356c5b7cc525981b1d8aca22afa2c2893",
+  "probability_dtype": "float32",
+  "metrics": {
+    "S": 0.4679440858459604,
+    "n_images": 766,
+    "validation_loss": 0.20082179432324962
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "kind": "deployment_parity_not_accuracy",
+  "n_images": 32,
+  "exact_instances": 21,
+  "detection_disagreements": 0,
+  "mean_union_IoU": 0.9988171868006448,
+  "all_exact": false,
+  "images": [
+    {
+      "case_id": "parity_0000",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0001",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0002",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0003",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0004",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0005",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0006",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0007",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0008",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0009",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0010",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0011",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0012",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0013",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0014",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0015",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9965635738831615
+    },
+    {
+      "case_id": "parity_0016",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9999245638849599
+    },
+    {
+      "case_id": "parity_0017",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9879518072289156
+    },
+    {
+      "case_id": "parity_0018",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9979369289714117
+    },
+    {
+      "case_id": "parity_0019",
+      "reference_instances": 2,
+      "actual_instances": 2,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9994958565711946
+    },
+    {
+      "case_id": "parity_0020",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9999247487937675
+    },
+    {
+      "case_id": "parity_0021",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0022",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9994824016563147
+    },
+    {
+      "case_id": "parity_0023",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9991546914623838
+    },
+    {
+      "case_id": "parity_0024",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0025",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0026",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.999657651489216
+    },
+    {
+      "case_id": "parity_0027",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0028",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9821882951653944
+    },
+    {
+      "case_id": "parity_0029",
+      "reference_instances": 1,
+      "actual_instances": 1,
+      "same_instances": false,
+      "same_detection": true,
+      "union_IoU": 0.9998694585139157
+    },
+    {
+      "case_id": "parity_0030",
+      "reference_instances": 0,
+      "actual_instances": 0,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    },
+    {
+      "case_id": "parity_0031",
+      "reference_instances": 2,
+      "actual_instances": 2,
+      "same_instances": true,
+      "same_detection": true,
+      "union_IoU": 1.0
+    }
+  ],
+  "reference_sha256": "188656c4797f8f81f6912a836c11fc9b4076295db3b5ff099ee9cb70515cbebb",
+  "actual_sha256": "ad1e98e0fc52936911b902b5bd604eb47bb73ec4d6e8e90550e84a3e8021d457",
+  "mean_union_IoU_nonempty": 0.9972964269729025,
+  "note": "Compare pipeline outputs only; no scientific accuracy or ground-truth score is measured.",
+  "comparison_environment": {
+    "python": "3.13.18",
+    "opencv": "4.14.0",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "timm": "1.0.31",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "numba": "0.68.1"
+  },
+  "actual_inference_provenance": {
+    "label_free_inference": true,
+    "evaluation_performed": false,
+    "n_images": 32,
+    "bundle_sha256": "737110f69406040fed7c74ec7f686a2f053f33dcdebd79adff6f5c875b4865af",
+    "checkpoint_sha256": "012189d70198ef0457e68c010812a232cd0eb0cdb276413d3f26ec699140895d",
+    "selected_ablation": "hybrid_no_graph",
+    "seconds": 28.57018942385912,
+    "environment": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "timm": "1.0.31",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "numba": "0.68.1"
+    },
+    "gpu": "NVIDIA RTX A5000"
+  }
+}

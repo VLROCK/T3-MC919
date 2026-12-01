@@ -1,0 +1,93 @@
+{
+  "signature": {
+    "signature": {
+      "manifest_sha256": "b1144904b5278986bbe088ba45101d8be9dfeafcb4d4ee9397d8568293c27aae",
+      "checkpoint_sha256": "dd8f98122e5b0602465decb8a51c23ab863532e9fe38fd1d06b09b466e717746",
+      "classical_metadata_sha256": "812843a2d61d98af7c0d19defcbff8c52185879902ba4c2af94efd9c3aeab1a8",
+      "config": {
+        "method": "hybrid_v2",
+        "version": 2,
+        "mode": "hybrid",
+        "matching": {
+          "backend": "rootsift",
+          "proposal_max_side": 1024,
+          "panel_max_side": 1024,
+          "max_panels": 16,
+          "panel_proposals": true,
+          "include_self_matching": true,
+          "max_total_features": 8000,
+          "features_per_panel": 1200,
+          "max_pairs": 48,
+          "max_inter_pairs": 32,
+          "pair_topk": 4,
+          "max_records": 16,
+          "contrast_threshold": 0.005,
+          "ratio": 0.8,
+          "mutual_matching": true,
+          "min_inliers": 10,
+          "min_inliers_sparse": 8,
+          "min_inlier_ratio": 0.6,
+          "ransac_threshold": 3,
+          "cycle_error": 3,
+          "photometric_tolerance": 0.12,
+          "photometric_min_fraction": 0.7,
+          "max_photometric_error": 0.07,
+          "text_exclusion": true,
+          "text_detector": "opencv_db",
+          "text_model_path": ".cache/opencv_db/text_detection_DB_IC15_resnet18_2021sep.onnx",
+          "text_model_sha256": "62fce3a058ac519952062fbd2cf45bae661130ce753d2a0fc918f4776ba3a02a",
+          "text_model_input": 736,
+          "text_binary_threshold": 0.3,
+          "text_polygon_threshold": 0.5,
+          "text_max_views": 16,
+          "text_max_fraction": 0.15,
+          "seed": 42
+        },
+        "neural_views": {
+          "panel_inference": true,
+          "max_panels": 16
+        },
+        "fusion": {
+          "threshold": 0.8,
+          "min_area_fraction": 0.0001,
+          "min_area_pixels": 16,
+          "max_instances": 16,
+          "min_quality": 0.25,
+          "min_inliers": 8,
+          "min_inlier_ratio": 0.5,
+          "require_verified": true,
+          "require_neural_support": true,
+          "min_neural_support": 0.1,
+          "max_bidirectional_error": 3,
+          "max_photometric_error": 0.14,
+          "max_text_overlap": 0.15,
+          "associate_fragments": true,
+          "transform_error_pixels": 3,
+          "transform_error_fraction": 0.005,
+          "fragment_gap_pixels": 12,
+          "fragment_gap_fraction": 0.08,
+          "growth_radius": 8,
+          "fallback_policy": "disabled",
+          "fallback_grouping": "components",
+          "fallback_threshold": 0.95
+        }
+      },
+      "source_hashes": {
+        "mask_study.py": "7be3ed490a8a33b396ef21c7973dd619942ea1d5c6b57b3e3ffcfbc5e4292c70",
+        "hybrid_v2.py": "e0a36add8e11329f126fcf3a4d9a7d2be78ef914aad5dfbc7184ab87dc8d0ab7",
+        "neural.py": "36cf02f61262496e6032b7b527d8cb2c2e5874db2d6455a93e97a4df97462dac",
+        "metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc"
+      },
+      "schema_version": 1,
+      "packages": {
+        "torch": "2.11.0+cu128",
+        "timm": "1.0.31",
+        "numpy": "2.5.4",
+        "opencv": "4.14.0"
+      }
+    },
+    "probabilities_metadata_sha256": "b2add33667c65b05623d5d3afe23c24a5d4cabec191f5c114c3f4f2d91e93abc"
+  },
+  "summary_sha256": "a80ba19573f964474e48ff7127b99f2026ea8cc355d4a0cbd20dee3034205674",
+  "per_image_sha256": "d9548498f1bec88c2dec5f011ebed3f4ab98e8d5f5a87ca6452ab9ebecb25b29"
+}

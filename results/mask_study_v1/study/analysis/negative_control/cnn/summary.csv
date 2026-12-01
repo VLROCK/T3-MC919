@@ -1,0 +1,11 @@
+variant,n_images,S,TP,FP,FN,TN,recall,FPR,oF1_all_forged,union_dice_all_forged,detected_zero_overlap,dataset,model,selection_allowed,note
+full_neural_text,8,0.5,0,4,0,4,,0.5,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_neural_no_text,8,0.5,0,4,0,4,,0.5,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard,8,1.0,0,0,0,8,,0.0,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard_t05,8,1.0,0,0,0,8,,0.0,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_advisory,8,1.0,0,0,0,8,,0.0,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_text,8,0.625,0,3,0,5,,0.375,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_no_text,8,0.625,0,3,0,5,,0.375,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard,8,1.0,0,0,0,8,,0.0,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard_t05,8,1.0,0,0,0,8,,0.0,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_advisory,8,1.0,0,0,0,8,,0.0,,,0,negative_control,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.

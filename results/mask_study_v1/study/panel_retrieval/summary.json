@@ -1,0 +1,46 @@
+{
+  "purpose": "GT-induced_panel_pair_retrieval_proxy_only",
+  "n_sampled_figures": 64,
+  "n_eligible_figures": 10,
+  "results": {
+    "generic_imagenet": {
+      "eligible_figures": 10,
+      "n_queries": 39,
+      "recall_at_1": 0.1282051282051282,
+      "recall_at_4": 0.3974358974358974,
+      "hit_at_1": 0.1794871794871795,
+      "hit_at_4": 0.5128205128205128
+    },
+    "lejepa_adapted": {
+      "eligible_figures": 10,
+      "n_queries": 39,
+      "recall_at_1": 0.08974358974358974,
+      "recall_at_4": 0.4230769230769231,
+      "hit_at_1": 0.1282051282051282,
+      "hit_at_4": 0.5128205128205128
+    }
+  },
+  "generic_sha256": "3e38ef5726a779a542fef4b6029455299c3702d79ad9b3cf6dfaa4f35164568e",
+  "adapted_sha256": "e2f995b1497f194b85b56d7b41faaffba73563884db095b03a9a094eed7792bb",
+  "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+  "source_sha256": "65ce7133bff23325cfbf6cea5e789df1e735063dd056cc7a115a0f8b56cecba2",
+  "layout_source_hashes": {
+    "mask_study.py": "7be3ed490a8a33b396ef21c7973dd619942ea1d5c6b57b3e3ffcfbc5e4292c70",
+    "hybrid_v2.py": "e0a36add8e11329f126fcf3a4d9a7d2be78ef914aad5dfbc7184ab87dc8d0ab7",
+    "neural.py": "36cf02f61262496e6032b7b527d8cb2c2e5874db2d6455a93e97a4df97462dac",
+    "metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc"
+  },
+  "local_test_opened": false,
+  "selection_allowed": false,
+  "layout_source_sha256": "0b557166144780728564926396e8f4d01dcfa1b52cadc02d9c9d5f452af6c546",
+  "encoder_source_sha256": "e63483b31f615efe5a9d1cc20d37feaf672fa7660c3b644167ba746b04fa56ad",
+  "thresholds": {
+    "GT_fraction": 0.05,
+    "GT_pixels": 16,
+    "top_k": [
+      1,
+      4
+    ]
+  },
+  "caveat": "Proposal-dependent cross-panel subset; excludes within-panel copies. No detection or segmentation S, and no model selection."
+}

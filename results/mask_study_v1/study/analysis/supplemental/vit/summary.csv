@@ -1,0 +1,11 @@
+variant,n_images,S,TP,FP,FN,TN,recall,FPR,oF1_all_forged,union_dice_all_forged,detected_zero_overlap,dataset,model,selection_allowed,note
+full_neural_text,44,0.012537300134163926,22,0,22,0,0.5,,0.012537300134163926,0.03831759221261343,12,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_neural_no_text,44,0.013900352871209899,23,0,21,0,0.5227272727272727,,0.013900352871209899,0.040933374869782185,12,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard,44,0.024154837687071374,2,0,42,0,0.045454545454545456,,0.024154837687071374,0.03842443936768548,0,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard_t05,44,0.02425013922284792,2,0,42,0,0.045454545454545456,,0.02425013922284792,0.038529444596423774,0,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_advisory,44,0.23010415639991322,37,0,7,0,0.8409090909090909,,0.23010415639991322,0.32406683268465525,14,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_text,44,0.01322308487517291,38,0,6,0,0.8636363636363636,,0.01322308487517291,0.024831017658827215,21,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_no_text,44,0.014202256691923893,38,0,6,0,0.8636363636363636,,0.014202256691923893,0.02592053029148941,20,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard,44,0.016939816798250528,3,0,41,0,0.06818181818181818,,0.016939816798250528,0.017297308724417135,1,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard_t05,44,0.01704034087211347,5,0,39,0,0.11363636363636363,,0.01704034087211347,0.017402544528654466,3,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_advisory,44,0.23030685004687648,37,0,7,0,0.8409090909090909,,0.23030685004687648,0.3242706773613511,14,supplemental,vit,False,Fixed exploratory ablation; not an independent test or exported candidate.

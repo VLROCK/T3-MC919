@@ -1,0 +1,11 @@
+variant,n_images,S,TP,FP,FN,TN,recall,FPR,oF1_all_forged,union_dice_all_forged,detected_zero_overlap,dataset,model,selection_allowed,note
+full_neural_text,44,0.009037931322808855,28,0,16,0,0.6363636363636364,,0.009037931322808855,0.02963291505122256,13,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_neural_no_text,44,0.010252622021442016,29,0,15,0,0.6590909090909091,,0.010252622021442016,0.03175214640689179,13,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard,44,0.034191774811866076,2,0,42,0,0.045454545454545456,,0.034191774811866076,0.034191774811866076,0,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard_t05,44,0.04324280532503826,8,0,36,0,0.18181818181818182,,0.04324280532503826,0.05750447659697264,2,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_advisory,44,0.2299882859050241,37,0,7,0,0.8409090909090909,,0.2299882859050241,0.32389485184570455,14,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_text,44,0.00336119477427191,35,0,9,0,0.7954545454545454,,0.00336119477427191,0.016504715045153877,18,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_no_text,44,0.0037998292540584425,35,0,9,0,0.7954545454545454,,0.0037998292540584425,0.016810684210878897,18,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard,44,0.0147305305256764,3,0,41,0,0.06818181818181818,,0.0147305305256764,0.01501332185879712,1,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard_t05,44,0.03084528688401391,17,0,27,0,0.38636363636363635,,0.03084528688401391,0.0457937384366314,12,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_advisory,44,0.23000375392181016,37,0,7,0,0.8409090909090909,,0.23000375392181016,0.32391472034521573,14,supplemental,dino,False,Fixed exploratory ablation; not an independent test or exported candidate.

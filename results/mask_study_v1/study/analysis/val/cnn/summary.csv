@@ -1,0 +1,11 @@
+variant,n_images,S,TP,FP,FN,TN,recall,FPR,oF1_all_forged,union_dice_all_forged,detected_zero_overlap,dataset,model,selection_allowed,note
+full_neural_text,766,0.5414372438035395,313,73,98,282,0.7615571776155717,0.2056338028169014,0.3229706295705871,0.38740299307508863,23,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_neural_no_text,766,0.5428281669901884,313,73,98,282,0.7615571776155717,0.2056338028169014,0.3255629584294022,0.3900090386663122,23,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard,766,0.4771804165887984,20,0,391,355,0.04866180048661801,0.0,0.025596591501264095,0.03269360338213957,0,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard_t05,766,0.48001699229295575,24,0,387,355,0.058394160583941604,0.0,0.030883250842832374,0.03869025993214376,0,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_advisory,766,0.5866393224274902,151,13,260,342,0.36739659367396593,0.036619718309859155,0.2612304646702128,0.29671827285840047,0,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_text,766,0.5601010557349109,295,55,116,300,0.7177615571776156,0.15492957746478872,0.313959631856306,0.35330257639872825,21,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_no_text,766,0.5614919789215598,295,55,116,300,0.7177615571776156,0.15492957746478872,0.31655196071512104,0.3559086219899518,21,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard,766,0.474499913250394,14,0,397,355,0.0340632603406326,0.0,0.020600811556695436,0.023430047442967984,0,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard_t05,766,0.47802909213597355,18,0,393,355,0.043795620437956206,0.0,0.02717830797118177,0.030063717033853198,0,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_advisory,766,0.5864450301427838,151,13,260,342,0.36739659367396593,0.036619718309859155,0.26086835301550476,0.296155449949939,0,val,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.

@@ -1,0 +1,11 @@
+variant,n_images,S,TP,FP,FN,TN,recall,FPR,oF1_all_forged,union_dice_all_forged,detected_zero_overlap,dataset,model,selection_allowed,note
+full_neural_text,44,0.006526156364346406,16,0,28,0,0.36363636363636365,,0.006526156364346406,0.020201382387020742,10,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_neural_no_text,44,0.0064642330627984615,16,0,28,0,0.36363636363636365,,0.0064642330627984615,0.020253248785697665,10,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard,44,0.014612932826389903,1,0,43,0,0.022727272727272728,,0.014612932826389903,0.014612932826389903,0,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_hard_t05,44,0.008166298816317606,2,0,42,0,0.045454545454545456,,0.008166298816317606,0.022791338022110256,0,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+full_hybrid_advisory,44,0.23022033075610013,37,0,7,0,0.8409090909090909,,0.23022033075610013,0.32419014223048054,14,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_text,44,0.005388789255083752,27,0,17,0,0.6136363636363636,,0.005388789255083752,0.014136918125753663,19,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_neural_no_text,44,0.005509145007314419,28,0,16,0,0.6363636363636364,,0.005509145007314419,0.016996491059094832,20,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard,44,2.6008674324310666e-05,1,0,43,0,0.022727272727272728,,2.6008674324310666e-05,4.8236201017395204e-05,0,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_hard_t05,44,0.0008995211714968708,3,0,41,0,0.06818181818181818,,0.0008995211714968708,0.0012351116144303186,1,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.
+panel_hybrid_advisory,44,0.23025185979983923,37,0,7,0,0.8409090909090909,,0.23025185979983923,0.3241886548195439,14,supplemental,cnn,False,Fixed exploratory ablation; not an independent test or exported candidate.

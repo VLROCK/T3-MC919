@@ -1,0 +1,30 @@
+{
+  "kind": "fixed_mask_factor_study",
+  "source_hashes": {
+    "mask_study.py": "7be3ed490a8a33b396ef21c7973dd619942ea1d5c6b57b3e3ffcfbc5e4292c70",
+    "hybrid_v2.py": "e0a36add8e11329f126fcf3a4d9a7d2be78ef914aad5dfbc7184ab87dc8d0ab7",
+    "neural.py": "36cf02f61262496e6032b7b527d8cb2c2e5874db2d6455a93e97a4df97462dac",
+    "metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc"
+  },
+  "local_test_opened": false,
+  "checkpoint_or_threshold_selection_performed": false,
+  "thresholds": {
+    "default": 0.8,
+    "hard_gate_V1_anchor": 0.5
+  },
+  "area_fraction": 0.001,
+  "models": [
+    "cnn_panel_aug"
+  ],
+  "sets": [
+    "val",
+    "supplemental",
+    "negative_control"
+  ],
+  "caveats": [
+    "Text ablation changes output exclusion only; SIFT text filtering stays fixed.",
+    "Advisory retains geometry and permits bounded local neural growth; no neural veto.",
+    "Full/panel compare neural input views with identical output grouping.",
+    "Diagnostic labels are analysis-only; no tuning or deployment selection is automated."
+  ]
+}

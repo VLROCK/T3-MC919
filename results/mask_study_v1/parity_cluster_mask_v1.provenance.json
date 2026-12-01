@@ -1,0 +1,20 @@
+{
+  "label_free_inference": true,
+  "evaluation_performed": false,
+  "n_images": 32,
+  "bundle_sha256": "737110f69406040fed7c74ec7f686a2f053f33dcdebd79adff6f5c875b4865af",
+  "checkpoint_sha256": "012189d70198ef0457e68c010812a232cd0eb0cdb276413d3f26ec699140895d",
+  "selected_ablation": "hybrid_no_graph",
+  "seconds": 28.57018942385912,
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "timm": "1.0.31",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "numba": "0.68.1"
+  },
+  "gpu": "NVIDIA RTX A5000"
+}

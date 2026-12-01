@@ -1,0 +1,25 @@
+{
+  "environment": {
+    "packages": {
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "timm": "1.0.31",
+      "segmentation-models-pytorch": "0.5.0",
+      "numpy": "2.5.4"
+    },
+    "device": "cuda",
+    "cuda_version": "12.8",
+    "gpu": "NVIDIA RTX A5000",
+    "slurm_job_id": "199074",
+    "slurm_cpus_per_task": "4"
+  },
+  "data_fingerprints": {
+    "train": "659932dd506677b831934699277671d78356807100e2a2b8121f6892bee0717a",
+    "val": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+    "panel_augmentation_panel_training.py": "2a7837bc1aa5cb35da89ef77b94b206dfd87d74dabe12a629053365dd443397d",
+    "panel_augmentation_matching_v2.py": "0b557166144780728564926396e8f4d01dcfa1b52cadc02d9c9d5f452af6c546"
+  },
+  "train_csv": "/home/victor.roquetto/T3-MC919/splits/train.csv",
+  "val_csv": "/home/victor.roquetto/T3-MC919/splits/val.csv",
+  "resume": null
+}
