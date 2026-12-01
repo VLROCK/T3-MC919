@@ -1,0 +1,12 @@
+method,val_S,val_oF1_all_forged,supplemental_oF1_all_forged,source
+CNN antiga por painel,0.5601010557349109,0.313959631856306,0.0053887892550837,previous mask study
+CNN nova por painel,0.5633208209136102,0.3150942793669717,0.0056020189339447,previous mask study
+ViT por painel,0.5744103342391605,0.3795579465381923,0.0132230848751729,previous mask study
+DINO híbrido com veto,0.4852056443293871,0.0405535852951594,0.0147305305256764,previous mask study
+ViT figura inteira sem veto,0.587654284954494,0.2631220979930472,0.2301041563999132,previous mask study
+V3 main,0.47777000809522613,0.026695440878207355,0.0,V3; six fixed validation ablations
+V3 no_panels,0.4761570385827594,0.023689273854972413,0.0,V3; six fixed validation ablations
+V3 no_text,0.4754020200638146,0.022282110386574242,0.0,V3; six fixed validation ablations
+V3 global_only,0.46344647519582244,0.0,0.0,V3; six fixed validation ablations
+V3 no_merge,0.47273675182075725,0.017314724804623104,0.0,V3; six fixed validation ablations
+V3 hull_only,0.47776719631644804,0.026690200434061298,0.0,V3; six fixed validation ablations

@@ -1,0 +1,9 @@
+image_id,score,label,predicted_label,group_id,n_pred,n_gt,pred_area_fraction,gt_area_fraction,union_dice,union_iou,detected_zero_overlap
+v2_negative_000,1.0,0,0,v2_negative_000,0,0,0.0,0.0,1.0,1.0,False
+v2_negative_001,1.0,0,0,v2_negative_001,0,0,0.0,0.0,1.0,1.0,False
+v2_negative_002,1.0,0,0,v2_negative_002,0,0,0.0,0.0,1.0,1.0,False
+v2_negative_003,1.0,0,0,v2_negative_003,0,0,0.0,0.0,1.0,1.0,False
+v2_negative_004,1.0,0,0,v2_negative_004,0,0,0.0,0.0,1.0,1.0,False
+v2_negative_005,1.0,0,0,v2_negative_005,0,0,0.0,0.0,1.0,1.0,False
+v2_negative_006,1.0,0,0,v2_negative_006,0,0,0.0,0.0,1.0,1.0,False
+v2_negative_007,0.0,0,1,v2_negative_007,1,0,0.001841927800734619,0.0,0.0,0.0,False

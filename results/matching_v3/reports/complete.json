@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "sources": {
+    "matching_v3.py": "b4ca2a860efc00cfe24ec2a0d76ca9bf9e3388f2722afc1d56a6f1e3ad26c717",
+    "detectors_v3.py": "fc5108c1b1d00786f1c8c0c3bb1475153a1713603e072487c345dad3be1d81dd",
+    "pipeline_v3.py": "feec3c5be837d2258e1bc880dd7d11e251e460ec8187cf03402a3874253b5ca9",
+    "v3_artifacts.py": "f99d7e7cf14124d820c2493394eb68f1328c79e083e2e3baa99e43973d8f9df2",
+    "matching_v2.py": "0b557166144780728564926396e8f4d01dcfa1b52cadc02d9c9d5f452af6c546",
+    "matching.py": "06a347ca6d091129a154eaa4045ca8952249f0081796e2b3bfebb01f841742d7",
+    "text_regions.py": "ca90542c8b37ebfded7ab5660185eb936dc22465526ff8c34d700b95307c7592",
+    "data.py": "d34bade03b275b56ae3d9d5616a79c6d84c734e890b8db552c46de964696dca1",
+    "metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc",
+    "cli.py": "93c7f5094edce1e271c0450462092b4366ca5121eb51beff3ed4c6f8d55a4974",
+    "v2_evidence.py": "e5f5ed67f13e7cd847ad09f374b9e1165a6804779965ee1c01e4d3b7a1c335dd",
+    "v2_controls.py": "9a198db9be41b698038a15efb27cd5f804a4306ea06ac3ac08cc0e1e7e00e572",
+    "supplemental.py": "2f5530f3953f2dc8b63ef1e3c6ff5d6c1f2ffb28c1a9f98ae64d800e11902ffa",
+    "metric/recodai_f1.py": "36eca438bfe114739b3f5c945302613cf4d1f75e8bd268f0ee733c56183e7318",
+    "metric/provenance.json": "bc73589f2d6f9dece4c1a7d919a2db70986c0bd628bbe67e0d8135e0770ee95a"
+  },
+  "selected_sha256": "a57bfcc8cc8e5803c2585c58fcc2df1c7da39987f653fb78314789969cf165ab",
+  "summary_sha256": "ff8f0bc1b33aa9214f62c0c8a25dff94ad4059fbe9633adbcd824aaa4ba295c0",
+  "holdout_evaluated": false
+}

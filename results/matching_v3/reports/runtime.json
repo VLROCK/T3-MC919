@@ -1,0 +1,32 @@
+{
+  "val": {
+    "n_images": 766,
+    "matching_three_branches_seconds": 9775.342416021973,
+    "matching_p50_seconds": 14.612384339794517,
+    "matching_p95_seconds": 15.796310887672007,
+    "layout_seconds": 92.97087366506457,
+    "feature_cap_fraction": 0.6566579634464752,
+    "empty_panels_fraction": 0.06135770234986945,
+    "matching_note": "Includes SIFT once + three matching ablations; mask postprocessing/scoring excluded. Not a Kaggle runtime estimate."
+  },
+  "supplemental": {
+    "n_images": 44,
+    "matching_three_branches_seconds": 521.6775113753974,
+    "matching_p50_seconds": 13.167293099686503,
+    "matching_p95_seconds": 15.944709209166467,
+    "layout_seconds": 11.923283841460943,
+    "feature_cap_fraction": 0.6136363636363636,
+    "empty_panels_fraction": 0.022727272727272728,
+    "matching_note": "Includes SIFT once + three matching ablations; mask postprocessing/scoring excluded. Not a Kaggle runtime estimate."
+  },
+  "negative_control": {
+    "n_images": 8,
+    "matching_three_branches_seconds": 51.48856299743056,
+    "matching_p50_seconds": 6.12035808712244,
+    "matching_p95_seconds": 7.9823937235400075,
+    "layout_seconds": 0.6735555790364742,
+    "feature_cap_fraction": 0.0,
+    "empty_panels_fraction": 0.0,
+    "matching_note": "Includes SIFT once + three matching ablations; mask postprocessing/scoring excluded. Not a Kaggle runtime estimate."
+  }
+}

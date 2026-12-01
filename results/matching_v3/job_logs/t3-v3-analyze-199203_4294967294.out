@@ -1,0 +1,21 @@
+Python 3.13.18
+         dataset     variant        S  accuracy   recall  oF1_all_forged
+             val        main 0.477770  0.489556 0.048662        0.026695
+             val   no_panels 0.476157  0.488251 0.046229        0.023689
+             val     no_text 0.475402  0.484334 0.038929        0.022282
+             val global_only 0.463446  0.463446 0.000000        0.000000
+             val    no_merge 0.472737  0.489556 0.048662        0.017315
+             val   hull_only 0.477767  0.489556 0.048662        0.026690
+    supplemental        main 0.000000  0.022727 0.022727        0.000000
+    supplemental   no_panels 0.000000  0.000000 0.000000        0.000000
+    supplemental     no_text 0.000000  0.045455 0.045455        0.000000
+    supplemental global_only 0.000000  0.000000 0.000000        0.000000
+    supplemental    no_merge 0.000000  0.022727 0.022727        0.000000
+    supplemental   hull_only 0.000000  0.022727 0.022727        0.000000
+negative_control        main 0.875000  0.875000 0.000000             NaN
+negative_control   no_panels 1.000000  1.000000 0.000000             NaN
+negative_control     no_text 1.000000  1.000000 0.000000             NaN
+negative_control global_only 1.000000  1.000000 0.000000             NaN
+negative_control    no_merge 0.875000  0.875000 0.000000             NaN
+negative_control   hull_only 0.875000  0.875000 0.000000             NaN
+84 small reports collected in /home/victor.roquetto/T3-MC919/results/matching_v3. Check collection.complete before interpreting results.
