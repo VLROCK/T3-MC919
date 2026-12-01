@@ -1,0 +1,16 @@
+# CPU-only controlled repair. Detector config/weights/layouts come from V3.
+version: 31
+seed: 42
+matching:
+  neighbors: 5
+  g2nn_alpha: 0.7
+  max_matches: 32000
+  budget_grid: 8
+  global_min_inlier_ratio: 0.0
+  local_min_inlier_ratio: 0.20
+pilot:
+  seed: 2026
+  cases: 12
+  image_size: 512
+  patch_size: 128
+  max_features: 6000

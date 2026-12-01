@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-01",
+  "new_and_related_regression_tests_passed": 46,
+  "test_scope": "matching, layout reuse, canonical test rejection, cache tamper/resume, official scoring, serial CPU SLURM simulation",
+  "sources": {
+    "v3/matching_v3.py": "b4ca2a860efc00cfe24ec2a0d76ca9bf9e3388f2722afc1d56a6f1e3ad26c717",
+    "v3/detectors_v3.py": "fc5108c1b1d00786f1c8c0c3bb1475153a1713603e072487c345dad3be1d81dd",
+    "v3/pipeline_v3.py": "feec3c5be837d2258e1bc880dd7d11e251e460ec8187cf03402a3874253b5ca9",
+    "v3/v3_artifacts.py": "f99d7e7cf14124d820c2493394eb68f1328c79e083e2e3baa99e43973d8f9df2",
+    "v3/matching_v2.py": "0b557166144780728564926396e8f4d01dcfa1b52cadc02d9c9d5f452af6c546",
+    "v3/matching.py": "06a347ca6d091129a154eaa4045ca8952249f0081796e2b3bfebb01f841742d7",
+    "v3/text_regions.py": "ca90542c8b37ebfded7ab5660185eb936dc22465526ff8c34d700b95307c7592",
+    "v3/data.py": "d34bade03b275b56ae3d9d5616a79c6d84c734e890b8db552c46de964696dca1",
+    "v3/metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc",
+    "v3/cli.py": "93c7f5094edce1e271c0450462092b4366ca5121eb51beff3ed4c6f8d55a4974",
+    "v3/v2_evidence.py": "e5f5ed67f13e7cd847ad09f374b9e1165a6804779965ee1c01e4d3b7a1c335dd",
+    "v3/v2_controls.py": "9a198db9be41b698038a15efb27cd5f804a4306ea06ac3ac08cc0e1e7e00e572",
+    "v3/supplemental.py": "2f5530f3953f2dc8b63ef1e3c6ff5d6c1f2ffb28c1a9f98ae64d800e11902ffa",
+    "v3/metric/recodai_f1.py": "36eca438bfe114739b3f5c945302613cf4d1f75e8bd268f0ee733c56183e7318",
+    "v3/metric/provenance.json": "bfb687074d0d7f0184be75366dfc0d095743e903f9abf927aaddf16cd4a465a5",
+    "matching_v31.py": "b9806761275c3ef62071a4e0dbd374637a767feaa779718a4b6e6e1565a9a828",
+    "pipeline_v31.py": "5d4646a225b15ff9aa3e0639b41824483faa3557a24e2ac1b27bc05bc010c6bd"
+  },
+  "environment": {
+    "numpy": "2.0.0",
+    "scipy": "1.16.1",
+    "scikit-learn": "1.7.1",
+    "opencv-python-headless": null,
+    "opencv-python": "4.13.0.92",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "ultralytics": "8.3.231",
+    "cv2": "4.13.0",
+    "python": "3.12.2"
+  },
+  "train_only_engineering_pilot": {
+    "cases": 12,
+    "authentic_train_donors": 24,
+    "positives": 6,
+    "negative_controls": 6,
+    "gate_passed": true,
+    "manifest_sha256": "17301e825de4da7e78634589e3256615e8ec92fcdff362cd964b3c9656c15b23",
+    "positives_with_oF1_at_least_010": {
+      "k5_only": 4,
+      "selective": 4,
+      "local_support": 4,
+      "selective_no_merge": 3
+    },
+    "performance_estimate": false
+  },
+  "full_validation_run_locally": false,
+  "test_evaluated": false,
+  "retraining_performed": false,
+  "new_neural_inference_performed": false
+}

@@ -159,6 +159,10 @@ O experimento seguinte, com detectores próprios de painéis/texto e SIFT/G2NN,
 está em [docs/matching_v3.md](docs/matching_v3.md). Execute
 `bash scripts/setup_matching_v3.sh` e depois `bash slurm/submit_v3.sh` no cluster.
 
+A correção controlada do G2NN, **V3.1**, reutiliza os layouts da V3 e executa
+somente em CPU: `bash slurm/submit_v31.sh`. Veja
+[docs/matching_v31.md](docs/matching_v31.md) para políticas, piloto e coleta.
+
 Para os experimentos de paridade, máscara global versus painéis, veto neural,
 um treino CNN e recuperação de pares com LeJEPA, consulte
 [docs/mask_investigation.md](docs/mask_investigation.md).
