@@ -211,3 +211,120 @@ reproduzir com os dados no cluster, use outro diretório de saída:
   --data-root data/raw --score-validation \
   --output outputs/parity_audit_reproduced
 ```
+
+## Resultados da rodada completa, recebidos em 01/12/2026
+
+Os cinco jobs 199072–199076 concluíram com estado COMPLETED e ExitCode 0:0,
+sequencialmente na RTX A5000. A cadeia levou 4h06min11s de execução somada;
+os jobs com GPU somaram 3h40min50s. O treino CNN completou 20 épocas em
+3h07min23s de loop (3h09min20s de job), sem retomada, com melhor checkpoint
+na época 20. O hash desse checkpoint confere com o cache de validação do
+treino e com os três conjuntos do estudo; é diferente dos pesos antigos.
+
+O script `scripts/review_mask_study_results.py` conferiu os hashes dos 12 pares
+de relatórios e recalculou seus agregados a partir de 32.720 linhas individuais
+(120 resumos: 10 variantes × 4 modelos × 3 conjuntos). Não executa inferência,
+treino nem lê o teste reservado. Derivados ficam em `results/mask_study_v1/review/`.
+
+| Método | S validação | S suplementares | FP nos 8 controles autênticos |
+|---|---:|---:|---:|
+| Híbrido V1, referência anterior | 0,608721 | Não avaliado neste protocolo | Não avaliado neste protocolo |
+| Geométrico V2, referência anterior | 0,581658 | 0,229984 | 0 |
+| CNN antiga, neural por painel | 0,560101 | 0,005389 | 3 |
+| CNN nova, neural por painel | 0,563321 | 0,005602 | 2 |
+| ViT, neural por painel | 0,574410 | 0,013223 | 7 |
+| DINO, híbrido por painel com veto | 0,485206 | 0,014731 | 0 |
+| ViT, figura inteira, geometria sem veto | 0,587654 | 0,230104 | 0 |
+
+Não comparar as colunas de S diretamente como estimativas do mesmo domínio:
+a validação tem 355 autênticas/411 falsas; todos os 44 suplementares são falsos.
+A média oficial somente nas falsas do geométrico é 0,251946 na validação e
+0,229984 nos suplementares. Na CNN nova por painel, cai de 0,315094 para
+0,005602. O colapso neural de localização é muito maior que a mudança na
+média das falsas do ramo geométrico.
+
+### O que as ablações sustentam
+
+- **Veto neural:** na CNN por painel, retirar o veto aumenta S de 0,474500 para
+  0,586445 na validação e de 0,000026 para 0,230252 nos suplementares. A
+  geometria deixa de depender da ativação de uma rede pouco robusta. O resultado
+  recuperado é quase todo do ramo geométrico; advisory não cria novas hipóteses
+  distantes. Mudar o limiar do veto de 0,8 para 0,5 melhora alguns resultados,
+  especialmente DINO, mas não resolve a localização no domínio suplementar.
+- **Apoio neural marginal:** CNN antiga e nova em advisory por painel diferem
+  só +0,000016 na validação. As quatro redes convergem para aproximadamente
+  0,23 nos suplementares nesse modo. O geométrico de referência usa área mínima
+  0,0001, enquanto este estudo usa 0,001: não atribuir toda diferença para ele
+  exclusivamente ao refinamento neural.
+- **CNN nova:** melhora +0,003220 na validação por painel, com IC95% descritivo
+  por grupo [-0,012967; 0,019156]. TP passa de 295 para 300 e FP de 55 para 53;
+  oF1 nas falsas muda pouco, 0,313960 para 0,315094. Nos suplementares,
+  18 das 28 figuras sinalizadas continuam sem qualquer interseção com a GT,
+  e o Dice da união é apenas 0,016638. Na vista global, S aumenta +0,017462,
+  mas o IC descritivo [-0,000687; 0,035879] também inclui zero e a maior parte
+  do ganho vem de 12 falsos positivos a menos. O experimento combina novas
+  aumentações, recortes e outro orçamento: não isola o efeito de cada um.
+- **Texto:** retirar a exclusão final muda pouco a CNN nova: validação
+  0,563321 → 0,563432; suplementares 0,005602 → 0,006030. A exclusão cobre,
+  em média por figura falsa, 1,08% da GT da validação e 4,52% da suplementar;
+  pode atingir muito alguns casos, incluindo um suplementar com 100%. O filtro
+  de texto na extração SIFT não foi ablado: essa conclusão vale para a saída.
+- **Vistas:** painéis ajudam algumas configurações, mas não restauram a
+  localização. CNN nova, por exemplo, tem S suplementar 0,002766 na figura
+  inteira e 0,005602 por painel; ambos são muito baixos. Nos controles
+  autênticos, os resultados dependem bastante da vista; apenas oito figuras
+  não estimam o FPR do teste oculto.
+
+O `training_summary.best_S=0,467944` é a seleção com limiar 0,5 e componentes
+conexos. O estudo de máscaras usa limiar 0,8 e agrupamento por painel, chegando
+a 0,563321. São protocolos distintos. A melhor época foi a última, sem parada
+precoce: não foi demonstrada convergência, nem que mais épocas resolveriam a
+generalização. O maior S exploratório novo, 0,587654, não ultrapassa a média
+da V1 (0,608721); a diferença tem IC descritivo [-0,042342; 0,001602]. Todos
+esses intervalos reamostram grupos, não sementes de treino, e não são ajustados
+pela inspeção de múltiplas variantes.
+
+### LeJEPA em pares reais de painéis
+
+Das 64 figuras falsas amostradas, 52 não tiveram painéis separados pelo
+propositor; 12 tiveram propostas e 10 produziram pares positivos pelo critério
+pré-definido. São 39 consultas em só 10 figuras, não 39 observações independentes.
+Isso não mede recall do detector de painéis: muitas cópias podem ser internas
+à mesma imagem/painel e ficam fora desse proxy.
+
+| Ranking | Recall@1 | Recall@4 | Hit@4 |
+|---|---:|---:|---:|
+| ImageNet genérico | 12,82% | 39,74% | 51,28% |
+| LeJEPA adaptado | 8,97% | 42,31% | 51,28% |
+| Ranking aleatório, expectativa nos mesmos candidatos | 12,59% | 43,51% | 53,36% |
+
+A expectativa aleatória é analítica, condicionada ao número de painéis e
+positivos de cada consulta. O ganho de Recall@4 é +2,56 pontos percentuais,
+IC95% descritivo por figura [-4,55; 10,98]; Recall@1 cai 3,85 pontos,
+IC [-12,16; 4,55]. Não há ganho consistente nem separação convincente dessa
+referência aleatória neste piloto. Isso não refuta LeJEPA em geral; rejeita a
+alegação de que o encoder global atual já melhorou a recuperação de cópias.
+O teste anterior de vistas da mesma imagem (85,16% → 90,63%) era outro proxy.
+
+### Direção sugerida
+
+Manter V1 como referência e o geométrico V2 como componente, sem promover a
+CNN nova ou o ranking LeJEPA a solução final. Priorizar uma auditoria do teto
+geométrico: correspondências corretas ausentes, máscaras incompletas, hipóteses
+espúrias e instâncias repetidas precisam ser contadas separadamente.
+
+O próximo piloto deve avaliar correspondências locais densas dentro e entre
+painéis, com fallback para figura inteira, verificação geométrica/fotométrica
+e máscaras derivadas das correspondências. Uma opção clássica fundamentada é
+PatchMatch com Zernike ou SIFT denso, descrita com implementação pública em
+[Ehret, IPOL 2018](https://www.ipol.im/pub/art/2018/213/). Se houver cobertura
+útil, refinar e deduplicar hipóteses preservando origem/destino de cada operação
+na mesma instância. Começar com um piloto pequeno em CPU, antes de novo treino
+longo. Essa é uma hipótese a testar, sem garantia de ganho no Kaggle.
+
+Para um modelo aprendido posterior, priorizar correspondência/correlação
+explícita e localização: [BusterNet, ECCV 2018](https://openaccess.thecvf.com/content_ECCV_2018/papers/Rex_Yue_Wu_BusterNet_Detecting_Copy-Move_ECCV_2018_paper.pdf)
+é uma referência para combinar similaridade e indícios de manipulação. A
+validação precisa também separar modalidades/composições e, quando houver
+metadados confiáveis, origens/artigos. Os suplementares já orientaram nossas
+hipóteses e são desenvolvimento; o teste local continua reservado.
