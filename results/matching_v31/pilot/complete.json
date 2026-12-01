@@ -1,0 +1,223 @@
+{
+  "complete": true,
+  "passed": true,
+  "signature": {
+    "schema": 31,
+    "kind": "train_only_engineering_pilot",
+    "train_manifest_sha256": "659932dd506677b831934699277671d78356807100e2a2b8121f6892bee0717a",
+    "source_selection_sha256": "a57bfcc8cc8e5803c2585c58fcc2df1c7da39987f653fb78314789969cf165ab",
+    "experiment": {
+      "version": 31,
+      "seed": 42,
+      "matching": {
+        "neighbors": 5,
+        "g2nn_alpha": 0.7,
+        "max_matches": 32000,
+        "budget_grid": 8,
+        "global_min_inlier_ratio": 0.0,
+        "local_min_inlier_ratio": 0.2
+      },
+      "pilot": {
+        "seed": 2026,
+        "cases": 12,
+        "image_size": 512,
+        "patch_size": 128,
+        "max_features": 6000
+      }
+    },
+    "effective_matching": {
+      "contrast_threshold": 0.001,
+      "max_features": 24000,
+      "upscale_small": 4.0,
+      "small_image_side": 1024,
+      "max_work_side": 4096,
+      "max_work_pixels": 12000000,
+      "neighbors": 5,
+      "flann_trees": 4,
+      "flann_checks": 96,
+      "query_batch": 256,
+      "g2nn_alpha": 0.7,
+      "max_matches": 32000,
+      "min_separation": 8.0,
+      "separation_fraction": 0.01,
+      "ransac_threshold": 2.0,
+      "ransac_iters": 3000,
+      "ransac_confidence": 0.995,
+      "max_scale": 4.0,
+      "allow_reflection": true,
+      "min_inlier_ratio": 0.2,
+      "min_inliers": 12,
+      "blot_proxy_inliers": 8,
+      "repetitive_proxy_inliers": 30,
+      "global_models": 3,
+      "local_trials": 20,
+      "local_radius_fraction": 0.08,
+      "max_density_centers": 512,
+      "max_records": 32,
+      "hdbscan_min_cluster_size": 4,
+      "stage1_transform_error": 0.02,
+      "stage1_distance_fraction": 0.2,
+      "stage2_iomin": 0.3,
+      "min_area_pixels": 16,
+      "max_instances": 32,
+      "hull_expansion_fraction": 0.1,
+      "hull_min_expansion": 3,
+      "hull_max_expansion": 32,
+      "max_mask_pixels": 512000000,
+      "seed": 42,
+      "budget_grid": 8,
+      "global_min_inlier_ratio": 0.0,
+      "local_min_inlier_ratio": 0.2
+    },
+    "sources": {
+      "v3/matching_v3.py": "b4ca2a860efc00cfe24ec2a0d76ca9bf9e3388f2722afc1d56a6f1e3ad26c717",
+      "v3/detectors_v3.py": "fc5108c1b1d00786f1c8c0c3bb1475153a1713603e072487c345dad3be1d81dd",
+      "v3/pipeline_v3.py": "feec3c5be837d2258e1bc880dd7d11e251e460ec8187cf03402a3874253b5ca9",
+      "v3/v3_artifacts.py": "f99d7e7cf14124d820c2493394eb68f1328c79e083e2e3baa99e43973d8f9df2",
+      "v3/matching_v2.py": "0b557166144780728564926396e8f4d01dcfa1b52cadc02d9c9d5f452af6c546",
+      "v3/matching.py": "06a347ca6d091129a154eaa4045ca8952249f0081796e2b3bfebb01f841742d7",
+      "v3/text_regions.py": "ca90542c8b37ebfded7ab5660185eb936dc22465526ff8c34d700b95307c7592",
+      "v3/data.py": "d34bade03b275b56ae3d9d5616a79c6d84c734e890b8db552c46de964696dca1",
+      "v3/metrics.py": "ed34f071f33a640097638573134fe4c3c57c513263b055b570ca89aaf8e290bc",
+      "v3/cli.py": "93c7f5094edce1e271c0450462092b4366ca5121eb51beff3ed4c6f8d55a4974",
+      "v3/v2_evidence.py": "e5f5ed67f13e7cd847ad09f374b9e1165a6804779965ee1c01e4d3b7a1c335dd",
+      "v3/v2_controls.py": "9a198db9be41b698038a15efb27cd5f804a4306ea06ac3ac08cc0e1e7e00e572",
+      "v3/supplemental.py": "2f5530f3953f2dc8b63ef1e3c6ff5d6c1f2ffb28c1a9f98ae64d800e11902ffa",
+      "v3/metric/recodai_f1.py": "36eca438bfe114739b3f5c945302613cf4d1f75e8bd268f0ee733c56183e7318",
+      "v3/metric/provenance.json": "bc73589f2d6f9dece4c1a7d919a2db70986c0bd628bbe67e0d8135e0770ee95a",
+      "matching_v31.py": "b9806761275c3ef62071a4e0dbd374637a767feaa779718a4b6e6e1565a9a828",
+      "pipeline_v31.py": "5d4646a225b15ff9aa3e0639b41824483faa3557a24e2ac1b27bc05bc010c6bd"
+    },
+    "environment": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "opencv-python-headless": "4.14.0.94",
+      "opencv-python": null,
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "ultralytics": "8.3.231",
+      "cv2": "4.14.0",
+      "python": "3.13.18"
+    }
+  },
+  "seconds": 11.28059783950448,
+  "selection_allowed": false,
+  "canonical_test_evaluated": false,
+  "experiments": [
+    {
+      "variant": "k5_only",
+      "engineered_positives_oF1_at_least_010": 4,
+      "S": 0.7799935547668073,
+      "n_images": 12,
+      "accuracy": 0.8333333333333334,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "F1_image": 0.8,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "authentic_false_positive_rate": 0.0,
+      "oF1_detected_forged": 0.839980664300422,
+      "oF1_all_forged": 0.5599871095336146,
+      "authentic_baseline_S": 0.5
+    },
+    {
+      "variant": "selective",
+      "engineered_positives_oF1_at_least_010": 4,
+      "S": 0.7801462408228756,
+      "n_images": 12,
+      "accuracy": 0.8333333333333334,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "F1_image": 0.8,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "authentic_false_positive_rate": 0.0,
+      "oF1_detected_forged": 0.8404387224686269,
+      "oF1_all_forged": 0.5602924816457513,
+      "authentic_baseline_S": 0.5
+    },
+    {
+      "variant": "local_support",
+      "engineered_positives_oF1_at_least_010": 4,
+      "S": 0.7718317728988175,
+      "n_images": 12,
+      "accuracy": 0.8333333333333334,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "F1_image": 0.8,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "authentic_false_positive_rate": 0.0,
+      "oF1_detected_forged": 0.8154953186964526,
+      "oF1_all_forged": 0.5436635457976351,
+      "authentic_baseline_S": 0.5
+    },
+    {
+      "variant": "selective_no_merge",
+      "engineered_positives_oF1_at_least_010": 3,
+      "S": 0.6162155334997044,
+      "n_images": 12,
+      "accuracy": 0.8333333333333334,
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "F1_image": 0.8,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          0
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "authentic_false_positive_rate": 0.0,
+      "oF1_detected_forged": 0.348646600499113,
+      "oF1_all_forged": 0.23243106699940866,
+      "authentic_baseline_S": 0.5
+    }
+  ],
+  "gate": "k5_only must overlap at least one engineered positive with oF1>=0.10; no hyperparameter selection",
+  "scope": "Small deterministic train-only engineering fixture; no estimate of benchmark accuracy."
+}

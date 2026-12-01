@@ -1,0 +1,13 @@
+image_id,score,label,predicted_label
+train_pilot_000,0.9131388950733119,1,1
+train_pilot_001,1.0,0,0
+train_pilot_002,0.0,1,0
+train_pilot_003,1.0,0,0
+train_pilot_004,0.9044864299341496,1,1
+train_pilot_005,1.0,0,0
+train_pilot_006,0.5174889969886495,1,1
+train_pilot_007,1.0,0,0
+train_pilot_008,0.9268669527896995,1,1
+train_pilot_009,1.0,0,0
+train_pilot_010,0.0,1,0
+train_pilot_011,1.0,0,0

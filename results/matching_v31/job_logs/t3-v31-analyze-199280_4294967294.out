@@ -1,0 +1,15 @@
+Python 3.13.18
+         dataset            variant        S   recall  authentic_false_positive_rate  oF1_all_forged
+             val            k5_only 0.741183 0.673966                       0.008451        0.524930
+             val          selective 0.742822 0.669100                       0.002817        0.523119
+             val      local_support 0.720917 0.690998                       0.047887        0.521223
+             val selective_no_merge 0.641284 0.669100                       0.002817        0.333877
+    supplemental            k5_only 0.435141 0.704545                            NaN        0.435141
+    supplemental          selective 0.427997 0.704545                            NaN        0.427997
+    supplemental      local_support 0.437148 0.772727                            NaN        0.437148
+    supplemental selective_no_merge 0.232247 0.704545                            NaN        0.232247
+negative_control            k5_only 1.000000 0.000000                       0.000000             NaN
+negative_control          selective 1.000000 0.000000                       0.000000             NaN
+negative_control      local_support 1.000000 0.000000                       0.000000             NaN
+negative_control selective_no_merge 1.000000 0.000000                       0.000000             NaN
+67 reports collected in /home/victor.roquetto/T3-MC919/results/matching_v31; complete=True
