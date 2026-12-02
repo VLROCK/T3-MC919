@@ -1,0 +1,37 @@
+\clearpage
+\section{Extras}\label{anexo:extras}
+
+Os dois extras foram executados após a entrega inicial, reutilizando os pesos e a configuração da V3.1 submetida ao Kaggle. A execução terminou em 32 min 40 s, com uma RTX A5000 e quatro CPUs, sem novo treinamento. O teste local reservado permaneceu fechado.
+
+\subsection{Visualização das ativações}
+
+Geramos oito conjuntos de mapas; a Figura~\ref{fig:extras-ativacoes} reúne quatro casos para comparar respostas e falhas. Nos YOLOs, aplicamos Eigen-CAM~\cite{eigencam} ao bloco SPPF, em uma vista de 640 pixels. Na CNN baseline, usamos Grad-CAM~\cite{gradcam} no último bloco do encoder. O alvo é a região prevista com probabilidade $\geq0{,}5$ ou, se vazia, o 1\% superior dos logits válidos. O GT aparece apenas para inspeção.
+
+\figura{extras_ativacoes}{1.0}{Mapas de ativação e saída final nos mesmos casos. Verde: contornos GT; vermelho: máscaras da V3.1. Nas sobreposições, roxo indica menor ativação e amarelo, maior, com normalização individual. Os Eigen-CAMs descrevem características de painéis/texto; o Grad-CAM pertence à CNN baseline, que não integra o detector final.}{fig:extras-ativacoes}
+
+Nas autênticas 59651 e 24012, há respostas sobre espigas, escala e partícula, mas a V3.1 mantém a saída autêntica. No caso 30503, a máscara recupera regiões anotadas; no 28878, a saída é vazia apesar das ativações. Assim, destacar uma estrutura não basta para reconhecer sua duplicação. Os mapas não são probabilidades de fraude, não comprovam causalidade e suas intensidades não são comparáveis entre imagens.
+
+\clearpage
+\subsection{Robustez a degradações}
+
+Selecionamos por hash, com semente 2026, 32 imagens da validação: 16 autênticas e 16 forjadas, em 31 grupos. Cada imagem passou por dez condições, totalizando 320 inferências. JPEG usa subamostragem 4:2:0; a redução usa Lanczos e recomposição bicúbica ao tamanho original; o ruído é gaussiano aditivo, com $\sigma$ na escala RGB 0--255. As máscaras GT mantêm sua geometria. Todo o pipeline é recalculado, sem ajuste de limiares.
+
+\figura{extras_robustez_curvas}{1.0}{Variação de $S$ em relação às imagens originais. Barras: intervalos descritivos de 95\%, com 2.000 reamostragens pareadas por grupo. Exceto na redução a 75\%, os intervalos ficam abaixo de zero. O protocolo estuda degradações comuns~\cite{corruptions}, com níveis próprios deste experimento.}{fig:extras-curvas}
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\input{tabelas/extras_robustez}
+\captionof{table}{Mesmas 32 imagens em todas as condições. FP: número de autênticas acusadas; oF1$_F$: média nas 16 forjadas, incluindo zero nas não detectadas. O baseline sempre autêntico vale $S=0{,}5$ nesta amostra balanceada.}\label{tab:extras-robustez}
+\end{center}
+
+O desempenho cai principalmente pela perda de detecções: de 10/16 forjadas nas originais para 4/16 em JPEG Q50 e 1/16 com ruído $\sigma=20$. Na redução a 25\%, há também um falso positivo. Com redução a 75\%, a acurácia permanece em 81,25\%, mas quatro decisões mudam e o oF1 das forjadas detectadas cai de 0,8490 para 0,6588. A classificação isolada, portanto, oculta parte da instabilidade das máscaras.
+
+Os valores são diagnósticos dessa pequena amostra de validação. O $S=0{,}7653$ original não substitui o $S=0{,}7428$ nas 766 imagens nem os escores Kaggle. Como painéis, texto e correspondências mudam juntos, a queda não pode ser atribuída somente ao SIFT.
+
+\clearpage
+\subsection{Inspeção por imagem e limites observados}
+
+\figura{extras_robustez_exemplo}{1.0}{Caso forjado 26286. Verde: GT; vermelho: predição. A original recebe escore por imagem $s=0{,}555$; nas três degradações exibidas, a predição fica vazia e $s=0$. A reamostragem preserva o tamanho e as coordenadas do GT, embora elimine informação visual.}{fig:extras-exemplo}
+
+\figura{extras_robustez_por_imagem}{0.98}{Escores individuais nas dez condições. A: autêntica; F: forjada; J: qualidade JPEG; R: porcentagem por dimensão antes da recomposição; N: desvio do ruído. Amarelo indica maior escore. Cada linha acompanha a mesma imagem; a divisão branca separa as classes.}{fig:extras-por-imagem}
+
+As autênticas mantêm escore 1 quase sempre, enquanto várias forjadas passam a zero. Isso explica a aproximação de $S$ ao baseline de 0,5 nas degradações severas, mesmo com poucas falsas acusações. Com ruído $\sigma=20$, o oF1 condicional ainda é 0,7315, mas considera somente uma forjada detectada; incluindo as 16, cai para 0,0457. O resultado evidencia a necessidade de acompanhar detecção e localização em conjunto. Os extras revelam sensibilidade à perda de detalhes, sem demonstrar que essa seja a causa única da diferença local--Kaggle.
