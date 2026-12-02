@@ -1,0 +1,338 @@
+{
+  "divisao": {
+    "schema_version": 1,
+    "seed": 42,
+    "method": "StratifiedGroupKFold(n_splits=20), folds 0:14/14:17/17:20",
+    "dataset_fingerprint": "039a4be6024731f9752cf45434f40ab6ff2143923924f1a622e8496f93b134d9",
+    "case_id_source": "case_mapping.csv image_path/case_id when provided; otherwise exact filename stem",
+    "grouping": "union of equal case_id and equal SHA256 of decoded RGB pixels plus image dimensions",
+    "target_fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "total_images": 5128,
+    "total_groups": 2751,
+    "partitions": {
+      "train": {
+        "images": 3594,
+        "fraction": 0.7008580343213728,
+        "groups": 1929,
+        "authentic": 1665,
+        "forged": 1929
+      },
+      "val": {
+        "images": 766,
+        "fraction": 0.14937597503900157,
+        "groups": 411,
+        "authentic": 355,
+        "forged": 411
+      },
+      "test": {
+        "images": 768,
+        "fraction": 0.1497659906396256,
+        "groups": 411,
+        "authentic": 357,
+        "forged": 411
+      }
+    },
+    "warnings": []
+  },
+  "eda": {
+    "partition": "train",
+    "seed": 42,
+    "images": 3594,
+    "cases": 1929,
+    "groups": 1929,
+    "authentic": 1665,
+    "forged": 1929,
+    "instances": 2692,
+    "disconnected_instances": 2646,
+    "instances_disappeared_at_512": 2,
+    "instances_under_4px_at_512": 6,
+    "authentic_baseline_S_on_train": 0.46327212020033387,
+    "selected_examples": 24,
+    "dimension_summary": {
+      "width": {
+        "count": 3594.0,
+        "mean": 911.8408458542015,
+        "std": 716.8883438643412,
+        "min": 74.0,
+        "25%": 373.5,
+        "50%": 696.0,
+        "75%": 1024.0,
+        "max": 3888.0
+      },
+      "height": {
+        "count": 3594.0,
+        "mean": 669.9980523094046,
+        "std": 638.2012196974943,
+        "min": 64.0,
+        "25%": 256.0,
+        "50%": 512.0,
+        "75%": 666.0,
+        "max": 3888.0
+      },
+      "aspect_ratio": {
+        "count": 3594.0,
+        "mean": 1.935434623961437,
+        "std": 2.0259927162324423,
+        "min": 0.12387612387612387,
+        "25%": 1.0,
+        "50%": 1.3333333333333333,
+        "75%": 1.5015015015015014,
+        "max": 18.625
+      },
+      "megapixels": {
+        "count": 3594.0,
+        "mean": 0.9975840606566501,
+        "std": 1.977927360682864,
+        "min": 0.012802,
+        "25%": 0.08192,
+        "50%": 0.323584,
+        "75%": 0.666,
+        "max": 10.077696
+      }
+    },
+    "instance_area_fraction_summary": {
+      "count": 2692.0,
+      "mean": 0.04048733443949717,
+      "std": 0.06153296535768251,
+      "min": 1.52587890625e-06,
+      "25%": 0.0037679672241210938,
+      "50%": 0.011408947603202161,
+      "75%": 0.0587745560836147,
+      "max": 0.5227281105990783
+    },
+    "notes": [
+      "Statistics and examples use training data only.",
+      "Eight-connected components are measured inside each annotated instance; they are not treated as ground-truth instances.",
+      "Resize diagnostics use nearest-neighbour masks and preserve aspect ratio; the 512 canvas can upscale while classical caps do not.",
+      "Rotation, mirroring, compound figures and legitimate repetitions require visual interpretation; selection tags do not certify a manipulation type."
+    ]
+  },
+  "metricas": {
+    "authentic": {
+      "S": 0.46344647519582244,
+      "n_images": 766,
+      "accuracy": 0.46344647519582244,
+      "precision": 0.0,
+      "recall": 0.0,
+      "F1_image": 0.0,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          355,
+          0
+        ],
+        [
+          411,
+          0
+        ]
+      ],
+      "authentic_false_positive_rate": 0.0,
+      "oF1_detected_forged": null,
+      "oF1_all_forged": 0.0,
+      "authentic_baseline_S": 0.46344647519582244,
+      "inference_seconds_total": 0.000527113676071167,
+      "inference_seconds_mean": 6.881379583174503e-07,
+      "inference_seconds_median": 5.848705768585205e-07,
+      "timing_note": "Includes model/method prediction, excludes image loading and official RLE; first image includes warm-up."
+    },
+    "orb": {
+      "S": 0.49602905102388267,
+      "n_images": 766,
+      "accuracy": 0.5953002610966057,
+      "precision": 0.7885714285714286,
+      "recall": 0.3357664233576642,
+      "F1_image": 0.4709897610921502,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          318,
+          37
+        ],
+        [
+          273,
+          138
+        ]
+      ],
+      "authentic_false_positive_rate": 0.10422535211267606,
+      "oF1_detected_forged": 0.4489728484369137,
+      "oF1_all_forged": 0.15075000750436518,
+      "authentic_baseline_S": 0.46344647519582244,
+      "inference_seconds_total": 148.52532178536057,
+      "inference_seconds_mean": 0.1938972869260582,
+      "inference_seconds_median": 0.04020057991147041,
+      "timing_note": "Includes model/method prediction, excludes image loading and official RLE; first image includes warm-up."
+    },
+    "sift": {
+      "S": 0.5616543352397956,
+      "n_images": 766,
+      "accuracy": 0.6214099216710183,
+      "precision": 0.9006622516556292,
+      "recall": 0.3309002433090024,
+      "F1_image": 0.48398576512455516,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          340,
+          15
+        ],
+        [
+          275,
+          136
+        ]
+      ],
+      "authentic_false_positive_rate": 0.04225352112676056,
+      "oF1_detected_forged": 0.6634354470123782,
+      "oF1_all_forged": 0.21953095083621277,
+      "authentic_baseline_S": 0.46344647519582244,
+      "inference_seconds_total": 147.40164225175977,
+      "inference_seconds_mean": 0.19243034236522163,
+      "inference_seconds_median": 0.04905880615115166,
+      "timing_note": "Includes model/method prediction, excludes image loading and official RLE; first image includes warm-up."
+    },
+    "dct": {
+      "S": 0.24762570393017516,
+      "n_images": 766,
+      "accuracy": 0.5522193211488251,
+      "precision": 0.5726495726495726,
+      "recall": 0.6520681265206812,
+      "F1_image": 0.6097838452787259,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          155,
+          200
+        ],
+        [
+          143,
+          268
+        ]
+      ],
+      "authentic_false_positive_rate": 0.5633802816901409,
+      "oF1_detected_forged": 0.12940779556161996,
+      "oF1_all_forged": 0.08438269880903687,
+      "authentic_baseline_S": 0.46344647519582244,
+      "inference_seconds_total": 205.8518653176725,
+      "inference_seconds_mean": 0.2687361166027056,
+      "inference_seconds_median": 0.13116304948925972,
+      "timing_note": "Includes model/method prediction, excludes image loading and official RLE; first image includes warm-up."
+    },
+    "cnn": {
+      "S": 0.5603863391930809,
+      "n_images": 766,
+      "accuracy": 0.7911227154046997,
+      "precision": 0.8293963254593176,
+      "recall": 0.7688564476885644,
+      "F1_image": 0.797979797979798,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          290,
+          65
+        ],
+        [
+          95,
+          316
+        ]
+      ],
+      "authentic_false_positive_rate": 0.18309859154929578,
+      "oF1_detected_forged": 0.44068334120854424,
+      "oF1_all_forged": 0.33882222827712893,
+      "authentic_baseline_S": 0.46344647519582244
+    },
+    "vit": {
+      "S": 0.5882110652983105,
+      "n_images": 766,
+      "accuracy": 0.8080939947780679,
+      "precision": 0.8219512195121951,
+      "recall": 0.8199513381995134,
+      "F1_image": 0.8209500609013398,
+      "confusion_matrix_labels": [
+        "authentic",
+        "forged"
+      ],
+      "confusion_matrix": [
+        [
+          282,
+          73
+        ],
+        [
+          74,
+          337
+        ]
+      ],
+      "authentic_false_positive_rate": 0.2056338028169014,
+      "oF1_detected_forged": 0.5002067537641119,
+      "oF1_all_forged": 0.4101451971253181,
+      "authentic_baseline_S": 0.46344647519582244
+    }
+  },
+  "treinamento": {
+    "cnn": {
+      "best_epoch": 19,
+      "best_S": 0.46426080460559566,
+      "training_seconds": 9425.065877843648,
+      "training_seconds_scope": "Alias of training_seconds_this_session; not cumulative across resumes.",
+      "training_seconds_this_session": 9425.065877843648,
+      "training_seconds_this_session_scope": "Current training loop including checkpoint I/O; excludes setup and earlier sessions.",
+      "cumulative_epoch_seconds": 9311.227317873389,
+      "cumulative_epoch_seconds_scope": "Completed epochs across sessions; excludes checkpoint I/O and setup.",
+      "epochs_completed": 27,
+      "checkpoint": "best.pt"
+    },
+    "vit": {
+      "best_epoch": 27,
+      "best_S": 0.3775975582988109,
+      "training_seconds": 6459.152583594994,
+      "training_seconds_scope": "Alias of training_seconds_this_session; not cumulative across resumes.",
+      "training_seconds_this_session": 6459.152583594994,
+      "training_seconds_this_session_scope": "Current training loop including checkpoint I/O; excludes setup and earlier sessions.",
+      "cumulative_epoch_seconds": 6429.449615028992,
+      "cumulative_epoch_seconds_scope": "Completed epochs across sessions; excludes checkpoint I/O and setup.",
+      "epochs_completed": 30,
+      "checkpoint": "best.pt"
+    }
+  },
+  "fontes_sha256": {
+    "outputs/authentic/val/metrics.json": "3d25b6cc12e7a5cb7fca57b325b6c7c2e63dea2cb05e9575406a0a9135f1e61c",
+    "outputs/authentic/val/per_image_scores.csv": "2728e70f37e6f20f9dc867c6f5b1b58a442ae8d305767320cbd125e3ec72d8e9",
+    "outputs/cnn/calibrated/metrics.json": "2a4fe8b318f1bf41768115f310663b420d27d235e7b9c5369f842703201df43b",
+    "outputs/cnn/calibrated/per_image_scores.csv": "4a34910a3fc70e498de241a5cc9f07c85675a9dd90d137250c6f3a68f6563ae6",
+    "outputs/cnn/calibrated/search.csv": "4e8ba83325e5301ba77c0123ee1bbbbba5a522f739ec91090b13cdfb4f1d86c4",
+    "outputs/cnn/history.json": "f515d33bd0c9940de92a292b3f9a3c9887c1ea52da823f228f1fa60c0daf1ffd",
+    "outputs/cnn/training_summary.json": "53d6bab02bc3edec3950c18262f0d8015540fe9cd8f0394011cb5b0458c6198b",
+    "outputs/dct/val/metrics.json": "cb1022829a147c91baa0aa3b6220d91834c97ec82d684807df8d7bf9d82cabe3",
+    "outputs/dct/val/per_image_scores.csv": "23815efdd684cace10b6bca1cb55cddc3ae56490a84d5ab36a257c8f45c41db6",
+    "outputs/eda/image_statistics.csv": "37c6ecef8109773ae48aa2c33d3021299ef17f313e0b6f3ea2a47c03f444d930",
+    "outputs/eda/instance_statistics.csv": "f3cb9a057697e76983d319cde443b712052211fe67124a751598a4b9f8748b70",
+    "outputs/eda/summary.json": "138f421bc1d98666077221a1710d6c26b44ed917c7bb430a859b9e0030162ea2",
+    "outputs/orb/val/metrics.json": "3231943b8760fa97d856c48b41b1d0baec9390fe3d88c442d33f4bb589e43958",
+    "outputs/orb/val/per_image_scores.csv": "18c42b9339d92d4bef89a0b85636129d6da96407997230e6f6061eec801de22a",
+    "outputs/sift/val/metrics.json": "9795b33695edd808bc713dbc583501e2a407b918b791226702b45e45e66702ed",
+    "outputs/sift/val/per_image_scores.csv": "8d6b43cd3d92b95abc359a3b6302728ff598c50fef3afda89cc8a7fe5e490a0e",
+    "outputs/vit/calibrated/metrics.json": "9eca1b736a6326ae086060fb43de76c9c07933fefd4f2b6d97ae738ed223e7a9",
+    "outputs/vit/calibrated/per_image_scores.csv": "aca96b6f9267d9a9210c617edf4607036c33648c8a7eb9385ec81cf1bc8aa739",
+    "outputs/vit/calibrated/search.csv": "8531614cb3ef97d458da87052f264bb89e4507759e3d62506720255d539df28a",
+    "outputs/vit/history.json": "a0f7d0abbe650813cd231bfaa55265f2d71e4ff37ca85f0bcda9dd2a1745d996",
+    "outputs/vit/training_summary.json": "7d5ff1e9549cef5db19fbac2fa9041d4b7f7835c6d59ff5b8dfa74a061bc6d15",
+    "splits/split_metadata.json": "0f55c79cd527e7620ad775fd74da80d96ac6a2bf9f7683d187e65ba64af094c3"
+  }
+}

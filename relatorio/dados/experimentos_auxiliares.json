@@ -1,0 +1,101 @@
+{
+  "v1_validation": {
+    "S": 0.6087211388921392,
+    "n_images": 766,
+    "accuracy": 0.7558746736292428,
+    "precision": 0.8888888888888888,
+    "recall": 0.6228710462287105,
+    "F1_image": 0.7324749642346209,
+    "confusion_matrix_labels": [
+      "authentic",
+      "forged"
+    ],
+    "confusion_matrix": [
+      [
+        323,
+        32
+      ],
+      [
+        155,
+        256
+      ]
+    ],
+    "authentic_false_positive_rate": 0.09014084507042254,
+    "oF1_detected_forged": 0.5596890327788231,
+    "oF1_all_forged": 0.3486140934096804,
+    "authentic_baseline_S": 0.46344647519582244,
+    "fusion_seconds_mean": 0.03682755877314909,
+    "timing_note": "Fusion and RLE over cached evidence only; not end-to-end inference latency."
+  },
+  "v2_validation": {
+    "S": 0.5816578073657901,
+    "n_images": 766,
+    "accuracy": 0.6449086161879896,
+    "precision": 0.9212121212121213,
+    "recall": 0.36982968369829683,
+    "F1_image": 0.5277777777777778,
+    "confusion_matrix_labels": [
+      "authentic",
+      "forged"
+    ],
+    "confusion_matrix": [
+      [
+        342,
+        13
+      ],
+      [
+        259,
+        152
+      ]
+    ],
+    "authentic_false_positive_rate": 0.036619718309859155,
+    "oF1_detected_forged": 0.6812492134354949,
+    "oF1_all_forged": 0.25194618112456263,
+    "authentic_baseline_S": 0.46344647519582244
+  },
+  "v2_supplemental": {
+    "S": 0.22998381271269255,
+    "n_images": 44,
+    "accuracy": 0.8409090909090909,
+    "precision": 1.0,
+    "recall": 0.8409090909090909,
+    "F1_image": 0.9135802469135802,
+    "confusion_matrix_labels": [
+      "authentic",
+      "forged"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        37
+      ]
+    ],
+    "authentic_false_positive_rate": null,
+    "oF1_detected_forged": 0.2734942637664452,
+    "oF1_all_forged": 0.22998381271269255,
+    "authentic_baseline_S": 0.0,
+    "selection_allowed": false,
+    "training_allowed": false,
+    "diagnostic_only": true,
+    "variant": "classical"
+  },
+  "ssl_proxy": {
+    "purpose": "frozen_representation_proxy_only",
+    "n_cases": 64,
+    "input_size": 128,
+    "generic_top1": 0.8515625,
+    "adapted_top1": 0.90625,
+    "forgery_evaluation_performed": false,
+    "detector_integration_performed": false
+  },
+  "original_source_sha256": {
+    "outputs/pipeline_v1/calibration/hybrid_no_graph/metrics.json": "a655b940bec0f524d82a444bbae4ebed6c498bf076e8634e6980cc56719f70c2",
+    "outputs/pipeline_v2_db/calibration/classical/metrics.json": "a47dc8be3cb21b42ba93e39356d1d36edbf2a7810f80d699397e7558fc7e4a9a",
+    "outputs/pipeline_v2_db/diagnostics/supplemental/classical/metrics.json": "a8cb72c687a819b242ab45a919ec96f519c14011c379b7db53a210a00bfe470d",
+    "outputs/lejepa_proxy_retry1/proxy.json": "b2e941cadbebcf171580384b4a598d0e6c85853dd9b0e31654b6cf8adfd7e26f"
+  }
+}

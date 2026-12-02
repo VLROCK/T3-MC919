@@ -1,0 +1,14 @@
+\clearpage
+\appendix
+\section{Diagnósticos e variantes intermediárias}\label{anexo:diagnosticos}
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\input{tabelas/intermediarios}
+\captionof{table}{Experimentos auxiliares nas mesmas partições de desenvolvimento. Supplemental tem 44 forjadas e serve somente como diagnóstico de domínio. Não há escores Kaggle desses modelos.}\label{tab:intermediarios}
+\end{center}
+
+Um piloto autossupervisionado inspirado no LeJEPA~\cite{lejepa} adaptou um ResNet-18: a recuperação top-1 bidirecional entre vistas de 64 casos passou de 85,16\% para 90,63\%. Esse proxy não produz máscaras nem mede $S$; por isso, a adaptação não foi incorporada à submissão e não demonstra ganho em detecção.
+
+\figura{analise_exploratoria}{0.87}{Distribuições calculadas somente no treino: dimensões, razão de aspecto, área das instâncias e instâncias por imagem forjada. Duas instâncias desaparecem ao reduzir as máscaras para 512 pixels.}{fig:eda}
+
+\figura{blot_pareado}{0.93}{Caso 26121 do treino: referência autêntica e forjada, com GT em vermelho. Os trechos desconectados pertencem à mesma instância. A figura tem $1.192\times64$ pixels; ao preencher uma entrada quadrada de 512, restam aproximadamente 27 pixels úteis de altura. A referência pareada serve à inspeção e não está disponível ao detector de uma imagem isolada.}{fig:blot}

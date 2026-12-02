@@ -1,0 +1,139 @@
+\section{Introdução}
+
+A credibilidade de um resultado científico depende também da integridade das imagens que o sustentam. Entretanto, distinguir uma estrutura naturalmente repetida de uma região copiada exige analisar tanto a aparência quanto a relação espacial entre os pixels. Neste trabalho, investigamos a detecção de \textit{copy-move} no conjunto Recod.ai/LUC~\cite{kaggle}: decidir se uma figura é autêntica e, quando houver manipulação, localizar e separar as regiões duplicadas. Partimos de baselines clássicos e redes de segmentação e evoluímos para um pipeline que combina detecção de painéis, correspondência SIFT e verificação geométrica. A avaliação inclui validação interna, diagnósticos de domínio e uma submissão tardia no Kaggle.
+
+\section{Análise exploratória}
+\subsection{Dados e protocolo experimental}
+
+O conjunto principal contém 5.128 imagens, sendo 2.377 autênticas e 2.751 forjadas. A divisão estratificada utiliza semente 42 e mantém indivisíveis os grupos que compartilham \texttt{case\_id} ou hashes dos pixels RGB. As listas foram salvas em CSV. Não identificamos interseções desses grupos entre as partições, embora a ausência de metadados dos artigos impeça garantir independência por publicação.
+
+\tabelasplit
+
+As estatísticas exploratórias foram calculadas exclusivamente no treino. As larguras variam de 74 a 3.888 pixels e as alturas, de 64 a 3.888; a razão largura/altura vai de 0,124 a 18,625. As 1.929 imagens forjadas contêm 2.692 instâncias, com área mediana de apenas 1,14\% da figura. Além disso, 98,29\% das instâncias têm componentes desconectados: conectividade espacial e identidade da manipulação são, portanto, conceitos distintos. O Anexo~\ref{anexo:diagnosticos} apresenta as distribuições.
+
+\figura{diversidade_visual}{0.87}{Diversidade visual no treino: estruturas microscópicas, células coradas, bandas horizontais e verticais e macroscopia botânica. Os identificadores e classes são do dataset; as modalidades são inferidas visualmente, sem comprovação do protocolo ou artigo de origem.}{fig:diversidade}
+
+\clearpage
+\input{analise_visual}
+
+\section{Benchmark e baselines}
+
+ORB~\cite{orb} e SIFT~\cite{amerini} usam até 5.000 pontos, DBSCAN, RANSAC afim e máscaras por envoltórias convexas. O DCT~\cite{fridrich} compara blocos $16\times16$, passo 4 e 15 coeficientes AC, privilegiando translações. A CNN combina U-Net e ResNet-34~\cite{unet,resnet}; o ViT-S/16~\cite{vit,segmenter} projeta tokens em uma máscara interpolada. As redes usam pesos públicos, entrada 512, BCE+Dice e AdamW~\cite{adamw}, batch efetivo 16 e até 30 épocas. Reflexões, rotações de $90^\circ$ e pequenas variações fotométricas aumentam somente o treino.
+
+Na métrica oficial~\cite{metrica}, $S=N^{-1}\sum_k s_k$: autenticidade correta vale 1, discordância de classe vale 0 e forjada detectada recebe oF1. O casamento húngaro usa F1 de pixels, penalizando instâncias ausentes ou excedentes. Prever sempre autêntica obtém $355/766=0{,}4634$ na validação.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\input{tabelas/baselines_resumo}
+\captionof{table}{Baselines nas mesmas 766 imagens de validação. Acurácia, precisão, revocação, F1 e FP$_A$ estão em \%; FP$_A$ é a taxa de falsas acusações nas autênticas. oF1$_D$ considera somente as forjadas detectadas.}\label{tab:baselines}
+\end{center}
+
+O ViT liderou os baselines em $S$, com 73 falsos positivos, contra 15 do SIFT. CNN e ViT selecionaram limiar 0,7, área mínima de 0,1\% e máscara global entre 40 configurações na validação. Os treinos levaram 2h37 e 1h48 em uma L40S, respectivamente. O DCT ficou abaixo do baseline trivial.
+
+\clearpage
+\section{Pipeline}
+\subsection{Evolução e investigação da diferença entre local e Kaggle}
+
+O primeiro híbrido (V1) associava correspondências RootSIFT a uma máscara supervisionada com DINOv3~\cite{dinov3}, fundindo as evidências e agrupando as instâncias. Embora alcançasse $S=0{,}6087$ na validação, a submissão obteve 0,19079 no público e 0,13528 no privado. Essa diferença motivou duas investigações: verificar a reprodução da inferência e avaliar o comportamento em figuras compostas e máscaras pequenas.
+
+Na comparação de 32 imagens entre a referência local e o Kaggle, não houve mudança na decisão de autenticidade nem na quantidade de instâncias; a IoU média da união das máscaras foi 0,9987. As pequenas diferenças de pixels não explicaram a queda observada nesse lote. Também conferimos os pesos, a codificação RLE e a métrica oficial. Essa evidência reduziu a plausibilidade de um erro geral de transporte, sem comprovar a reprodução em todo o teste oculto.
+
+A V2 introduziu processamento em resolução nativa, propostas de painéis e exclusão de texto. Em seguida, estudamos máscaras de CNN, ViT e DINO e o efeito de um veto neural à evidência geométrica. O veto reduzia excessivamente a cobertura; retirar esse bloqueio ajudou, mas as redes continuaram localizando mal as figuras suplementares. Um novo treino com painéis também não resolveu essa limitação. Os resultados intermediários estão no Anexo~\ref{anexo:diagnosticos}.
+
+A V3 passou a priorizar SIFT, G2NN e RANSAC, com dois detectores YOLO próprios para delimitar conteúdo válido. A organização se inspira na solução de segundo lugar~\cite{shiba}, com implementação independente e orçamento menor. Porém, a busca com 48 vizinhos gerava candidatos excessivos: 739 das 766 imagens atingiam o limite de 32 mil pares, e apenas 20 forjadas eram detectadas. A V3.1 restringiu a busca a cinco vizinhos e revisou a seleção dos pares, recuperando cobertura com poucos falsos positivos.
+
+\begin{center}\small
+\input{tabelas/evolucao}
+\captionof{table}{Evolução em validação e nas 44 imagens forjadas do supplemental. Este último é diagnóstico e não participa da seleção automática. As versões intermediárias não têm pontuação Kaggle registrada.}\label{tab:evolucao}
+\end{center}
+
+\figura{pipeline_atual}{0.98}{Fluxo da V3.1. Os YOLOs delimitam conteúdo e texto; a fraude é localizada pelas correspondências geométricas. A ausência de uma máscara válida produz \texttt{authentic}.}{fig:pipeline}
+
+\clearpage
+\subsection{Arquitetura atual e treinamento dos detectores}
+
+\textbf{Regiões válidas.} Utilizamos YOLOv8s para painéis de conteúdo/gráficos e YOLOv8n para texto~\cite{yolo}. Gráficos e letras repetidas podem produzir correspondências convincentes sem constituir fraude, justificando sua exclusão. Quando nenhum painel é encontrado, a figura completa permanece disponível. Os detectores partem de pesos genéricos COCO e são ajustados exclusivamente com composições de imagens autênticas do treino, gráficos sintéticos e texto. As caixas de texto combinam rótulos fracos do DBNet com texto renderizado. Não utilizamos pesos de terceiros treinados na competição nem anotações humanas de modalidade.
+
+\textbf{Correspondência e geometria.} Extraímos descritores SIFT com baixo limiar de contraste, ampliando imagens pequenas para recuperar pontos em regiões de pouca textura. As coordenadas retornam à resolução original. A busca FLANN consulta cinco vizinhos; o G2NN aceita candidatos antes de um salto relativo de distância e depois descarta pares espacialmente próximos. Os pares são ordenados por qualidade e distribuídos por células espaciais. RANSAC~\cite{ransac} estima transformações de similaridade, incluindo hipóteses espelhadas, em buscas globais e locais. HDBSCAN~\cite{hdbscan} separa grupos espaciais, que são reajustados individualmente.
+
+\textbf{Máscaras e instâncias.} Unimos fragmentos com transformações compatíveis e, depois, hipóteses que compartilham regiões. As máscaras cobrem as duas extremidades dos pares por envoltórias convexas expandidas, com suporte geométrico simétrico pela transformação direta e inversa. Por fim, aplicamos a região válida, o filtro de área e a codificação RLE oficial. Esse agrupamento permite representar partes desconectadas na mesma instância, sem impor uma única máscara para toda a imagem.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule Configuração & Painéis & Texto\\\midrule
+Modelo / inicialização & YOLOv8s / COCO & YOLOv8n / COCO\\
+Imagens sintéticas (treino / val. interna) & 1.200 / 160 & 1.600 / 200\\
+Épocas executadas / limite & 18 / 20 & 15 / 15\\
+Resolução / batch & $640\times640$ / 8 & $640\times640$ / 8\\
+Otimizador / taxa inicial & AdamW / $10^{-3}$ & AdamW / $10^{-3}$\\
+Tempo do laço de treino & 264,3 s & 192,8 s\\\bottomrule
+\end{tabularx}
+\captionof{table}{Treinamento dos detectores próprios. A validação interna sintética mantém grupos-fonte separados e não mede, por si só, a qualidade dos painéis científicos reais.}\label{tab:treino_yolo}
+\end{center}
+
+Os treinos usam decaimento $5\times10^{-4}$, paciência 5, \textit{mosaic} 0,2, translação 0,05 e escala 0,2. As reflexões horizontais são aplicadas aos painéis, preservando a orientação do texto; rotação e \textit{mixup} ficam desativados. Os modelos são compactos para respeitar o cluster compartilhado: uma RTX A5000, quatro CPUs e 16 GiB por job, em sequência. A V3.1 reutiliza esses pesos, sem novo treinamento. A versão final também não utiliza o segmentador DINO, CNN ou ViT como veto às correspondências.
+
+\clearpage
+\subsection{Ajustes, parâmetros e análise de erros}
+
+A Tabela~\ref{tab:parametros} resume os parâmetros da variante final \texttt{selective}. A literatura fundamenta as famílias de métodos; os limites são escolhas de implementação e custo, avaliadas na validação. O baixo contraste SIFT amplia a cobertura, enquanto o suporte geométrico e os limiares de área controlam correspondências espúrias.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule Bloco & Parâmetros da V3.1\\\midrule
+YOLO em inferência & Confiança: painel 0,25; gráfico 0,60; texto 0,30. Texto em 640 e 1.280 pixels.\\
+SIFT & Contraste 0,001; até 24 mil pontos; ampliação até $4\times$ se maior lado $<1.024$; teto de 4.096 pixels / 12 MP.\\
+FLANN / G2NN & 5 vizinhos; 4 árvores; 96 verificações; $\alpha=0{,}7$; até 32 mil pares; grade espacial $8\times8$.\\
+RANSAC & Resíduo 2 pixels; 3.000 iterações; confiança 0,995; razão mínima de inliers 0,20; escala entre 0,25 e 4.\\
+Busca e suporte & Até 3 ajustes globais e 20 buscas locais; 12 inliers, ou 8/30 para proxies de faixa cinza/textura repetitiva.\\
+Agrupamento / saída & HDBSCAN: grupo mínimo 4; fusão por transformação/distância e IoMin 0,30; área mínima 16 pixels; até 32 instâncias.\\\bottomrule
+\end{tabularx}
+\captionof{table}{Configuração congelada. Os proxies são heurísticas visuais, não classificadores de modalidade biológica.}\label{tab:parametros}
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\input{tabelas/ablacoes_v31}
+\captionof{table}{Quatro variações fixas na validação. A melhor foi escolhida por $S$. A variante mais permissiva relaxa o suporte global e verifica a razão local; as demais preservam razão mínima 0,20.}\label{tab:ablacoes}
+\end{center}
+
+Apenas reduzir os vizinhos já alcançou 0,7412; a vantagem adicional de \texttt{selective} foi pequena e incerta. Relaxar o suporte aumentou os falsos positivos de 1 para 17. Sem fusão, as decisões de classe foram idênticas, mas as máscaras passaram de 345 para 1.770 e o escore caiu: organizar as instâncias é determinante. A validação foi reutilizada em várias decisões, de modo que o melhor valor pode ser otimista.
+
+\figura{acertos_erros_v31}{0.97}{À esquerda, referência e predição da V3.1 no supplemental 13977 ($s=0{,}8427$; duas instâncias). À direita, falso positivo na autêntica 20097 da validação: textura semelhante produziu máscaras sem fraude anotada. Cores indicam instâncias; vermelho indica a falsa acusação.}{fig:erros}
+
+Persistem 136 forjadas perdidas na validação. Para regiões de 0,1--1\% da imagem, a revocação foi 43,9\%, contra 95,1\% acima de 10\%. No supplemental, quatro das 31 detecções não sobrepuseram a anotação. Em custo, extração e matching das três políticas levaram 29m26 na validação (5,5 vezes menos que a V3, excluindo YOLO e máscaras). O pacote completo processou 32 imagens em 87,8 s numa RTX A5000, incluindo inicialização; essa amostra não estima o tempo total do teste oculto.
+
+\clearpage
+\section{Resultados e conclusão}
+\subsection{Resultados locais e limites do protocolo}
+
+A V3.1 alcançou $S=0{,}7428$ na validação, com acurácia de 82,11\%, precisão de 99,64\%, revocação de 66,91\% e F1 de imagem de 80,06\%. O oF1 nas forjadas detectadas foi 0,7818; incluindo todas as forjadas e atribuindo zero às perdidas, caiu para 0,5231. A matriz abaixo explicita esse compromisso entre poucas falsas acusações e fraudes ainda não recuperadas.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule Classe verdadeira & Predita autêntica & Predita forjada\\\midrule
+Autêntica & 354 & 1\\
+Forjada & 136 & 275\\\bottomrule
+\end{tabular}
+\captionof{table}{Matriz de confusão da V3.1 nas 766 imagens de validação.}\label{tab:matriz_final}
+\end{center}
+
+O teste local reservado (768 imagens) não foi executado; faltam, portanto, as métricas do pipeline nessa partição. Seu baseline sempre autêntico seria $357/768=0{,}4648$, pela composição do CSV. Validação e supplemental não substituem essa avaliação independente.
+
+\subsection{Submissão no Kaggle}
+
+O pacote exportado preserva a seleção \texttt{selective} e os hashes dos dois detectores, com dependências offline e leitura dos IDs em cada execução. A versão submetida está no \href{https://www.kaggle.com/code/laika78/notebook6e2f88cefc?scriptVersionId=376878143}{notebook do grupo, versão 376878143}. A captura fornecida registra os escores da Tabela~\ref{tab:kaggle}; não há retreinamento com treino e validação unidos.
+
+\begin{center}\small
+\input{tabelas/kaggle}
+\captionof{table}{Resultados externos das duas submissões e referências do enunciado (ref.). Os valores locais são de validação, não de teste.}\label{tab:kaggle}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.60\linewidth]{imagens/kaggle_resultado.png}
+\captionof{figure}{Captura da submissão final: privado 0,33710 e público 0,34710.}\label{fig:kaggle}
+\end{center}
+
+O ganho privado sobre a V1 foi de 0,20182, superando em 0,03310 o baseline Kaggle de 0,304 citado no enunciado. Ainda há distância para 0,551, referência do primeiro lugar. A colocação equivalente não pôde ser verificada na classificação final; a captura comprova a pontuação, sem informar a posição. A proximidade entre público e privado (diferença de 0,01000) acompanha a melhora externa, mas permanece uma queda importante em relação à validação local.
+
+\subsection{Conclusão}
+
+O resultado foi satisfatório como evolução do protótipo: a seleção de correspondências e a organização das instâncias produziram ganho externo maior que as tentativas de aumentar a complexidade neural. A paridade investigada não explicou a discrepância inicial; mudança de distribuição, cobertura de figuras compostas e ajuste repetido à validação permanecem explicações plausíveis, sem isolamento causal. As principais limitações são as cópias pequenas e múltiplas, os rótulos fracos de painéis e a ausência de avaliação no teste local reservado.

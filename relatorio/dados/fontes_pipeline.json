@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "results\\matching_v31\\reports\\summary.csv": "e1dc8a3be061eac1029e005118625efa4a8b03229b4266deae7ac74468abf73d",
+    "results\\matching_v31\\reports\\selected.json": "8980760c2af3c86032cb051cf2241899525910601cd5672962b5968facf9d479",
+    "results\\matching_v31\\review\\confusion_matrices.csv": "9ff2fd84c1403509da19664de29af51ae035da33b0f458df0f8f313c98f55d90",
+    "results\\mask_study_v1\\parity_audit\\summary.json": "89cf3298a0a5cdf27a82e6cc4bdb73750b3b077b91df72f5acc27ef25a146bb7",
+    "results\\mask_study_v1\\review\\representative_comparison.csv": "11883f267e021e350588aa0db2b316ad87ed5870fe7fd51664b02473312eab50",
+    "results\\matching_v3\\reports\\summary.csv": "72c0c82655c538c5ff157e10a9b75e6847145de8c600f1c2ed09cfc70699ef2f",
+    "relatorio\\dados\\metricas_consolidadas.csv": "e6fed368c44328c6f7aed55d3d1e62cdf48c639b533eb0dc2664bca143d99fd0",
+    "relatorio\\dados\\submissao_final.json": "f68cdd0572d451d293ed3eff07acfcacc49d461e3e8160d954952d7e691d89de",
+    "relatorio\\dados\\experimentos_auxiliares.json": "d39f9bce6c406fdf84097f139035c45ff1758515d2c5d02dfcdae784a63818d6"
+  },
+  "new_inference": false,
+  "local_test_evaluated": false
+}

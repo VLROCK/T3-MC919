@@ -1,0 +1,3 @@
+*.tex text eol=lf
+dados/*.json text eol=lf
+dados/*.csv text eol=lf

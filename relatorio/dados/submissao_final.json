@@ -1,0 +1,52 @@
+{
+  "public_score": 0.3471,
+  "private_score": 0.3371,
+  "reported_by": "user-provided Kaggle screenshot",
+  "notebook_url": "https://www.kaggle.com/code/laika78/notebook6e2f88cefc?scriptVersionId=376878143",
+  "equivalent_final_rank": null,
+  "rank_status": "not verified; screenshot includes scores only",
+  "screenshot_sha256": "48a4fe6342ae7a3eae3c0b24525cf6fc128c8a3b1cf89be8692468c87163c671",
+  "selection_sha256": "8980760c2af3c86032cb051cf2241899525910601cd5672962b5968facf9d479",
+  "variant": "selective",
+  "validation_S": 0.7428221282880868,
+  "model_sha256": {
+    "panel": "b41094d243d7090d5dbf25b91eaa5ce7e91dc0b56ee5ff10db84b222b1cdd611",
+    "text": "c89aa8a98aa73c7ea835edaec62770ad3c2f136b0a24ed6c89bf369624f31cea",
+    "train_manifest": "659932dd506677b831934699277671d78356807100e2a2b8121f6892bee0717a"
+  },
+  "cluster_profile": {
+    "kind": "matching_v31_inference",
+    "selected_variant": "selective",
+    "n_images": 32,
+    "label_free_inference": true,
+    "evaluation_performed": false,
+    "id_order": "sample_submission",
+    "bundle_sha256": "85a4eebe241430f2144d459886fd0a8b0955b87a3dea1bee8fd322e2fefc94e0",
+    "source_selection_sha256": "8980760c2af3c86032cb051cf2241899525910601cd5672962b5968facf9d479",
+    "model_sha256": {
+      "panel": "b41094d243d7090d5dbf25b91eaa5ce7e91dc0b56ee5ff10db84b222b1cdd611",
+      "text": "c89aa8a98aa73c7ea835edaec62770ad3c2f136b0a24ed6c89bf369624f31cea",
+      "train_manifest": "659932dd506677b831934699277671d78356807100e2a2b8121f6892bee0717a"
+    },
+    "sample_submission_sha256": "827319e20ba83861c5a6d207085838b4d2eaebfe3954160ff9f7e34271f1e336",
+    "submission_sha256": "f481e47b17e51debbc3ad9d56ab080f4e2406a8a7b4447f705ee7551cc3aba3c",
+    "seconds": 87.7643170133233,
+    "environment": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "opencv-python-headless": "4.14.0.94",
+      "opencv-python": null,
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "ultralytics": "8.3.231",
+      "cv2": "4.14.0",
+      "python": "3.13.18"
+    },
+    "gpu": "NVIDIA RTX A5000",
+    "n_predicted_forged": 12
+  },
+  "cluster_vs_saved_exact_rle_rows": 32,
+  "test_local_evaluated": false,
+  "protocol_note": "Local model results are validation; no hidden labels or new inference used."
+}

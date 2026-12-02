@@ -1,0 +1,44 @@
+\usepackage[T1]{fontenc}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage[brazilian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=22mm,right=22mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black,
+  pdftitle={Detecção de fraudes em imagens científicas},
+  pdfauthor={Lucas Souza Guimarães; Victor Luigi Roquetto; Bruno Medeiros Saback; Lucas Valadares Lima},
+  pdfsubject={MC919 - Trabalho 3 - Pipeline final e submissão Kaggle}}
+\captionsetup{font=small,labelfont=bf,skip=5pt,hypcap=false}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{9pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\emergencystretch=1.5em
+\newcommand{\metrica}{\ensuremath{S}}
+\newcommand{\figura}[4]{%
+  \begin{center}
+  \includegraphics[width=#2\linewidth]{imagens/#1.pdf}
+  \captionof{figure}{#3}\label{#4}
+  \end{center}}
+\newcommand{\tabelasplit}{%
+  \begin{center}\small
+  \input{tabelas/particoes}
+  \captionof{table}{Divisão do conjunto de treinamento disponibilizado pela competição. Os grupos são indivisíveis, o que explica o desvio em relação a 70/15/15.}\label{tab:split}
+  \end{center}}
+\newcommand{\tabelaresultados}{%
+  \begin{center}\small\setlength{\tabcolsep}{4.5pt}
+  \input{tabelas/resultados}
+  \captionof{table}{Resultados nas 766 imagens de validação. Acurácia, precisão, revocação, F1 de imagem e FP$_A$ estão em porcentagem. $S$, oF1$_D$ e oF1$_F$ estão entre 0 e 1. FP$_A$ é a taxa de falsos positivos entre as autênticas; oF1$_D$ considera apenas as forjadas detectadas; oF1$_F$ considera todas as forjadas, com zero para as não detectadas. CNN e ViT incluem a calibração na própria validação.}\label{tab:resultados}
+  \end{center}}

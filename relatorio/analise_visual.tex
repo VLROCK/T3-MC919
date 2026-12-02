@@ -1,0 +1,7 @@
+\subsection{Leitura visual e implicações para a localização}
+
+Inspecionamos 72 imagens do treino, incluindo 48 sorteadas com semente 2026. Células e grãos semelhantes em autênticas mostram que repetição não implica fraude. Bandas estreitas e fundos escuros também dificultam um pré-processamento único; as modalidades são inferidas visualmente.
+
+\figura{duplicacoes_anotadas}{0.80}{Forjadas do treino, máscaras de referência e detalhes de componentes associados. Cada cor é uma instância; C1/C2 não atribuem direção à cópia. Os recortes são ampliados em escalas distintas.}{fig:duplicacoes}
+
+O caso 12150 contém cinco instâncias; o 12557 reúne grãos naturalmente parecidos e cópias anotadas. Algumas instâncias mínimas desaparecem ao reduzir para 512 pixels, motivando preservar resolução e associar componentes desconectados. O Anexo~\ref{anexo:diagnosticos} inclui um exemplo de bandas.
