@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "signature": "e35e4f7ea466890693b4e0586add3f51782c29f916b0ba01178e3e637bd5160a",
+  "n_images": 32,
+  "n_conditions": 10,
+  "GT_geometry": "original, unchanged for every condition",
+  "summary_sha256": "1a38daa576252c2d5704742d6441751971718afc06c19e42eb00446ab64b79b8",
+  "per_image_sha256": "ea26a54ade8480ca1dbbe93545bdea2695141f94ca563aec5433bf0fc723fb69",
+  "bootstrap_note": "paired case-group bootstrap, descriptive validation intervals; no tuning",
+  "timing_scope": "pipeline + official RLE; excludes image I/O, corruption creation and GT scoring",
+  "local_test_evaluated": false,
+  "training_performed": false
+}

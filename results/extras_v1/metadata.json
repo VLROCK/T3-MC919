@@ -1,0 +1,94 @@
+{
+  "signature": {
+    "schema": 1,
+    "config": {
+      "version": 1,
+      "seed": 2026,
+      "samples": 32,
+      "maps": 8,
+      "bootstrap_draws": 2000,
+      "jpeg_qualities": [
+        90,
+        70,
+        50
+      ],
+      "resize_scales": [
+        0.75,
+        0.5,
+        0.25
+      ],
+      "noise_sigmas": [
+        5,
+        10,
+        20
+      ],
+      "yolo_map_size": 640
+    },
+    "manifest_sha256": "4676a37c386efd462bb01748c348d4aaeacc1d9fb98b43eebc8efd208158d88d",
+    "subset_ids": [
+      "train:authentic:32170",
+      "train:authentic:24012",
+      "train:authentic:37448",
+      "train:authentic:9977",
+      "train:authentic:58293",
+      "train:authentic:59214",
+      "train:authentic:7698",
+      "train:authentic:34873",
+      "train:authentic:53382",
+      "train:authentic:34908",
+      "train:authentic:7771",
+      "train:authentic:14664",
+      "train:authentic:16703",
+      "train:authentic:17052",
+      "train:authentic:59651",
+      "train:authentic:23251",
+      "train:forged:42268",
+      "train:forged:13510",
+      "train:forged:57398",
+      "train:forged:4957",
+      "train:forged:13742",
+      "train:forged:30503",
+      "train:forged:38409",
+      "train:forged:28878",
+      "train:forged:20816",
+      "train:forged:26370",
+      "train:forged:64084",
+      "train:forged:46175",
+      "train:forged:9977",
+      "train:forged:26286",
+      "train:forged:7320",
+      "train:forged:21851"
+    ],
+    "package_sha256": "5e624d4c5fadc1dd6d213bac745e92fdb2eff81a682a15be0e656a6ad30604a2",
+    "source_selection_sha256": "8980760c2af3c86032cb051cf2241899525910601cd5672962b5968facf9d479",
+    "models": {
+      "panel": "b41094d243d7090d5dbf25b91eaa5ce7e91dc0b56ee5ff10db84b222b1cdd611",
+      "text": "c89aa8a98aa73c7ea835edaec62770ad3c2f136b0a24ed6c89bf369624f31cea",
+      "train_manifest": "659932dd506677b831934699277671d78356807100e2a2b8121f6892bee0717a"
+    },
+    "cnn_checkpoint_sha256": "dd8f98122e5b0602465decb8a51c23ab863532e9fe38fd1d06b09b466e717746",
+    "environment": {
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "opencv-python-headless": "4.14.0.94",
+      "opencv-python": null,
+      "torch": "2.11.0+cu128",
+      "torchvision": "0.26.0+cu128",
+      "ultralytics": "8.3.231",
+      "cv2": "4.14.0",
+      "python": "3.13.18"
+    },
+    "device": "NVIDIA RTX A5000",
+    "threads": 4,
+    "implementation": {
+      "scripts/run_extras.py": "d2b02b1a77d1c85b5ff5993793a4907455ff4bbbb2290bbcd457c7347939edbc",
+      "src/forgery/explainability_extras.py": "6d38e15c6bf5f49ae860905a37cb6ffd1416c8b09e3ff8970031bee3d38ef1e3",
+      "src/forgery/extras_protocol.py": "f76dd6f16e7db42edc0bbbc71f95d6bf45b19a319b6a9dc77a737adf7efea0aa",
+      "src/forgery/extras_runtime.py": "95bfde52e6c5eb042dc231907da70f6a788882a3595876683c67a16b10eefacc",
+      "src/forgery/extras_figures.py": "3310bfdb9d1d23643f49390746ea53f350c8664a116e66819a5f905c21a7cb86"
+    },
+    "protocol": "fixed balanced validation subset, fixed severities, native H/W preserved, no tuning"
+  },
+  "complete": true
+}

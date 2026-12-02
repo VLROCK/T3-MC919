@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "requested_mode": "all",
+  "signature": "e35e4f7ea466890693b4e0586add3f51782c29f916b0ba01178e3e637bd5160a",
+  "seconds": 1959.767834506929,
+  "stages": [
+    "maps",
+    "robustness"
+  ],
+  "training_performed": false,
+  "local_test_evaluated": false,
+  "note": "Exploratory validation extras; not independent test/leaderboard scores."
+}

@@ -1,0 +1,9 @@
+image_id,label,figure,n_final_instances,cnn_gradcam_included
+train:authentic:16703,0,00_16703.png,0,True
+train:authentic:37448,0,01_37448.png,0,True
+train:authentic:59651,0,02_59651.png,0,True
+train:authentic:24012,0,03_24012.png,0,True
+train:forged:26286,1,04_26286.png,2,True
+train:forged:30503,1,05_30503.png,2,True
+train:forged:57398,1,06_57398.png,1,True
+train:forged:28878,1,07_28878.png,0,True

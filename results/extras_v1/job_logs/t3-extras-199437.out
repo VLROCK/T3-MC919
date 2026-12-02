@@ -1,0 +1,103 @@
+Python 3.13.18
+Fixed validation subset: 32 images, 10 conditions = 320 robustness predictions.
+Maps: 8; optional CNN Grad-CAM: /home/victor.roquetto/T3-MC919/outputs/cnn/best.pt. No training or test evaluation.
+Matplotlib is building the font cache; this may take a moment.
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/victor.roquetto/T3-MC919/outputs/extras_v1/runtime/ultralytics/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+Extras predictions: train:authentic:16703 (1 conditions cached)
+Extras predictions: train:authentic:37448 (1 conditions cached)
+Extras predictions: train:authentic:59651 (1 conditions cached)
+Extras predictions: train:authentic:24012 (1 conditions cached)
+Extras predictions: train:forged:26286 (1 conditions cached)
+Extras predictions: train:forged:30503 (1 conditions cached)
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+Extras predictions: train:forged:57398 (1 conditions cached)
+Extras predictions: train:forged:28878 (1 conditions cached)
+Activation maps: 1/8
+Activation maps: 2/8
+Activation maps: 3/8
+Activation maps: 4/8
+Activation maps: 5/8
+Activation maps: 6/8
+Activation maps: 7/8
+Activation maps: 8/8
+Extras predictions: train:authentic:32170 (10 conditions cached)
+Extras predictions: train:authentic:24012 (10 conditions cached)
+Extras predictions: train:authentic:37448 (10 conditions cached)
+Extras predictions: train:authentic:9977 (10 conditions cached)
+Extras predictions: train:authentic:58293 (10 conditions cached)
+Extras predictions: train:authentic:59214 (10 conditions cached)
+Extras predictions: train:authentic:7698 (10 conditions cached)
+Extras predictions: train:authentic:34873 (10 conditions cached)
+Extras predictions: train:authentic:53382 (10 conditions cached)
+Extras predictions: train:authentic:34908 (10 conditions cached)
+Extras predictions: train:authentic:7771 (10 conditions cached)
+Extras predictions: train:authentic:14664 (10 conditions cached)
+Extras predictions: train:authentic:16703 (10 conditions cached)
+Extras predictions: train:authentic:17052 (10 conditions cached)
+Extras predictions: train:authentic:59651 (10 conditions cached)
+Extras predictions: train:authentic:23251 (10 conditions cached)
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+Extras predictions: train:forged:42268 (10 conditions cached)
+Extras predictions: train:forged:13510 (10 conditions cached)
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+Extras predictions: train:forged:57398 (10 conditions cached)
+Extras predictions: train:forged:4957 (10 conditions cached)
+Extras predictions: train:forged:13742 (10 conditions cached)
+Extras predictions: train:forged:30503 (10 conditions cached)
+Extras predictions: train:forged:38409 (10 conditions cached)
+Extras predictions: train:forged:28878 (10 conditions cached)
+Extras predictions: train:forged:20816 (10 conditions cached)
+Extras predictions: train:forged:26370 (10 conditions cached)
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+/home/victor.roquetto/T3-MC919/.venv/lib/python3.13/site-packages/sklearn/cluster/_hdbscan/hdbscan.py:722: FutureWarning: The default value of `copy` will change from False to True in 1.10. Explicitly set a value for `copy` to silence this warning.
+  warn(
+Extras predictions: train:forged:64084 (10 conditions cached)
+Extras predictions: train:forged:46175 (10 conditions cached)
+Extras predictions: train:forged:9977 (10 conditions cached)
+Extras predictions: train:forged:26286 (10 conditions cached)
+Extras predictions: train:forged:7320 (10 conditions cached)
+Extras predictions: train:forged:21851 (10 conditions cached)
+       name        S   delta_S  recall  authentic_false_positive_rate
+      clean 0.765316  0.000000  0.6250                         0.0000
+   jpeg_q90 0.672272 -0.093044  0.5000                         0.0000
+   jpeg_q70 0.581726 -0.183590  0.3750                         0.0000
+   jpeg_q50 0.573401 -0.191915  0.2500                         0.0000
+resize_0p75 0.705886 -0.059430  0.6250                         0.0000
+ resize_0p5 0.650828 -0.114487  0.4375                         0.0000
+resize_0p25 0.500016 -0.265300  0.1250                         0.0625
+   noise_s5 0.629949 -0.135367  0.4375                         0.0000
+  noise_s10 0.550272 -0.215043  0.1875                         0.0000
+  noise_s20 0.522859 -0.242457  0.0625                         0.0000
+Extras complete: /home/victor.roquetto/T3-MC919/outputs/extras_v1. Collect with scripts/collect_extras.py.

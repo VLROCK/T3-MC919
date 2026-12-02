@@ -1,0 +1,49 @@
+{
+  "image_id": "train:authentic:16703",
+  "signature": "e35e4f7ea466890693b4e0586add3f51782c29f916b0ba01178e3e637bd5160a",
+  "maps": {
+    "painéis": {
+      "method": "Eigen-CAM",
+      "layer": "model.9 (SPPF)",
+      "feature_shape": [
+        512,
+        20,
+        20
+      ],
+      "network_input_shape": [
+        640,
+        640
+      ],
+      "class_specific": false,
+      "scope": "learned layout/text features, not a forgery probability",
+      "normalization": "per-image [0,1]; PCA sign aligned to mean activation"
+    },
+    "texto": {
+      "method": "Eigen-CAM",
+      "layer": "model.9 (SPPF)",
+      "feature_shape": [
+        256,
+        20,
+        20
+      ],
+      "network_input_shape": [
+        640,
+        640
+      ],
+      "class_specific": false,
+      "scope": "learned layout/text features, not a forgery probability",
+      "normalization": "per-image [0,1]; PCA sign aligned to mean activation"
+    },
+    "cnn_baseline": {
+      "method": "Grad-CAM",
+      "target": "top_1_percent_valid_logits",
+      "target_pixels": 2622,
+      "GT_used_for_target": false,
+      "layer": "encoder.layer4[-1]",
+      "scope": "CNN segmentation baseline; not the final V3.1 pipeline"
+    }
+  },
+  "GT_used_for_target": false,
+  "training_performed": false,
+  "note": "YOLO maps describe layout features, not forgery classes; scales are normalized per image."
+}
