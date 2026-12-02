@@ -1,0 +1,75 @@
+# V4 independente; nenhum arquivo ou artefato V3/V3.1 é reescrito.
+version: 4
+seed: 2026
+data:
+  max_source_panels: 8
+  crop_side: 768
+  synthetic_blots: 1600
+  inner_val_fraction: 0.10
+detectors:
+  model: yolov8s.pt
+  image_size: 960
+  panel_train_images: 4000
+  panel_val_images: 500
+  lane_train_images: 4000
+  lane_val_images: 500
+  epochs: 40
+  batch: 8
+  workers: 2
+  patience: 8
+  learning_rate: 0.001
+  weight_decay: 0.0005
+  confidence: 0.30
+  graph_confidence: 0.75
+  lane_confidence: 0.35
+  max_panels: 32
+  max_lanes_per_panel: 24
+embedding:
+  backbone: resnet34
+  size: 224
+  dimension: 256
+  epochs: 50
+  steps_per_epoch: 200
+  batch: 32
+  workers: 2
+  temperature: 0.08
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  jpeg_quality: [50, 100]
+  min_resolution: 0.25
+  max_noise_sigma: 20
+  max_validation_crops: 512
+retrieval:
+  max_regions: 128
+  max_pairs: 64
+  topk: 6
+  minimum_similarity: 0.55
+  lane_similarity: 0.80
+  tile_overlap: 0.25
+  max_tiles_per_panel: 9
+  minimum_crop_side: 24
+pair_matching:
+  max_features: 2048
+  feature_side: 1024
+  mirror: true
+  min_inliers_visual: 12
+  min_inliers_blot: 6
+  min_inlier_ratio: 0.25
+  ransac_threshold: 2.0
+  lane_dense_similarity: 0.96
+  lane_dense_correlation: 0.90
+refinement:
+  window: 9
+  correlation: 0.65
+  minimum_std: 2.0
+  growth_pixels: 12
+  minimum_retained_fraction: 0.20
+  max_roi_pixels: 4000000
+  allow_blot_inversion: true
+  min_area_pixels: 16
+runtime:
+  threads: 4
+  training_budget_hours: 7.5
+  inference_budget_hours: 11.5
+  robustness_samples: 64
+  bootstrap_draws: 2000

@@ -170,3 +170,18 @@ um treino CNN e recuperação de pares com LeJEPA, consulte
 Os dois extras (mapas de ativação e robustez a JPEG, reamostragem e ruído) usam
 o pacote congelado da V3.1, sem retreinamento: `bash slurm/submit_extras.sh`.
 Veja [docs/extras.md](docs/extras.md) para protocolo, orçamento e coleta dos resultados.
+
+## Pipeline V4
+
+A V4 acrescenta painéis por modalidade, detecção de faixas de western blot,
+embeddings autossupervisionados por domínio, SIFT/ALIKED + LightGlue e
+refinamento das máscaras alinhadas. A V3.1 permanece preservada como controle.
+Sem caixas manuais adicionais, os detectores usam alvos fracos/sintéticos;
+a revisão dos recortes é opcional e os embeddings não dependem desses rótulos
+para formar os pares positivos. A rodada completa usa uma GPU por vez.
+
+No cluster: `bash scripts/setup_v4.sh` e depois
+`PARTITION=a5000 ACCOUNT=recod bash slurm/submit_v4.sh`.
+Os relatórios são coletados em `results/pipeline_v4/`. Consulte
+[docs/pipeline_v4.md](docs/pipeline_v4.md) para configuração, retomada,
+ablações, robustez, exportação e avaliação separada do teste reservado.
