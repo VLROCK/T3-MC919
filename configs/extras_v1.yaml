@@ -1,0 +1,9 @@
+version: 1
+seed: 2026
+samples: 64
+maps: 8
+bootstrap_draws: 2000
+jpeg_qualities: [90, 70, 50]
+resize_scales: [0.75, 0.50, 0.25]
+noise_sigmas: [5, 10, 20]
+yolo_map_size: 640

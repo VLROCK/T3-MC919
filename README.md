@@ -166,3 +166,7 @@ somente em CPU: `bash slurm/submit_v31.sh`. Veja
 Para os experimentos de paridade, máscara global versus painéis, veto neural,
 um treino CNN e recuperação de pares com LeJEPA, consulte
 [docs/mask_investigation.md](docs/mask_investigation.md).
+
+Os dois extras (mapas de ativação e robustez a JPEG, reamostragem e ruído) usam
+o pacote congelado da V3.1, sem retreinamento: `bash slurm/submit_extras.sh`.
+Veja [docs/extras.md](docs/extras.md) para protocolo, orçamento e coleta dos resultados.
