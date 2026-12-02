@@ -57,6 +57,6 @@ O teste local reservado de 768 imagens **não foi executado**. Sua composição 
 O notebook da submissão final é:
 https://www.kaggle.com/code/laika78/notebook6e2f88cefc?scriptVersionId=376878143
 
-A posição equivalente no ranking final não foi verificada. Os valores de 0,304 para o baseline Kaggle e 0,551 para o primeiro colocado são referências do enunciado; não foram obtidos por submissões adicionais do grupo. O tempo de 87,8 s é do pacote em 32 imagens no cluster, incluindo inicialização, e não do teste oculto completo.
+A pontuação privada corresponderia ao **6º lugar na classificação final**, conforme informação fornecida pelo grupo. Os valores de 0,304 para o baseline Kaggle e 0,551 para o primeiro colocado são referências do enunciado; não foram obtidos por submissões adicionais do grupo. O tempo de 87,8 s é do pacote em 32 imagens no cluster, incluindo inicialização, e não do teste oculto completo.
 
 Os exemplos exploratórios usam GT; a figura de análise de erros distingue GT, predição e falsa acusação. Componentes desconectados podem pertencer à mesma instância. Modalidades e causas da diferença de domínio são interpretações, não metadados certificados ou conclusões causais.

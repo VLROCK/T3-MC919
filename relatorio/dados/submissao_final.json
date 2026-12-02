@@ -3,8 +3,8 @@
   "private_score": 0.3371,
   "reported_by": "user-provided Kaggle screenshot",
   "notebook_url": "https://www.kaggle.com/code/laika78/notebook6e2f88cefc?scriptVersionId=376878143",
-  "equivalent_final_rank": null,
-  "rank_status": "not verified; screenshot includes scores only",
+  "equivalent_final_rank": 6,
+  "rank_status": "equivalent final rank reported by the group",
   "screenshot_sha256": "48a4fe6342ae7a3eae3c0b24525cf6fc128c8a3b1cf89be8692468c87163c671",
   "selection_sha256": "8980760c2af3c86032cb051cf2241899525910601cd5672962b5968facf9d479",
   "variant": "selective",
@@ -48,5 +48,6 @@
   },
   "cluster_vs_saved_exact_rle_rows": 32,
   "test_local_evaluated": false,
-  "protocol_note": "Local model results are validation; no hidden labels or new inference used."
+  "protocol_note": "Local model results are validation; no hidden labels or new inference used.",
+  "rank_source": "user confirmation on 2026-12-01; late-submission score equivalence"
 }
