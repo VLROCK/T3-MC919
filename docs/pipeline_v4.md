@@ -141,6 +141,64 @@ retoma checkpoints SSL/YOLO e recupera as predições já seladas. Não execute 
 cadeias simultâneas sobre a mesma pasta. Mudanças de configuração/código exigem
 novos `V4_OUT` e `V4_REPORTS`.
 
+### Correção de gravação compartilhada — 3 de dezembro
+
+Dois jobs no `dl-06` falharam ao fechar um JPEG, com `Errno 5`, embora um
+teste isolado de escrita tenha passado. Há espaço/inodes globais disponíveis;
+isso não identifica a causa nem comprova que o NFS esteja saudável sob carga.
+
+A preparação agora codifica o JPEG em memória, escreve em um arquivo temporário
+novo no mesmo diretório, chama `fsync`, confere os bytes por releitura e publica
+com `os.replace`. JPEGs, rótulos YOLO, CSV, YAML e metadados recebem essa proteção.
+Arquivos idênticos são reutilizados. Erros transitórios de I/O recebem no máximo
+três tentativas; quota, espaço e permissão interrompem imediatamente. Nenhuma
+imagem é descartada para contornar erro. O log `V4_STORAGE` identifica nó,
+operação, arquivo e imagem-fonte. As definições de amostragem, modelos e JPEG
+permanecem iguais; rótulos de texto usam LF explícito, como no cluster Linux.
+
+Essa mudança protege os artefatos gerados, mas não repara o servidor NFS.
+Como as fontes mudaram, a nova rodada deve usar outras pastas, preservando as
+tentativas anteriores. Sem jobs V4 antigos ativos, execute:
+
+```bash
+cd ~/T3-MC919
+git pull --ff-only
+source .venv/bin/activate
+
+srun --account=recod --partition=a5000 --nodelist=dl-06 \
+  --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=1G --time=00:10:00 \
+  .venv/bin/python scripts/check_v4_storage.py \
+  --directory "$PWD/outputs/pipeline_v4_iofix/data/crops/train" --files 200 && \
+V4_OUT="$PWD/outputs/pipeline_v4_iofix" \
+V4_REPORTS="$PWD/results/pipeline_v4_iofix" \
+PARTITION=a5000 ACCOUNT=recod bash slurm/submit_v4.sh
+```
+
+O teste é CPU, sem GPU, e remove somente os próprios arquivos. A cadeia só é
+submetida se ele terminar com `STORAGE_OK`. Os resultados dessa rodada ficam
+em `results/pipeline_v4_iofix/`. Para coletar e enviar depois:
+
+```bash
+.venv/bin/python scripts/collect_v4_results.py \
+  --source outputs/pipeline_v4_iofix --output results/pipeline_v4_iofix && \
+.venv/bin/python -c 'import json; assert json.load(open("results/pipeline_v4_iofix/collection.json"))["complete"], "Rodada incompleta"' && \
+git add results/pipeline_v4_iofix && \
+git commit -m "Resultados V4 com gravacao verificada" && git push
+```
+
+Para exportar essa rodada, indique a nova pasta explicitamente:
+
+```bash
+.venv/bin/python scripts/export_kaggle_v4.py \
+  --experiment outputs/pipeline_v4_iofix --output outputs/kaggle/pipeline_v4_iofix.zip
+```
+
+Se o erro persistir, envie o log com `V4_STORAGE`; será necessário investigar o
+armazenamento/cliente NFS e a quota individual com a administração do cluster.
+O comportamento das APIs está documentado em
+[fsync](https://docs.python.org/3.13/library/os.html#os.fsync) e
+[replace](https://docs.python.org/3.13/library/os.html#os.replace).
+
 ## Evidências produzidas
 
 As cinco variantes fixas são `v31_control`, `v4_no_retrieval` (refinamento sem

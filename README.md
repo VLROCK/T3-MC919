@@ -185,3 +185,7 @@ No cluster: `bash scripts/setup_v4.sh` e depois
 Os relatórios são coletados em `results/pipeline_v4/`. Consulte
 [docs/pipeline_v4.md](docs/pipeline_v4.md) para configuração, retomada,
 ablações, robustez, exportação e avaliação separada do teste reservado.
+
+A atualização de 3 de dezembro adiciona gravação verificada e um teste de
+armazenamento em lote após as falhas de I/O na preparação. Consulte a seção
+de correção no mesmo documento; essa rodada usa as pastas `pipeline_v4_iofix`.

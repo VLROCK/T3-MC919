@@ -13,6 +13,7 @@ import numpy as np
 from .cli import file_hash, read_config
 from .data import load_manifest
 from .v3_artifacts import digest, environment, read_json
+from .v4_io import text as atomic_text
 
 ROOT = Path(__file__).resolve().parents[2]
 DOMAINS = ('microscopy', 'blot', 'macroscopy', 'graph', 'unknown')
@@ -20,15 +21,8 @@ VARIANTS = ('v31_control', 'v4_no_retrieval', 'v4_no_lanes', 'v4_no_refine', 'v4
 
 
 def write(path, value):
-    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
     raw = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
-    fd, temporary = tempfile.mkstemp(prefix=path.name + '.', suffix='.part', dir=path.parent)
-    try:
-        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as stream:
-            stream.write(raw)
-        os.replace(temporary, path)
-    finally:
-        if os.path.exists(temporary): os.unlink(temporary)
+    atomic_text(path, raw, context='V4 JSON metadata')
 
 
 def sources():

@@ -13,9 +13,10 @@ import yaml
 
 from .cli import file_hash
 from .data import load_rgb, resolve_path, verify_manifest_files
-from .detectors_v3 import graph_image, save_yolo, inner_partition, domain_proxy
+from .detectors_v3 import graph_image, domain_proxy
 from .v3_artifacts import digest, read_json
 from .v4_common import DOMAINS, checked_frame, run_signature, seal, write
+from .v4_io import jpeg as save_jpeg, text as atomic_text, yolo_sample
 
 
 def weak_domain(image):
@@ -97,7 +98,7 @@ def review_page(corpus, output):
 const rows=PAYLOAD, domains=DOMAINS;const grid=document.querySelector('#grid');
 for(const row of rows){const c=document.createElement('div');c.className='card';const im=document.createElement('img');im.src=row.path;c.append(im);const p=document.createElement('p');p.textContent=row.crop_id;c.append(p);const s=document.createElement('select');for(const d of domains){const o=document.createElement('option');o.value=d;o.textContent=d;o.selected=d===row.domain;s.append(o)}s.onchange=()=>{row.domain=s.value;row.reviewed=true;check.checked=true};c.append(s);const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.onchange=()=>row.reviewed=check.checked;label.append(check,document.createTextNode(' Revisado'));c.append(label);grid.append(c)}
 document.querySelector('#save').onclick=()=>{const content='crop_id,domain,reviewed\\n'+rows.filter(r=>r.reviewed).map(r=>[r.crop_id,r.domain,'true'].join(',')).join('\\n')+'\\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv'}));a.download='reviewed_domains.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};</script>'''
-    (output / 'review.html').write_text(template.replace('PAYLOAD', payload).replace('DOMAINS', json.dumps(DOMAINS)), encoding='utf-8')
+    atomic_text(output / 'review.html', template.replace('PAYLOAD', payload).replace('DOMAINS', json.dumps(DOMAINS)), context='crop review HTML')
 
 
 def verify_data(output):
@@ -141,7 +142,8 @@ def prepare(data_root, manifest, cfg, output, annotations=None):
                 crop = image[y0:y1, x0:x1]; domain = weak_domain(crop)
                 crop_id = digest([str(row.image_id), index])[:24]
                 path = directory / (crop_id + '.jpg'); im = Image.fromarray(crop)
-                im.thumbnail((cfg['data']['crop_side'],) * 2); im.save(path, quality=97)
+                im.thumbnail((cfg['data']['crop_side'],) * 2)
+                save_jpeg(im, path, quality=97, context=f'corpus {part}: image_id={row.image_id} crop={index}')
                 records.append(dict(crop_id=crop_id, path=path.relative_to(output).as_posix(),
                     image_id=row.image_id, group_id=row.group_id, partition=part, domain=domain,
                     x0=x0, y0=y0, x1=x1, y1=y1, synthetic=False, label_source='visual_proxy_unverified'))
@@ -151,7 +153,8 @@ def prepare(data_root, manifest, cfg, output, annotations=None):
             rng = np.random.default_rng(np.random.SeedSequence([cfg['seed'], part == 'val', i, 314]))
             image, _ = synthetic_blot(rng, int(rng.integers(256, 1025)), int(rng.integers(64, 385)))
             crop_id = f'synthetic_blot_{part}_{i:06d}'
-            path = directory / (crop_id + '.jpg'); image.save(path, quality=97)
+            path = directory / (crop_id + '.jpg')
+            save_jpeg(image, path, quality=97, context=crop_id)
             records.append(dict(crop_id=crop_id, path=path.relative_to(output).as_posix(),
                 image_id=crop_id, group_id=crop_id, partition=part, domain='blot',
                 x0=0, y0=0, x1=image.width, y1=image.height, synthetic=True, label_source='procedural_known'))
@@ -166,7 +169,7 @@ def prepare(data_root, manifest, cfg, output, annotations=None):
         mask = corpus.crop_id.isin(changes.index)
         corpus.loc[mask, 'domain'] = corpus.loc[mask, 'crop_id'].map(changes)
         corpus.loc[mask, 'label_source'] = 'human_reviewed_crop'
-    corpus.to_csv(output / 'corpus.csv', index=False, lineterminator='\n')
+    atomic_text(output / 'corpus.csv', corpus.to_csv(index=False, lineterminator='\n'), context='source crop manifest')
     review_page(corpus, output)
     for task in ('panel', 'lane'):
         for part in ('train', 'val'):
@@ -203,16 +206,17 @@ def prepare(data_root, manifest, cfg, output, annotations=None):
                                 tile = Image.open(output / item.path).convert('RGB')
                             tile.thumbnail((cw, ch)); x = gap + ix * (cw + gap); y = gap + iy * (ch + gap)
                             canvas.paste(tile, (x, y)); boxes.append([x, y, x + tile.width, y + tile.height]); labels.append(DOMAINS.index(domain))
-                save_yolo(canvas, boxes, labels, output / task, part, i)
+                yolo_sample(canvas, boxes, labels, output / task, part, i)
                 if (i + 1) % 200 == 0: print(f'V4 {task}/{part}: {i + 1}/{counts}', flush=True)
-        (output / task / 'dataset.yaml').write_text(yaml.safe_dump({'path': str((output / task).resolve()),
-            'train': 'images/train', 'val': 'images/val', 'names': dict(enumerate(DOMAINS)) if task == 'panel' else {0: 'lane'}}), encoding='utf-8')
+        atomic_text(output / task / 'dataset.yaml', yaml.safe_dump({'path': str((output / task).resolve()),
+            'train': 'images/train', 'val': 'images/val', 'names': dict(enumerate(DOMAINS)) if task == 'panel' else {0: 'lane'}}), context=f'{task} data YAML')
     inventory = {p.relative_to(output).as_posix(): file_hash(p) for p in sorted(output.rglob('*'))
-                 if p.is_file() and p.name not in {'signature.json', 'inventory.json', 'complete.json'}}
+                 if p.is_file() and p.name not in {'signature.json', 'inventory.json', 'complete.json'} and not p.name.startswith('.v4-')}
     write(output / 'inventory.json', inventory)
     write(output / 'complete.json', {'complete': True, 'inventory_sha256': file_hash(output / 'inventory.json'),
         'source_train_manifest_sha256': file_hash(manifest), 'n_crops': len(corpus),
         'domain_counts': corpus.domain.value_counts().to_dict(), 'label_sources': corpus.label_source.value_counts().to_dict(),
         'scope': 'authentic canonical train + procedural data; optional human crop review; inner groups disjoint',
-        'semantic_labels_verified': bool((corpus.label_source == 'human_reviewed_crop').all())})
+        'semantic_labels_verified': bool((corpus.label_source == 'human_reviewed_crop').all()),
+        'preparation_io': 'fresh temporary inode, fsync, byte read-back, atomic replace; max 3 attempts'})
     verify_data(output)
